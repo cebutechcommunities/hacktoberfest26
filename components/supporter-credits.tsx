@@ -5,16 +5,18 @@ export function SupporterCredits({ year, organizers = [], supporters = [] }: { y
   return (
     <section className="dark" id="supporters">
       <h2>Who made {year} happen</h2>
-      <ul className="organizers">
-        {organizers.map((organizer) => (
-          <li key={organizer.name}>
-            <a href={organizer.href}>
-              <Image src={organizer.logo} alt="" width={organizer.width} height={organizer.height} unoptimized />
-              {organizer.name}
-            </a>
-          </li>
-        ))}
-      </ul>
+      {organizers.length > 0 && (
+        <ul className="organizers">
+          {organizers.map((organizer) => (
+            <li key={organizer.name}>
+              <a href={organizer.href}>
+                <Image src={organizer.logo} alt="" width={organizer.width} height={organizer.height} unoptimized />
+                {organizer.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
       <dl className="supporters">
         {supporters.map((group) => (
           <div key={group.label}>

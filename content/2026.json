@@ -121,6 +121,16 @@
           "name": "Neil Jhonreise R. Vallecer",
           "github": "Neil-urk12"
         }
+      ],
+      "url": "https://aagentica.pages.dev",
+      "pictures": [
+        {
+          "src": "/images/2026/agentica.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "The Agentica website: Give your agents a place to think, beside notes and drawings joined on a canvas",
+          "caption": "Its website in December 2026."
+        }
       ]
     },
     {
@@ -246,6 +256,61 @@
         }
       ],
       "url": "https://projecttrack.pages.dev/"
+    }
+  ],
+  "supporters": [
+    {
+      "label": "Principal sponsors",
+      "members": [
+        {
+          "name": "lyf Cebu City",
+          "href": "https://www.discoverasr.com/en/lyf/philippines/lyf-cebu-city"
+        },
+        {
+          "name": "GitHub Education",
+          "href": "https://github.com/education"
+        }
+      ]
+    },
+    {
+      "label": "Senior sponsor",
+      "members": [
+        {
+          "name": "DOST Central Visayas"
+        }
+      ]
+    },
+    {
+      "label": "Junior sponsors",
+      "members": [
+        {
+          "name": "From Here Coworking"
+        },
+        {
+          "name": "Tutorials Dojo"
+        }
+      ]
+    },
+    {
+      "label": "Community partners",
+      "members": [
+        {
+          "name": "Hacktoberfest",
+          "href": "https://hacktoberfest.com/"
+        },
+        {
+          "name": "Major League Hacking",
+          "href": "https://mlh.io/"
+        },
+        {
+          "name": "DEV",
+          "href": "https://dev.to/"
+        },
+        {
+          "name": "DigitalOcean",
+          "href": "https://www.digitalocean.com/"
+        }
+      ]
     }
   ]
 }
