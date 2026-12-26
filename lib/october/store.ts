@@ -158,7 +158,14 @@ export async function overview() {
 export const guardianSaidYes = (id: string) =>
   db().prepare("UPDATE people SET guardian_ok = 1 WHERE id = ? AND adult = 0").bind(id).run();
 
+export const staffList = async () =>
+  (await db().prepare("SELECT id, role FROM staff WHERE id NOT LIKE 'practice-%' ORDER BY role, id").all<{ id: string; role: "volunteer" | "organizer" }>())
+    .results;
+export const removeRole = (id: string) => db().prepare("DELETE FROM staff WHERE id = ?").bind(id).run();
 export const setRole = (id: string, role: "volunteer" | "organizer") =>
   db().prepare("INSERT INTO staff (id, role) VALUES (?, ?) ON CONFLICT (id) DO UPDATE SET role = excluded.role").bind(id, role).run();
 export const clearPractice = () =>
-  db().batch(["checkins", "days", "people"].map((table) => db().prepare(`DELETE FROM ${table}`)));
+  db().batch([
+    ...["checkins", "days", "people", "codes"].map((table) => db().prepare(`DELETE FROM ${table}`)),
+    db().prepare("DELETE FROM staff WHERE id NOT LIKE 'practice-%'"),
+  ]);

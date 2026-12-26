@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import { getEnv } from "@/lib/october/env";
 import "./october.css";
@@ -8,14 +7,14 @@ export function Frame({ children, wide = false }: { children: React.ReactNode; w
   return (
     <>
       <header className="site-header">
-        <Link className="brand" href="/">
+        <a className="brand" href="/">
           <Image src="/images/brand/badge.webp" alt="" width={60} height={60} unoptimized />
           Hacktoberfest Cebu
-        </Link>
+        </a>
       </header>
       {getEnv().PRACTICE_KEY && (
         <p className="practice">
-          Practice version. Please use made-up names. <Link href="/practice">Switch person</Link>
+          Practice version. Please use made-up details. <a href="/practice">Switch person</a>
         </p>
       )}
       <main className={wide ? "october wide" : "october"}>{children}</main>

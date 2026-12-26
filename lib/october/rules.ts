@@ -7,7 +7,8 @@ export type Answers = {
   guardianEmail: string | null;
   photos: boolean;
 };
-const isEmail = (value: string) => value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+export const isEmail = (value: string) => value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+export const cleanEmail = (value: unknown) => (typeof value === "string" ? value.trim().toLowerCase() : "");
 export const cleanName = (value: unknown) =>
   typeof value === "string" ? value.replace(/\s+/g, " ").trim().slice(0, 80) : "";
 
@@ -22,7 +23,7 @@ export function readAnswers(body: Record<string, unknown>, ownEmail: string): An
   if (typeof body.photos !== "boolean") return { field: "photos", error: "Please tell us if photos are okay." };
   let guardianEmail: string | null = null;
   if (!body.adult) {
-    guardianEmail = typeof body.guardianEmail === "string" ? body.guardianEmail.trim().toLowerCase() : "";
+    guardianEmail = cleanEmail(body.guardianEmail);
     if (!isEmail(guardianEmail)) return { field: "guardianEmail", error: "Please add your parent or guardian’s email." };
     if (guardianEmail === ownEmail.toLowerCase())
       return { field: "guardianEmail", error: "That’s your own email. Please add your parent or guardian’s." };

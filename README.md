@@ -53,13 +53,19 @@ A practice version, not open to the public. People register at `/register` and g
 | --- | --- |
 | `DB` | A Cloudflare D1 database with the files in `migrations/` applied |
 | `SESSION_SECRET` | A long random text that protects sign-in. Never write it in the code. |
+| `RESEND_API_KEY` | Sends the sign-in codes through Resend. A secret: put it straight into Cloudflare. |
+| `MAIL_FROM` | Who the codes come from, such as `Hacktoberfest Cebu <hello@example.org>`. The domain has to be confirmed in Resend. |
+| `ORGANIZERS` | Emails that are always organizers, separated by commas. The first organizer has to be listed here. |
 | `PRACTICE_KEY` | Only for test copies: opens `/practice`, where anyone with the key can try each role. Never set it on the real site. |
 
 - `lib/october/program.ts`: the gatherings people register for. They are sample dates for now.
+- `lib/october/codes.ts`: making, sending and checking the sign-in codes, and their limits.
 - `lib/october/store.ts`: everything that reads or changes the database.
 - `components/october/door-store.ts`: the list on a volunteer's phone, which keeps working without signal.
 
-Before it opens for real: sign-in with OneCebby, a way to choose volunteers and organizers, emails, and deleting personal details on December 31. The pages already promise that date.
+People sign in with a code sent to their email, so the site holds no passwords and depends on no other account. Organizers choose volunteers and other organizers by email on `/organize`.
+
+Before it opens for real: an address to send the codes from, emails about changes, and deleting personal details on December 31. The pages already promise that date.
 
 ## Cloudflare Pages
 

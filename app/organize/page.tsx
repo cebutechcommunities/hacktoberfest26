@@ -1,10 +1,11 @@
 import { notFound, redirect } from "next/navigation";
 import { Frame, privatePage } from "@/components/october/frame";
 import { ClearPractice, GuardianButton } from "@/components/october/organizer-buttons";
-import { getEnv, isOpen } from "@/lib/october/env";
+import { StaffPanel } from "@/components/october/staff-panel";
+import { getEnv, isOpen, signInPath } from "@/lib/october/env";
 import { showDate } from "@/lib/october/program";
-import { currentSession, roleOf } from "@/lib/october/session";
-import { overview } from "@/lib/october/store";
+import { alwaysOrganizers, currentSession, roleOf } from "@/lib/october/session";
+import { overview, staffList } from "@/lib/october/store";
 
 export const metadata = { title: "Organizers", ...privatePage };
 
@@ -12,8 +13,7 @@ export default async function Organize() {
   if (!isOpen()) notFound();
   const session = await currentSession();
   if (!session || (await roleOf(session.id)) !== "organizer") {
-    if (getEnv().PRACTICE_KEY) redirect("/practice");
-    notFound();
+    redirect(signInPath());
   }
   const { people, days, waiting } = await overview();
   return (
@@ -67,6 +67,7 @@ export default async function Organize() {
           <p>No one right now.</p>
         )}
       </div>
+      <StaffPanel staff={await staffList()} always={alwaysOrganizers()} />
       {getEnv().PRACTICE_KEY && <ClearPractice />}
     </Frame>
   );

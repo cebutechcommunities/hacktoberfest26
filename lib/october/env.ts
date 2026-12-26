@@ -13,6 +13,12 @@ export type OctoberEnv = {
   DB?: Database;
   /** Signs the cookie that keeps people signed in. */
   SESSION_SECRET?: string;
+  /** Sends the sign-in codes. Without it, only the practice version can sign people in. */
+  RESEND_API_KEY?: string;
+  /** Who the codes come from, such as "Hacktoberfest Cebu <hello@example.org>". */
+  MAIL_FROM?: string;
+  /** Emails that are always organizers, separated by commas. They can add the others on the site. */
+  ORGANIZERS?: string;
   /** Set only on test copies: opens /practice, where anyone with the key can try every role. */
   PRACTICE_KEY?: string;
 };
@@ -23,6 +29,8 @@ export const setEnv = (env: OctoberEnv) => {
 };
 export const getEnv = (): OctoberEnv => holder.octoberEnv ?? {};
 export const isOpen = () => Boolean(getEnv().DB && getEnv().SESSION_SECRET);
+/** Where people go when they first have to say who they are. */
+export const signInPath = () => (getEnv().PRACTICE_KEY ? "/practice" : "/sign-in");
 export function db() {
   const { DB } = getEnv();
   if (!DB) throw new Error("No database");

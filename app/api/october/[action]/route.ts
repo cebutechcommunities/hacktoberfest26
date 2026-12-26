@@ -1,7 +1,8 @@
 import { getEnv, isOpen } from "@/lib/october/env";
 import { dayOf } from "@/lib/october/program";
-import { cleanName, readAnswers } from "@/lib/october/rules";
-import { currentSession, roleOf, signIn, signOut } from "@/lib/october/session";
+import { canSend, makeCode, sendCode, useCode as checkCode } from "@/lib/october/codes";
+import { cleanEmail, cleanName, isEmail, readAnswers } from "@/lib/october/rules";
+import { alwaysOrganizers, currentSession, roleOf, signIn, signOut } from "@/lib/october/session";
 import * as store from "@/lib/october/store";
 
 type Context = { params: Promise<{ action: string }> };
@@ -47,6 +48,27 @@ export async function POST(request: Request, { params }: Context) {
       if (body.role === "volunteer" || body.role === "organizer") await store.setRole(id, body.role);
       return reply({ ok: true }, 200, { "Set-Cookie": await signIn(id, `${id}@example.com`) });
     }
+    case "code": {
+      const email = cleanEmail(body.email);
+      if (!isEmail(email)) return refuse(400, "Please check your email address.", "email");
+      // On a practice copy, someone with the key sees the code on the page.
+      const practicing = Boolean(getEnv().PRACTICE_KEY) && body.key === getEnv().PRACTICE_KEY;
+      if (!practicing && !canSend()) return refuse(403, "Please open the practice page first.");
+      const made = await makeCode(email, request.headers.get("cf-connecting-ip") ?? "unknown");
+      if ("error" in made) return refuse(429, made.error, "email");
+      if (practicing) return reply({ ok: true, code: made.code });
+      if (!(await sendCode(email, made.code))) return refuse(502, "We couldn’t send the email. Please try again in a minute.");
+      return reply({ ok: true });
+    }
+    case "sign-in": {
+      const email = cleanEmail(body.email);
+      const code = typeof body.code === "string" ? body.code.replace(/\D/g, "") : "";
+      if (!(await checkCode(email, code)))
+        return refuse(400, "That code didn’t work. Check it again, or get a new one.", "code");
+      const role = await roleOf(email);
+      const to = { organizer: "/organize", volunteer: "/door", participant: "/pass" }[role];
+      return reply({ ok: true, to }, 200, { "Set-Cookie": await signIn(email, email) });
+    }
     case "sign-out":
       return reply({ ok: true }, 200, { "Set-Cookie": signOut });
     case "register": {
@@ -86,6 +108,18 @@ export async function POST(request: Request, { params }: Context) {
       if (!(await staff("organizer"))) return refuse(401, "Only organizers can do this.");
       if (typeof body.id !== "string") return refuse(400, "We couldn’t read that.");
       await store.guardianSaidYes(body.id);
+      return reply({ ok: true });
+    }
+    case "staff": {
+      const session = await staff("organizer");
+      if (!session) return refuse(401, "Only organizers can do this.");
+      const email = cleanEmail(body.email);
+      if (!isEmail(email)) return refuse(400, "Please check the email address.", "email");
+      if (email === session.id) return refuse(400, "Ask another organizer to change your own role.", "email");
+      if (alwaysOrganizers().includes(email)) return refuse(400, "They’re always an organizer.", "email");
+      if (body.role === "volunteer" || body.role === "organizer") await store.setRole(email, body.role);
+      else if (body.role === "none") await store.removeRole(email);
+      else return refuse(400, "We couldn’t read that.");
       return reply({ ok: true });
     }
     case "clear": {

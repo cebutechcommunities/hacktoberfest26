@@ -10,11 +10,12 @@ const { default: worker } = await import("../dist/server/index.js");
 /** Node's own SQLite behind the small part of Cloudflare D1 that the site uses. */
 function database() {
   const sqlite = new DatabaseSync(":memory:");
-  sqlite.exec(readFileSync(new URL("../migrations/0001_october.sql", import.meta.url), "utf8"));
+  for (const file of ["0001_october", "0002_sign_in"])
+    sqlite.exec(readFileSync(new URL(`../migrations/${file}.sql`, import.meta.url), "utf8"));
   const prepare = (sql, values = []) => ({
     bind: (...next) => prepare(sql, next),
     first: async () => sqlite.prepare(sql).get(...values) ?? null,
-    all: async () => ({ results: sqlite.prepare(sql).all(...values) }),
+    all: async () => ({ results: sqlite.prepare(sql).all(...values).map((row) => ({ ...row })) }),
     run: async () => ({ meta: { changes: Number(sqlite.prepare(sql).run(...values).changes) } }),
   });
   return { sqlite, prepare: (sql) => prepare(sql), batch: async (all) => Promise.all(all.map((each) => each.run())) };
@@ -198,4 +199,88 @@ test("the door keeps working without signal and catches up later", async () => {
   again.undo(again.arrive(mika));
   await settle();
   assert.equal(again.state.queue.length, 0);
+});
+
+const cookieOf = (response) => response.headers.get("set-cookie").split(";")[0];
+/** Runs the work with Resend replaced, and returns the emails that would have gone out. */
+async function catchingEmails(work, ok = true) {
+  const real = globalThis.fetch;
+  const emails = [];
+  globalThis.fetch = async (url, options) => {
+    assert.equal(String(url), "https://api.resend.com/emails");
+    emails.push(JSON.parse(options.body));
+    return new Response("{}", { status: ok ? 200 : 500 });
+  };
+  try {
+    await work(emails);
+  } finally {
+    globalThis.fetch = real;
+  }
+}
+const real = { PRACTICE_KEY: undefined, RESEND_API_KEY: "test", MAIL_FROM: "Test <test@example.com>", ORGANIZERS: "Boss@example.com" };
+
+test("a code sent by email signs someone in once", async () => {
+  const { call } = site(real);
+  await catchingEmails(async (emails) => {
+    const asked = await call("/api/october/code", { body: { email: " Ana@Example.com " } });
+    assert.deepEqual(await asked.json(), { ok: true });
+    assert.deepEqual(emails[0].to, ["ana@example.com"]);
+    const code = emails[0].text.match(/\d{6}/)[0];
+    const enter = () => call("/api/october/sign-in", { body: { email: "ana@example.com", code } });
+    const first = await enter();
+    assert.equal((await first.json()).to, "/pass");
+    assert.equal((await call("/register", { cookie: cookieOf(first) })).status, 200);
+    assert.equal((await enter()).status, 400);
+    // A second code has to wait a minute.
+    assert.equal((await call("/api/october/code", { body: { email: "ana@example.com" } })).status, 429);
+    assert.equal(emails.length, 1);
+  });
+});
+
+test("a code stops working after five wrong tries, or ten minutes", async () => {
+  const { call, DB } = site();
+  const ask = async (email) => (await (await call("/api/october/code", { body: { email, key } })).json()).code;
+  const enter = async (email, code) => (await call("/api/october/sign-in", { body: { email, code } })).status;
+  const code = await ask("guess@example.com");
+  const wrong = code === "000000" ? "000001" : "000000";
+  for (let i = 0; i < 5; i++) assert.equal(await enter("guess@example.com", wrong), 400);
+  assert.equal(await enter("guess@example.com", code), 400);
+  const late = await ask("late@example.com");
+  assert.equal(await enter("other@example.com", late), 400);
+  DB.sqlite.exec("UPDATE codes SET expires = 1");
+  assert.equal(await enter("late@example.com", late), 400);
+});
+
+test("codes are never shown without the practice key, and need a way to send them", async () => {
+  const practice = await site().call("/api/october/code", { body: { email: "a@example.com", key: "wrong" } });
+  assert.equal(practice.status, 403);
+  const open = site({ ...real, RESEND_API_KEY: undefined });
+  assert.equal((await open.call("/sign-in")).status, 404);
+  // With no practice key set, sending none must not count as a match.
+  assert.equal((await open.call("/api/october/code", { body: { email: "a@example.com" } })).status, 403);
+  await catchingEmails(async () => {
+    assert.equal((await site(real).call("/api/october/code", { body: { email: "a@example.com" } })).status, 502);
+  }, false);
+});
+
+test("organizers choose who helps, and only organizers", async () => {
+  const { call } = site({ ORGANIZERS: "Boss@example.com" });
+  const enter = async (email) => {
+    const { code } = await (await call("/api/october/code", { body: { email, key } })).json();
+    const response = await call("/api/october/sign-in", { body: { email, code } });
+    return { cookie: cookieOf(response), to: (await response.json()).to };
+  };
+  const boss = await enter("boss@example.com");
+  const helper = await enter("helper@example.com");
+  assert.equal(boss.to, "/organize");
+  assert.equal(helper.to, "/pass");
+  const set = (cookie, email, role) => call("/api/october/staff", { cookie, body: { email, role } });
+  assert.equal((await set(helper.cookie, "helper@example.com", "organizer")).status, 401);
+  assert.equal((await set(boss.cookie, "Helper@example.com", "volunteer")).status, 200);
+  assert.equal((await call("/door", { cookie: helper.cookie })).status, 200);
+  assert.equal((await set(helper.cookie, "friend@example.com", "volunteer")).status, 401);
+  assert.match(await (await call("/organize", { cookie: boss.cookie })).text(), /helper@example\.com/);
+  assert.equal((await set(boss.cookie, "boss@example.com", "none")).status, 400);
+  assert.equal((await set(boss.cookie, "helper@example.com", "none")).status, 200);
+  assert.notEqual((await call("/door", { cookie: helper.cookie })).status, 200);
 });

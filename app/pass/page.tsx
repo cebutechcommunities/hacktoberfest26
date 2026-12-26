@@ -1,4 +1,3 @@
-import Link from "next/link";
 import qrcode from "qrcode-generator";
 import { notFound, redirect } from "next/navigation";
 import { Frame, privatePage } from "@/components/october/frame";
@@ -42,7 +41,7 @@ export default async function Pass() {
         <p className="tell">Your place is kept. Your parent or guardian still has to say yes before you can come in.</p>
       )}
       <p>
-        <Link href="/register">Change my answers</Link>
+        <a href="/register">Change my answers</a>
       </p>
       <LeaveButton />
     </Frame>

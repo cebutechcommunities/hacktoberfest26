@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { Frame, privatePage } from "@/components/october/frame";
 import { JoinForm } from "@/components/october/join-form";
-import { getEnv, isOpen } from "@/lib/october/env";
+import { isOpen, signInPath } from "@/lib/october/env";
 import { program, showDate, year } from "@/lib/october/program";
 import { currentSession } from "@/lib/october/session";
 import { personOf } from "@/lib/october/store";
@@ -11,9 +11,7 @@ export default async function Register() {
   if (!isOpen()) notFound();
   const session = await currentSession();
   if (!session) {
-    // OneCebby takes this place once the site is registered with it.
-    if (getEnv().PRACTICE_KEY) redirect("/practice");
-    notFound();
+    redirect(signInPath());
   }
   const person = await personOf(session.id);
   return (

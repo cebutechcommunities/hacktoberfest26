@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { DoorScreen } from "@/components/october/door-screen";
 import { Frame, privatePage } from "@/components/october/frame";
-import { getEnv, isOpen } from "@/lib/october/env";
+import { isOpen, signInPath } from "@/lib/october/env";
 import { dayOf, nextDay, program, showDate } from "@/lib/october/program";
 import { currentSession, roleOf } from "@/lib/october/session";
 
@@ -12,8 +12,7 @@ export default async function DoorPage({ searchParams }: Props) {
   if (!isOpen()) notFound();
   const session = await currentSession();
   if (!session || (await roleOf(session.id)) === "participant") {
-    if (getEnv().PRACTICE_KEY) redirect("/practice");
-    notFound();
+    redirect(signInPath());
   }
   const day = dayOf((await searchParams).day) ?? nextDay();
   return (

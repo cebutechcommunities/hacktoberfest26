@@ -9,7 +9,7 @@ export default function Practice() {
   return (
     <Frame>
       <h1>Try it as anyone</h1>
-      <p>This stands in for signing in with OneCebby. Each time you choose, you become a new made-up person.</p>
+      <p>Sign in by email, or jump straight in as a new made-up person.</p>
       <PracticeForm />
     </Frame>
   );

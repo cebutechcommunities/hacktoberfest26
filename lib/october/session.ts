@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { db, getEnv } from "./env";
+import { cleanEmail } from "./rules";
 
 export type Role = "participant" | "volunteer" | "organizer";
 export type Session = { id: string; email: string; until: number };
@@ -36,7 +37,9 @@ export async function currentSession(): Promise<Session | null> {
     return null;
   }
 }
+export const alwaysOrganizers = () => (getEnv().ORGANIZERS ?? "").split(",").map(cleanEmail).filter(Boolean);
 export async function roleOf(id: string): Promise<Role> {
+  if (alwaysOrganizers().includes(id)) return "organizer";
   const found = await db().prepare("SELECT role FROM staff WHERE id = ?").bind(id).first<{ role: Role }>();
   return found?.role ?? "participant";
 }

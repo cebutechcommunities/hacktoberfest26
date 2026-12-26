@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import { refused, send } from "./send";
 
 const roles = [
+  { role: "email", label: "Yourself, by email", about: "Sign in with a code, the way it will really work.", to: "/sign-in" },
   { role: "participant", label: "A participant", about: "Register and get a pass.", to: "/register" },
   { role: "volunteer", label: "A volunteer", about: "Check people in at the door.", to: "/door" },
   { role: "organizer", label: "An organizer", about: "See how registration is going.", to: "/organize" },
@@ -18,6 +19,10 @@ export function PracticeForm() {
   const [error, setError] = useState("");
   const key = typed ?? given;
   async function become(role: string, to: string) {
+    if (role === "email") {
+      sessionStorage.setItem("practice-key", key.trim());
+      return location.assign(to);
+    }
     const result = await send("practice", { key: key.trim(), role });
     if (refused(result)) return setError(result.error);
     sessionStorage.setItem("practice-key", key.trim());
