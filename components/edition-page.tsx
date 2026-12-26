@@ -35,11 +35,14 @@ function Timeline({ gatherings }: { gatherings: Gathering[] }) {
             <p className="by">
               {event.attended && `${event.attended} people came. `}
               {event.place && `${event.place}. `}
-              {event.link && (
-                <a href={event.link.url} aria-label={`${event.link.label} of ${event.title}`}>
-                  {event.link.label}
-                </a>
-              )}
+              {[...(event.link ? [event.link] : []), ...(event.moreLinks ?? [])].map(({ label, url }, index) => (
+                <span key={url}>
+                  {index > 0 && " · "}
+                  <a href={url} aria-label={`${label} of ${event.title}`}>
+                    {label}
+                  </a>
+                </span>
+              ))}
             </p>
             {event.poster && (
               // eslint-disable-next-line @next/next/no-img-element -- a local file, already sized
