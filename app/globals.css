@@ -483,6 +483,15 @@ section > h2 + p {
   height: auto;
   margin-top: 10px;
 }
+.timeline .photos {
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 12px;
+  max-width: 1060px;
+  margin-top: 14px;
+}
+.timeline .photos img {
+  margin-top: 0;
+}
 .judging {
   display: grid;
   gap: 48px 6vw;

@@ -61,6 +61,8 @@ export type Gathering = {
   /** Photos, videos and anything else about it. */
   moreLinks?: { label: string; url: string }[];
   poster?: Picture;
+  /** A few pictures of the day itself. */
+  photos?: Picture[];
   // The rest feeds the calendar and the public event data. Leave out what isn't confirmed.
   summary?: string;
   time?: GatheringTime | null;

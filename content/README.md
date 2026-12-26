@@ -19,6 +19,7 @@ Each year of Hacktoberfest Cebu is one file here. To change something on the sit
 | What a project was made with | `builtWith` of the project |
 | What became of a project later | `since` of the project |
 | Photos and videos of an event | `moreLinks` of that gathering |
+| A few photos of an event, on the page itself | `photos` of that gathering |
 | An event's poster | `poster` of that gathering |
 | A project's links | `repo` for its code, `url` for the live version, `links` for anything else |
 | Organizers and sponsors | `organizers` and `supporters` in that year's file |

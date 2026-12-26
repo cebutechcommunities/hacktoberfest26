@@ -48,6 +48,14 @@ function Timeline({ gatherings }: { gatherings: Gathering[] }) {
               // eslint-disable-next-line @next/next/no-img-element -- a local file, already sized
               <img src={event.poster.src} width={event.poster.width} height={event.poster.height} loading="lazy" alt={event.poster.alt} />
             )}
+            {event.photos && (
+              <div className="photos">
+                {event.photos.map(({ src, width, height, alt }) => (
+                  // eslint-disable-next-line @next/next/no-img-element -- a local file, already sized
+                  <img key={src} src={src} width={width} height={height} loading="lazy" alt={alt} />
+                ))}
+              </div>
+            )}
           </div>
         </li>
       ))}
