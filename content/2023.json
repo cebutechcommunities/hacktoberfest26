@@ -20,6 +20,44 @@
           "label": "Photo album",
           "url": "https://www.facebook.com/media/set/?vanity=JavaScriptCebu&set=a.740840284753160"
         }
+      ],
+      "photos": [
+        {
+          "src": "/images/2023/day-room.webp",
+          "width": 417,
+          "height": 278,
+          "alt": "A full room of people facing the front at From Here"
+        },
+        {
+          "src": "/images/2023/day-speaker.webp",
+          "width": 417,
+          "height": 278,
+          "alt": "A speaker beside a screen, with the From Here sign on the wall behind"
+        },
+        {
+          "src": "/images/2023/day-question.webp",
+          "width": 417,
+          "height": 278,
+          "alt": "Someone in a striped shirt raises a hand in front of the seated crowd"
+        },
+        {
+          "src": "/images/2023/day-laptop.webp",
+          "width": 417,
+          "height": 278,
+          "alt": "Two people work out something together over a laptop covered in stickers"
+        },
+        {
+          "src": "/images/2023/day-table.webp",
+          "width": 417,
+          "height": 278,
+          "alt": "People at a table with laptops, smiling at something across the room"
+        },
+        {
+          "src": "/images/2023/day-audience.webp",
+          "width": 417,
+          "height": 278,
+          "alt": "People listening to a talk, with laptops and a mug on the table"
+        }
       ]
     }
   ],

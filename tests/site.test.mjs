@@ -119,7 +119,7 @@ test("2026 has a record of its own: gatherings in order, who hosted them, and pr
 test("every picture exists, has a size and says what it shows", async () => {
   for (const year of [2020, 2021, 2023, 2024, 2025, 2026]) {
     const { projects, gatherings = [] } = JSON.parse(await readFile(new URL(`../content/${year}.json`, import.meta.url), "utf8"));
-    const pictures = [...projects.flatMap((project) => project.pictures ?? []), ...gatherings.flatMap(({ poster }) => poster ?? [])];
+    const pictures = [...projects.flatMap((project) => project.pictures ?? []), ...gatherings.flatMap(({ poster, photos = [] }) => [...(poster ? [poster] : []), ...photos])];
     for (const { src, width, height, alt } of pictures) {
       await access(new URL(`../public${src}`, import.meta.url));
       assert.ok(width > 0 && height > 0 && alt, src);
