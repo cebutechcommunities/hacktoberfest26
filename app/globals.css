@@ -477,6 +477,12 @@ section > h2 + p {
 .timeline .by {
   font-size: 17px;
 }
+.timeline img {
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin-top: 10px;
+}
 .judging {
   display: grid;
   gap: 48px 6vw;
@@ -596,18 +602,45 @@ section > h2 + p {
   color: var(--soft-text);
   font-size: 16px;
 }
-.project-body iframe,
-.project-body .screenshot {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 0;
+.project-body > div li {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.project-body aside p {
+  margin-top: 12px;
 }
 .project-body iframe {
+  display: block;
+  width: 100%;
   aspect-ratio: 16 / 9;
+  border: 0;
 }
-.project-body .screenshot {
+.project-body pre {
+  overflow-x: auto;
+  padding: 24px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.project figure {
+  margin-inline: 0;
+}
+.project figure img {
+  display: block;
+  max-width: 100%;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
   border: 1px solid var(--line);
+}
+.project figcaption {
+  margin-top: 10px;
+  color: var(--soft-text);
+  font-size: 16px;
+}
+.project .lead-picture {
+  margin-top: clamp(32px, 4vw, 56px);
 }
 .neighbors {
   display: flex;
@@ -657,7 +690,7 @@ section > h2 + p {
   flex-wrap: wrap;
   gap: 4px 24px;
 }
-.supporters dd a {
+.supporters dd > * {
   padding: 4px 0;
 }
 

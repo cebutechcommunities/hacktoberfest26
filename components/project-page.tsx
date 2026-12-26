@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Header, Footer } from "@/components/site-chrome";
-import { editionOf, projectPath, yearPath, type Project } from "@/lib/editions";
+import { editionOf, projectPath, yearPath, type Picture, type Project } from "@/lib/editions";
 import { siteOrigin, socialMetadata } from "@/lib/seo";
 
 type Props = { year: number; project: Project };
@@ -18,9 +18,20 @@ export function projectMetadata({ year, project }: Props): Metadata {
       `${title} | Hacktoberfest Cebu`,
       project.about,
       path,
-      ...(project.photo ? [project.photo, photoAlt(project)] : []),
+      ...(project.photo ? [project.photo, photoAlt(project)] : project.pictures ? [project.pictures[0].src, project.pictures[0].alt] : []),
     ),
   };
+}
+
+function Figure({ picture, lead }: { picture: Picture; lead?: boolean }) {
+  const { src, width, height, alt, caption } = picture;
+  return (
+    <figure className={lead ? "lead-picture" : undefined}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- a local file, already sized */}
+      <img src={src} width={width} height={height} alt={alt} {...(lead ? { fetchPriority: "high" } : { loading: "lazy" })} />
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
 }
 
 function Links({ project }: { project: Project }) {
@@ -52,7 +63,7 @@ function Team({ project }: { project: Project }) {
       <ul>
         {project.team.map(({ name, role, github }) => (
           <li key={name}>
-            {name}
+            {name !== github && name}
             {role && <span>{role}</span>}
             {github && (
               <span>
@@ -72,9 +83,11 @@ export function ProjectPage({ year, project }: Props) {
   const { projects } = editionOf(year);
   const index = projects.indexOf(project);
   const next = projects[(index + 1) % projects.length];
-  const { photo, screenshot, story, note, video, submitted } = project;
-  // Older projects only have a description, which nobody signed.
-  const signed = Boolean(project.team || submitted);
+  const { photo, pictures = [], story, features, example, builtWith, since, note, video, submitted } = project;
+  // The team photo leads. Without one, the first wide picture does.
+  const lead = photo || !pictures[0] || pictures[0].width < 1000 ? undefined : pictures[0];
+  // Descriptions from before 2024 come from the code pages, not from the makers.
+  const signed = year >= 2024 && Boolean(project.team || submitted);
   return (
     <>
       <a className="skip-link" href="#main">
@@ -95,10 +108,33 @@ export function ProjectPage({ year, project }: Props) {
             // eslint-disable-next-line @next/next/no-img-element -- a local file, already sized
             <img className="photo" src={photo} width={1200} height={512} fetchPriority="high" alt={photoAlt(project)} />
           )}
+          {lead && <Figure picture={lead} lead />}
           <div className="project-body">
             <div>
               {story && signed && <h2>In the makers’ words</h2>}
               {story?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {features && (
+                <>
+                  <h2>What it does</h2>
+                  <ul>
+                    {features.map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {example && (
+                <>
+                  <h2>In use</h2>
+                  <pre tabIndex={0}>{example}</pre>
+                </>
+              )}
+              {since && (
+                <>
+                  <h2>Since then</h2>
+                  <p>{since}</p>
+                </>
+              )}
               {note && (
                 <>
                   <h2>A note from the maker</h2>
@@ -128,14 +164,21 @@ export function ProjectPage({ year, project }: Props) {
                   </p>
                 </>
               )}
-              {screenshot && (
-                // eslint-disable-next-line @next/next/no-img-element -- a local file, already sized
-                <img className="screenshot" {...screenshot} loading="lazy" alt={`Screenshot of ${project.name}`} />
-              )}
+              {pictures
+                .filter((picture) => picture !== lead)
+                .map((picture) => (
+                  <Figure key={picture.src} picture={picture} />
+                ))}
             </div>
             <aside>
               <Team project={project} />
               <Links project={project} />
+              {builtWith && (
+                <div>
+                  <h2>Built with</h2>
+                  <p>{builtWith.join(", ")}</p>
+                </div>
+              )}
               {submitted && (
                 <p>
                   Submitted{" "}
