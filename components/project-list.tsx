@@ -1,4 +1,4 @@
-import { projectPath, type Project } from "@/lib/editions";
+import { photoName, projectPath, type Project } from "@/lib/editions";
 
 function TeamAndDemo({ project }: { project: Project }) {
   if (!project.team && !project.video) return null;
@@ -40,6 +40,7 @@ export function PhotoProjects({ year, projects }: { year: number; projects: Proj
             {/* eslint-disable-next-line @next/next/no-img-element -- a local file, already sized */}
             <img
               src={project.photo}
+              style={photoName(year, project.slug)}
               width={1200}
               height={512}
               loading="lazy"

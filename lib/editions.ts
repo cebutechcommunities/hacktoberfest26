@@ -110,4 +110,7 @@ export const yearPath = (year: number) => (isOver(year) ? `/${year}` : "/");
 export const questions: { ask: string; year: number; slug: string }[] = asked;
 
 /** Every project has a page of its own. */
+/** Lets a team photo carry over from a list to the project’s own page. */
+export const photoName = (year: number, slug: string) => ({ viewTransitionName: `photo-${year}-${slug}` });
+
 export const projectPath = (year: number, project: { slug: string }) => `/${year}/${project.slug}`;
