@@ -1,5 +1,7 @@
 # Website first — September 9, 2026
 
+> History. The scope and look below were replaced after October 2026. The notes on sources and credits still apply.
+
 Implement the accepted Open Assembly direction, with clearer tech-event typography and no invented program details. Preserve BRIEF.md and the original mockup.
 
 ## First release

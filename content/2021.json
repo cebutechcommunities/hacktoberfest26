@@ -1,0 +1,52 @@
+{
+  "projects": [
+    {
+      "slug": "idpass-lite",
+      "name": "idpass-lite",
+      "about": "A library to create and interact with secure and biometrically-binding QR code identity cards",
+      "repo": "idpass/idpass-lite"
+    },
+    {
+      "slug": "quizshare",
+      "name": "quizshare",
+      "about": "Create quizzes and share it with others",
+      "repo": "mjcarnaje/quizshare"
+    },
+    {
+      "slug": "sanity-plugin-asset-source-pexels",
+      "name": "sanity-plugin-asset-source-pexels",
+      "about": "Use Pexels.com as media source for Sanity Studio",
+      "repo": "dorelljames/sanity-plugin-asset-source-pexels"
+    },
+    {
+      "slug": "sanity-plugin-netlify-deploy-status-badge",
+      "name": "sanity-plugin-netlify-deploy-status-badge",
+      "about": "Display Netlify's status badge in Sanity Studio and your site's recent deploys. Plus, trigger a new build if you want to!",
+      "repo": "dorelljames/sanity-plugin-netlify-deploy-status-badge"
+    },
+    {
+      "slug": "smartscanner-capacitor",
+      "name": "smartscanner-capacitor",
+      "about": "Capacitor plugin for the SmartScanner Core library to scan MRZ, NFC and barcodes",
+      "repo": "idpass/smartscanner-capacitor"
+    },
+    {
+      "slug": "smartscanner-cordova",
+      "name": "smartscanner-cordova",
+      "about": "Cordova plugin for the SmartScanner Core library to scan MRZ, NFC and barcodes",
+      "repo": "idpass/smartscanner-cordova"
+    },
+    {
+      "slug": "smartscanner-core",
+      "name": "smartscanner-core",
+      "about": "ID scanning Android app and library. Supports MRZ, NFC, Barcodes, and ID PASS Lite cards.",
+      "repo": "idpass/smartscanner-core"
+    },
+    {
+      "slug": "toolpress",
+      "name": "toolpress",
+      "about": "ToolPress is a Next.js app to display a list of tools (posts) from WordPress",
+      "repo": "laxmariappan/toolpress"
+    }
+  ]
+}

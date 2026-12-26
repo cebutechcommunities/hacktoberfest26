@@ -1,0 +1,94 @@
+{
+  "projects": [
+    {
+      "slug": "awesome-cloud-cost-control",
+      "name": "awsome-cloud-cost-control",
+      "about": "Curated list of cloud cost control resources",
+      "repo": "Funkmyster/awesome-cloud-cost-control"
+    },
+    {
+      "slug": "awesome-cloud-security",
+      "name": "awesome-cloud-security",
+      "about": "Curated list of cloud security resources",
+      "repo": "Funkmyster/awesome-cloud-security"
+    },
+    {
+      "slug": "awesome-supply-chain",
+      "name": "awesome-supply-chain",
+      "about": "Curated list of supply chain resources",
+      "repo": "Funkmyster/awesome-supply-chain"
+    },
+    {
+      "slug": "casaos-appstore-generator",
+      "name": "casaos-appstore-generator",
+      "about": "Appstore generator for CasaOS supporting multiple container registries",
+      "repo": "WisdomSky/CasaOS-Cool-Appstore-Generator"
+    },
+    {
+      "slug": "casaos-toolbox",
+      "name": "casaos-toolbox",
+      "about": "Additional features for CasaOS dashboard management",
+      "repo": "WisdomSky/CasaOS-Toolbox"
+    },
+    {
+      "slug": "chessu",
+      "name": "chessu",
+      "about": "Online multiplayer chess web app.",
+      "repo": "dotnize/chessu"
+    },
+    {
+      "slug": "cloudflared-web",
+      "name": "cloudflared-web",
+      "about": "Docker image for managing Cloudflare Tunnel via web UI",
+      "repo": "WisdomSky/Cloudflared-web"
+    },
+    {
+      "slug": "interior-designer-ai",
+      "name": "interior-designer-ai",
+      "about": "AI-powered room design generator",
+      "repo": "siegblink/interior-designer-ai"
+    },
+    {
+      "slug": "langcontrol",
+      "name": "LangControl",
+      "about": "LLM API and workflow management tool",
+      "repo": "RegulatedCloud/LangControl"
+    },
+    {
+      "slug": "pkgx-ossapp",
+      "name": "ossapp",
+      "about": "Streamlined package installation interface",
+      "repo": "pkgxdev/ossapp"
+    },
+    {
+      "slug": "pkgx-pantry",
+      "name": "pantry",
+      "about": "Build library for pkgx packages",
+      "repo": "pkgxdev/pantry"
+    },
+    {
+      "slug": "pkgx",
+      "name": "pkgx",
+      "about": "Next-gen cross-platform package manager",
+      "repo": "pkgxdev/pkgx"
+    },
+    {
+      "slug": "rize-opensource",
+      "name": "rize-opensource",
+      "about": "Simple app for streamlining workplace tasks with MongoDB integration",
+      "repo": "HEYYOUDAREL/rize-opensource"
+    },
+    {
+      "slug": "stacks",
+      "name": "stacks",
+      "about": "Type-safe full-stack framework for Artisans",
+      "repo": "stacksjs/stacks"
+    },
+    {
+      "slug": "weavedb",
+      "name": "weavedb",
+      "about": "Decentralized NoSQL Database as a smart contract on Arweave",
+      "repo": "weavedb/weavedb"
+    }
+  ]
+}

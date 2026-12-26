@@ -1,121 +1,78 @@
-/* eslint-disable @next/next/no-img-element -- Original archive photos are local assets framed with CSS. */
 import Link from "next/link";
-export function Arrow() {
-  return (
-    <span className="arrow" aria-hidden="true">
-      ↗
-    </span>
-  );
-}
+import Image from "next/image";
+import { currentYear, years } from "@/lib/editions";
+import { skyline } from "@/lib/skyline";
 
-export function Header({ archive = false }: { archive?: boolean }) {
-  const base = archive ? "/" : "";
+export const facebook = "https://www.facebook.com/cebutechcommunities";
+
+export function Header({ year }: { year?: number }) {
   return (
-    <header className="site-header wrap">
-      <Link
-        className="wordmark"
-        href="/"
-        aria-label="Hacktoberfest Cebu 2026 home"
-      >
-        <span className="brand-mark" aria-hidden="true">
-          ↗
-        </span>
-        <span>
-          HACKTOBERFEST
-          <span className="wordmark-bottom">
-            CEBU <span className="wordmark-year">/ 2026</span>
-          </span>
-        </span>
+    <header className="site-header">
+      <Link className="brand" href="/">
+        <Image src="/images/brand/badge.webp" alt="" width={60} height={60} unoptimized />
+        Hacktoberfest Cebu
       </Link>
-      <nav className="desktop-nav" aria-label="Main navigation">
-        <a href={`${base}#october`}>This October</a>
-        <a href={`${base}#participate`}>Find your people</a>
-        <a href={`${base}#story`}>The story</a>
-      </nav>
-      <a className="button header-cta" href={`${base}#october`}>
-        Save the dates <Arrow />
-      </a>
-      <details className="mobile-nav">
-        <summary aria-label="Open navigation">
-          <span>Menu</span>
-          <span aria-hidden="true">＋</span>
-        </summary>
-        <nav aria-label="Mobile navigation">
-          <a href={`${base}#october`}>This October</a>
-          <a href={`${base}#participate`}>Find your people</a>
-          <a href={`${base}#story`}>The story</a>
-          <a href={`${base}#community`}>The community</a>
-          <Link href="/2025">2025 archive</Link>
+      {year ? (
+        <nav aria-label="Years">
+          {years.map((each) => (
+            <Link key={each} href={each === currentYear ? "/" : `/${each}`} aria-current={each === year ? "page" : undefined}>
+              {each}
+            </Link>
+          ))}
         </nav>
-      </details>
+      ) : (
+        <nav aria-label="Main">
+          <a href="#participate">Take part</a>
+        </nav>
+      )}
     </header>
   );
 }
 
 export function Footer() {
   return (
-    <footer className="site-footer wrap">
-      <div className="footer-top">
-        <Link className="wordmark" href="/">
-          HACKTOBERFEST
-          <span className="wordmark-bottom">
-            CEBU <span className="wordmark-year">/ 2026</span>
-          </span>
-        </Link>
-        <p>Made here. Shared everywhere.</p>
-        <nav aria-label="Footer navigation">
-          <Link href="/#participate">Get involved</Link>
-          <Link href="/2025">2025 archive</Link>
-          <a href="https://www.getcebby.com/">
-            Cebby <Arrow />
+    <>
+      <section className="dark join" id="participate">
+        <h2>There’s a place for you</h2>
+        <ul className="ways">
+          <li>
+            <h3>You’ve never built anything</h3>
+            <p>Come on your own and bring a question. You can code, design, write or test, and someone will show you how.</p>
+          </li>
+          <li>
+            <h3>You build things already</h3>
+            <p>Bring a project, or help a team get unstuck. Professionals come here to learn too.</p>
+          </li>
+          <li>
+            <h3>You run a community or company</h3>
+            <p>Give a workshop, lend a venue or mentor the teams. Volunteers run this, so every bit helps.</p>
+          </li>
+        </ul>
+        <div className="actions">
+          <a className="go light" href={facebook}>
+            Follow us for the next dates
           </a>
+          <a href="https://www.getcebby.com/events">Find a tech event in Cebu before then</a>
+        </div>
+        <svg
+          className="sky"
+          viewBox="0 30 1800 265"
+          role="img"
+          aria-label="Line drawing of the Cebu-Cordova bridge, Magellan’s Cross, Fort San Pedro, a jeepney and a guitar"
+          dangerouslySetInnerHTML={{ __html: skyline }}
+        />
+      </section>
+      <footer className="site-footer">
+        <p>
+          By <a href="https://cebutechcommunities.org">Cebu Tech Communities</a>, as part of the global{" "}
+          <a href="https://hacktoberfest.com/">Hacktoberfest</a>.
+        </p>
+        <nav aria-label="Footer">
+          <a href={facebook}>Facebook</a>
+          <a href="https://github.com/cebutechcommunities">GitHub</a>
+          <Link href="/code-of-conduct">Code of conduct</Link>
         </nav>
-      </div>
-      <div className="footer-bottom">
-        <span>A celebration of open source in Cebu, Philippines.</span>
-        <a href="https://hacktoberfest.com/">
-          Part of a global tradition <Arrow />
-        </a>
-      </div>
-    </footer>
-  );
-}
-
-export function ArchivePhoto({
-  file,
-  alt,
-  className = "",
-  eager = false,
-}: {
-  file: string;
-  alt: string;
-  className?: string;
-  eager?: boolean;
-}) {
-  return (
-    <div className={`archive-photo ${className}`}>
-      <img
-        src={`/images/2025/${file}`}
-        alt={alt}
-        width={1920}
-        height={1280}
-        loading={eager ? "eager" : "lazy"}
-        fetchPriority={eager ? "high" : "auto"}
-      />
-    </div>
-  );
-}
-
-export function Eyebrow({
-  number,
-  children,
-}: {
-  number?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <p className="eyebrow">
-      {number && <span className="section-number">{number} /</span>} {children}
-    </p>
+      </footer>
+    </>
   );
 }

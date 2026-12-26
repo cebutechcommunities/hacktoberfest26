@@ -1,0 +1,98 @@
+{
+  "gatherings": [
+    {
+      "date": "2026-10-03",
+      "title": "Opening Ceremony",
+      "step": "Start with an idea, or without one",
+      "about": "Talks on why open source matters and how to begin, and mentors for teams joining the project competition.",
+      "place": "lyf Cebu City",
+      "summary": "Opening salvo for the Philippines’ biggest open-source event. Mentoring for Open Source Project Competition joiners, plus talks on why open source matters and how to contribute or create projects.",
+      "time": {
+        "start": "09:00",
+        "end": "17:00",
+        "checkIn": null
+      },
+      "venue": {
+        "name": "lyf Cebu City",
+        "address": "E Capitol Rd"
+      },
+      "registrationUrl": null,
+      "eventUrl": "https://www.facebook.com/events/1123083846891808/"
+    },
+    {
+      "date": "2026-10-10",
+      "title": "Meetup: Open Source AI Models & Harnesses",
+      "step": "Learn by making",
+      "about": "Workshops on using and changing open AI models, and a checkpoint where teams get help with what’s stuck.",
+      "place": "DOST Region 7 Innovation Hub, Lahug",
+      "summary": "Workshops on using and modifying open-source / open-weight AI models and open-source AI harnesses. Also a checkpoint session for project competition participants.",
+      "time": {
+        "start": "09:00",
+        "end": "17:00",
+        "checkIn": "08:00"
+      },
+      "venue": {
+        "name": "DOST Region 7 Innovation Hub",
+        "address": "S&T Complex, Sudlon, Lahug"
+      },
+      "registrationUrl": "https://events.mlh.com/events/14973-hacktoberfest-meetup-cebu-city-x-cebu-tech-communities",
+      "eventUrl": "https://www.facebook.com/events/1767145084336466/"
+    },
+    {
+      "date": "2026-10-18",
+      "title": "Meetup: Deployment Day",
+      "step": "Put it online",
+      "about": "Workshops on getting a project off your laptop and onto the web, with one last checkpoint for teams.",
+      "place": "FROM HERE, Crossroads Mall",
+      "summary": "Workshops on deploying open-source projects and open-source / open-weight AI models to cloud platforms. Last checkpoint session for participants.",
+      "time": null,
+      "venue": null,
+      "registrationUrl": null,
+      "eventUrl": null
+    },
+    {
+      "date": "2026-10-25",
+      "title": "Awarding Ceremony & VIP Dinner",
+      "step": "Show it to Cebu",
+      "about": "Awards for the month’s projects, and a celebration to close it.",
+      "place": "lyf Cebu City",
+      "summary": "Celebration with open-source advocates, community leaders, and builders for the close of the event — awarding and VIP dinner.",
+      "time": null,
+      "venue": null,
+      "registrationUrl": null,
+      "eventUrl": null
+    }
+  ],
+  "projects": [
+    {
+      "slug": "agentica",
+      "name": "Agentica",
+      "about": "An infinite canvas for working with coding agents, with every change reviewed before it lands.",
+      "repo": "Neil-urk12/agentica"
+    },
+    {
+      "slug": "ayasib",
+      "name": "AyaSib",
+      "about": "Answers questions about Cebu City government services in Bisaya, with the official source.",
+      "repo": "methuselahnoreen/AyaSib"
+    },
+    {
+      "slug": "ghostbuster",
+      "name": "GhostBuster",
+      "about": "Fakes a phone call so you can slip out of an awkward moment. Speaks English, Tagalog and Cebuano.",
+      "repo": "JeriStack/GhostBuster"
+    },
+    {
+      "slug": "prehendo",
+      "name": "Prehendo",
+      "about": "A detective game that teaches junior high students to spot fake news.",
+      "repo": "FrncsLydzDev1321/prehendo"
+    },
+    {
+      "slug": "projecttrack",
+      "name": "ProjectTrack",
+      "about": "Puts scattered public records of DPWH projects across Cebu on one map that people can check.",
+      "repo": "kaids77/ProjectTRACK"
+    }
+  ]
+}

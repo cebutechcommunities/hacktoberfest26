@@ -1,0 +1,24 @@
+# The words and facts on the site
+
+Each year of Hacktoberfest Cebu is one file here. To change something on the site, change it in the file of that year.
+
+| To change | Edit |
+| --- | --- |
+| A gathering's date, place or description | `gatherings` in that year's file |
+| How many people came, or a link to the video | `attended` and `link` of that gathering |
+| A project | `projects` in that year's file |
+| A winner | add `"award": "Best overall project"` to the project |
+| A team's names, demo video or photo | `team`, `video` and `photo` of the project |
+| Organizers and sponsors | `organizers` and `supporters` in that year's file |
+| The everyday questions on the home page | `questions.json` |
+
+The site leaves out anything that isn't filled in, so an unfinished file still gives a good page. Only write what is confirmed.
+
+## Starting a new year
+
+The home page is always about the newest year.
+
+1. Copy the newest file, name it after the new year, and replace what's in it. `"projects": []` is fine until there are projects. Keep the four `step` texts if the month works the same way.
+2. Add the new file to the two lists at the top of `lib/editions.ts`.
+
+The year before then keeps its own page, with its gatherings, projects, winners and sponsors.

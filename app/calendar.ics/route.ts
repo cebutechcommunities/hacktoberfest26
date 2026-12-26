@@ -1,4 +1,5 @@
 import { gatherings } from "@/lib/content";
+import { currentYear } from "@/lib/editions";
 import { formatTime, gatheringTimes } from "@/lib/gathering-state";
 
 function calendarText(value: string) {
@@ -80,10 +81,10 @@ export function GET(request: Request) {
   const calendar = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Hacktoberfest Cebu//2026 dates//EN",
+    `PRODID:-//Hacktoberfest Cebu//${currentYear} dates//EN`,
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
-    "X-WR-CALNAME:Hacktoberfest Cebu 2026",
+    `X-WR-CALNAME:Hacktoberfest Cebu ${currentYear}`,
     ...events.flatMap((event) => ["BEGIN:VEVENT", ...calendarEvent(event), "END:VEVENT"]),
     "END:VCALENDAR",
     "",
@@ -91,7 +92,7 @@ export function GET(request: Request) {
   return new Response(calendar, {
     headers: {
       "Content-Type": "text/calendar; charset=utf-8",
-      "Content-Disposition": `attachment; filename="hacktoberfest-cebu-${date ?? "2026"}.ics"`,
+      "Content-Disposition": `attachment; filename="hacktoberfest-cebu-${date ?? currentYear}.ics"`,
       "Cache-Control": "public, max-age=3600",
     },
   });

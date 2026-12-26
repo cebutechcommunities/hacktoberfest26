@@ -1,0 +1,169 @@
+import type { Metadata } from "next";
+import { Header, Footer } from "@/components/site-chrome";
+import { PhotoProjects, ProjectList } from "@/components/project-list";
+import { SupporterCredits } from "@/components/supporter-credits";
+import { YearCells } from "@/components/weave";
+import { editionOf, type Contribution, type Gathering } from "@/lib/editions";
+import { siteOrigin, socialMetadata } from "@/lib/seo";
+
+export function editionMetadata(year: number): Metadata {
+  const { projects, gatherings } = editionOf(year);
+  const title = gatherings ? `How ${year} went` : `The ${year} projects`;
+  const description = gatherings
+    ? `Hacktoberfest Cebu ${year}: its ${gatherings.length} gatherings, ${projects.length} open-source projects, winners, organizers and sponsors.`
+    : `The ${projects.length} open-source projects of Hacktoberfest Cebu ${year}, with links to their code.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: `${siteOrigin}/${year}` },
+    ...socialMetadata(`${title} | Hacktoberfest Cebu`, description, `/${year}`),
+  };
+}
+
+function Timeline({ gatherings }: { gatherings: Gathering[] }) {
+  return (
+    <ol className="timeline">
+      {gatherings.map((event) => (
+        <li key={event.date} id={`oct-${event.date.slice(-2)}`}>
+          <time dateTime={event.date}>
+            October <b>{Number(event.date.slice(-2))}</b>
+          </time>
+          <div>
+            <h3>{event.title}</h3>
+            <p>{event.about}</p>
+            <p className="by">
+              {event.attended && `${event.attended} people came. `}
+              {event.place && `${event.place}. `}
+              {event.link && (
+                <a href={event.link.url} aria-label={`${event.link.label} of ${event.title}`}>
+                  {event.link.label}
+                </a>
+              )}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Contributions({ contributions }: { contributions: Contribution[] }) {
+  const awarded = contributions.filter((each) => each.award);
+  const others = contributions.filter((each) => !each.award);
+  return (
+    <div className="block" id="contributions">
+      <h2>Help for projects that already existed</h2>
+      <ul className="made">
+        {awarded.map((each) => (
+          <li key={each.url}>
+            <a href={each.url}>
+              {each.photo && (
+                // eslint-disable-next-line @next/next/no-img-element -- a local file, already sized
+                <img src={each.photo} width={1200} height={512} loading="lazy" alt={each.photoAlt ?? ""} />
+              )}
+              <h3>{each.by ?? each.title}</h3>
+              <p>
+                {each.by && `${each.title}, for `}
+                {each.project}
+              </p>
+              <p className="by">{each.award}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {others.length > 0 && (
+        <ul className="changes">
+          {others.map((each) => (
+            <li key={each.url}>
+              <a href={each.url}>{each.title}</a>
+              <span>{each.project}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+export function EditionPage({ year }: { year: number }) {
+  const { summary, gatherings, projects: all, contributions, judging, organizers, supporters } = editionOf(year);
+  const won = all.filter((project) => project.award);
+  const open = all.filter((project) => project.openToContributors);
+  const rest = all.filter((project) => !project.award && !project.openToContributors);
+  return (
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Header year={year} />
+      <main id="main">
+        <section className="edition">
+          <div>
+            <h1>October {year}</h1>
+            <p>
+              {summary ?? `${all.length} open-source projects from Hacktoberfest Cebu.`}
+              {!summary && won.length === 0 && " We have no awards on record for this year."}
+            </p>
+          </div>
+          <YearCells cells={all.map((project) => ({ ...project, year }))} />
+        </section>
+        {gatherings && (
+          <section id="timeline" className="after-hero">
+            <h2>How the month went</h2>
+            <Timeline gatherings={gatherings} />
+          </section>
+        )}
+        <section id="projects" className="after-hero">
+          {won.length > 0 && (
+            <div className="block">
+              <h2>The winners</h2>
+              {won.every((project) => project.photo) ? <PhotoProjects projects={won} /> : <ProjectList projects={won} />}
+            </div>
+          )}
+          {rest.length > 0 && (
+            <div className="block">
+              <h2>{won.length > 0 ? "Also built that month" : "The projects"}</h2>
+              <ProjectList projects={rest} />
+            </div>
+          )}
+          {open.length > 0 && (
+            <div className="block">
+              <h2>Projects that welcomed help</h2>
+              <ProjectList projects={open} />
+            </div>
+          )}
+          {contributions && <Contributions contributions={contributions} />}
+        </section>
+        {judging && (
+          <section id="judging" className="mist">
+            <h2>How the work was judged</h2>
+            <div className="judging">
+              {judging.map((group) => (
+                <table key={group.title}>
+                  <caption>{group.title}</caption>
+                  <tbody>
+                    {group.parts.map(([part, share]) => (
+                      <tr key={part}>
+                        <th scope="row">{part}</th>
+                        <td>{share}%</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                  {group.note && (
+                    <tfoot>
+                      <tr>
+                        <td colSpan={2}>{group.note}</td>
+                      </tr>
+                    </tfoot>
+                  )}
+                </table>
+              ))}
+            </div>
+          </section>
+        )}
+        {(organizers || supporters) && <SupporterCredits year={year} organizers={organizers} supporters={supporters} />}
+      </main>
+      <Footer />
+    </>
+  );
+}

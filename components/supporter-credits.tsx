@@ -1,72 +1,35 @@
 import Image from "next/image";
-import { organizers2025, supporters2025 } from "@/lib/supporters";
-import { Arrow } from "@/components/site-chrome";
+import type { Edition } from "@/lib/editions";
 
-export function SupporterCredits() {
+export function SupporterCredits({ year, organizers = [], supporters = [] }: { year: number } & Pick<Edition, "organizers" | "supporters">) {
   return (
-    <section className="supporter-credits" aria-labelledby="supporter-heading">
-      <div className="supporter-heading">
-        <div>
-          <p className="eyebrow">CARRYING THE THANKS FORWARD</p>
-          <h3 id="supporter-heading">The community behind 2025.</h3>
-        </div>
-        <a
-          className="text-link"
-          href="https://hf.cebutechcommunities.org/sponsor"
-        >
-          Original 2025 credits <Arrow />
-        </a>
-      </div>
-
-      <div className="organizer-band">
-        <p className="eyebrow">2025 ORGANIZERS &amp; CO-PRESENTERS</p>
-        <ul className="organizer-list">
-          {organizers2025.map((organizer) => (
-            <li key={organizer.name}>
-              <a className="organizer-link" href={organizer.href}>
-                <div className="organizer-logo">
-                  <Image
-                    src={organizer.logo}
-                    alt=""
-                    width={organizer.width}
-                    height={organizer.height}
-                    unoptimized
-                  />
-                </div>
-                <span className="organizer-name">
-                  {organizer.name} <Arrow />
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <dl className="supporter-groups">
-        {supporters2025.map((group) => (
-          <div className="supporter-group" key={group.label}>
+    <section className="dark" id="supporters">
+      <h2>Who made {year} happen</h2>
+      <ul className="organizers">
+        {organizers.map((organizer) => (
+          <li key={organizer.name}>
+            <a href={organizer.href}>
+              <Image src={organizer.logo} alt="" width={organizer.width} height={organizer.height} unoptimized />
+              {organizer.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <dl className="supporters">
+        {supporters.map((group) => (
+          <div key={group.label}>
             <dt>{group.label}</dt>
             <dd>
-              <ul>
-                {group.members.map((member) => (
-                  <li key={member.name}>
-                    <a href={member.href}>
-                      {member.name}
-                      <span className="supporter-arrow" aria-hidden="true">
-                        ↗
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              {group.members.map((member) => (
+                <a key={member.name} href={member.href}>
+                  {member.name}
+                </a>
+              ))}
             </dd>
           </div>
         ))}
       </dl>
-      <p className="supporter-note">
-        And to every volunteer, mentor, speaker, and contributor who made the
-        2025 celebration possible: daghang salamat.
-      </p>
+      <p>And every volunteer, mentor, speaker and contributor. Daghang salamat.</p>
     </section>
   );
 }
