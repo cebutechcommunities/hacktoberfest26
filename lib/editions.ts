@@ -58,6 +58,8 @@ export type Gathering = {
   attended?: string;
   hosts?: string[];
   link?: { label: string; url: string };
+  /** Photos, videos and anything else about it. */
+  moreLinks?: { label: string; url: string }[];
   poster?: Picture;
   // The rest feeds the calendar and the public event data. Leave out what isn't confirmed.
   summary?: string;

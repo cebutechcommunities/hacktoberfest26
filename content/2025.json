@@ -5,7 +5,7 @@
     {
       "date": "2025-10-05",
       "title": "Kickoff",
-      "about": "How to contribute to open source, and a chance to find teammates for the month.",
+      "about": "How to contribute to open source, with talks by Romar Mayer Micabalo and Zyndly Kent Baja. Karl Michael Dela Cruz led a design sprint, and people found teammates for the month.",
       "attended": "170+",
       "link": {
         "label": "Facebook video",
@@ -17,7 +17,13 @@
         "width": 1600,
         "height": 840,
         "alt": "Poster for the Cebu Hacktoberfest 2025 Kickoff, October 5, 9 AM to 6 PM, at The Company Cebu, Mandaue"
-      }
+      },
+      "moreLinks": [
+        {
+          "label": "Photos",
+          "url": "https://www.facebook.com/groups/philippinehackathons/posts/3332474533570210/"
+        }
+      ]
     },
     {
       "date": "2025-10-11",
@@ -706,6 +712,15 @@
       "builtWith": [
         "Django",
         "Tailwind CSS"
+      ],
+      "pictures": [
+        {
+          "src": "/images/2025/pizzapy-website.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "The PizzaPy website: Bringing Pizza and Python to Cebu",
+          "caption": "The live version in December 2026."
+        }
       ]
     },
     {
@@ -1307,5 +1322,9 @@
         }
       ]
     }
-  ]
+  ],
+  "recap": {
+    "label": "Read the full story, by Yurii Yankin",
+    "url": "https://blog.jscebu.org/hacktoberfest-cebu-2025-a-month-of-building-learning-and-showing-up-for-open-source-cc42b0c22ff0"
+  }
 }

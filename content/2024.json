@@ -21,6 +21,12 @@
         "Dorell James",
         "Neriah “BJ” Ato",
         "Zyndly Kent Baja"
+      ],
+      "moreLinks": [
+        {
+          "label": "Highlights video",
+          "url": "https://www.facebook.com/100064815843001/videos/416386414824072/"
+        }
       ]
     },
     {
@@ -57,7 +63,13 @@
         "width": 1600,
         "height": 838,
         "alt": "Poster for the Culminating and Awarding Day, October 27, 2024, 1 PM onwards, at enspace CBP"
-      }
+      },
+      "moreLinks": [
+        {
+          "label": "Photos",
+          "url": "https://x.com/LegalMatchPH/status/1850881512591286418"
+        }
+      ]
     }
   ],
   "projects": [
@@ -513,6 +525,43 @@
         {
           "name": "AI Gen Cebu",
           "href": "https://luma.com/ai-generation-cebu"
+        }
+      ]
+    },
+    {
+      "label": "Speakers",
+      "members": [
+        {
+          "name": "Prince John Santillan"
+        },
+        {
+          "name": "Avien Mexico Balois"
+        },
+        {
+          "name": "Neriah “BJ” Ato"
+        },
+        {
+          "name": "Keith R. Bennett"
+        },
+        {
+          "name": "Edwin Mak"
+        },
+        {
+          "name": "Guoqin Li"
+        }
+      ]
+    },
+    {
+      "label": "Judges",
+      "members": [
+        {
+          "name": "Joshua Louis Isanan"
+        },
+        {
+          "name": "Dan Allen Pantinople"
+        },
+        {
+          "name": "Ron Michael Khu"
         }
       ]
     }
