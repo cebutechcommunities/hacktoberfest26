@@ -126,7 +126,7 @@ export function ProjectPage({ year, project }: Props) {
               {example && (
                 <>
                   <h2>In use</h2>
-                  <pre tabIndex={0}>{example}</pre>
+                  <pre>{example}</pre>
                 </>
               )}
               {since && (
