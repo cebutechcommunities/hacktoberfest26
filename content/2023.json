@@ -1,94 +1,433 @@
 {
+  "summary": "One full day of learning what open source is, then working on it together. Fifteen projects were open for people to help with.",
+  "gatherings": [
+    {
+      "date": "2023-10-28",
+      "title": "Hacktoberfest day",
+      "about": "Talks in the morning on what open source is and how to contribute. After lunch, people split into groups to code on projects by Cebuano developers. There was swag for contributors.",
+      "place": "From Here, Crossroads Mall, Cebu City",
+      "hosts": [
+        "Dorell James",
+        "Neriah “BJ” Ato",
+        "Kaelle Gravador"
+      ],
+      "link": {
+        "label": "Event page",
+        "url": "https://events.mlh.com/events/10255-cebu-hacktoberfest-2023"
+      }
+    }
+  ],
   "projects": [
     {
       "slug": "awesome-cloud-cost-control",
-      "name": "awsome-cloud-cost-control",
+      "name": "awesome-cloud-cost-control",
       "about": "Curated list of cloud cost control resources",
-      "repo": "Funkmyster/awesome-cloud-cost-control"
+      "repo": "Funkmyster/awesome-cloud-cost-control",
+      "story": [
+        "A curated list of awesome cloud cost control blogs, podcasts, standards, projects, and examples"
+      ],
+      "features": [
+        "Gathers cost calculators, reporting tools, guides and courses.",
+        "Covers AWS, Azure, Google Cloud and Oracle Cloud, and tools that work across them."
+      ],
+      "team": [
+        {
+          "name": "Jacob Silva",
+          "github": "Funkmyster"
+        }
+      ]
     },
     {
       "slug": "awesome-cloud-security",
       "name": "awesome-cloud-security",
       "about": "Curated list of cloud security resources",
-      "repo": "Funkmyster/awesome-cloud-security"
+      "repo": "Funkmyster/awesome-cloud-security",
+      "story": [
+        "A curated list of awesome cloud security blogs, podcasts, standards, projects, and examples"
+      ],
+      "features": [
+        "Gathers tools, standards, courses, labs, blogs and podcasts.",
+        "Includes practice systems that are weak on purpose, for learning.",
+        "Covers containers, access control and responding to incidents."
+      ],
+      "team": [
+        {
+          "name": "Jacob Silva",
+          "github": "Funkmyster"
+        }
+      ]
     },
     {
       "slug": "awesome-supply-chain",
       "name": "awesome-supply-chain",
       "about": "Curated list of supply chain resources",
-      "repo": "Funkmyster/awesome-supply-chain"
+      "repo": "Funkmyster/awesome-supply-chain",
+      "story": [
+        "A curated list of awesome supply chain blogs, podcasts, standards, projects, and examples"
+      ],
+      "features": [
+        "Gathers open projects and examples for inventory, purchasing, manufacturing and warehouses.",
+        "Includes classic planning problems, such as routing vehicles and packing bins."
+      ],
+      "team": [
+        {
+          "name": "Jacob Silva",
+          "github": "Funkmyster"
+        }
+      ]
     },
     {
       "slug": "casaos-appstore-generator",
       "name": "casaos-appstore-generator",
       "about": "Appstore generator for CasaOS supporting multiple container registries",
-      "repo": "WisdomSky/CasaOS-Cool-Appstore-Generator"
+      "repo": "WisdomSky/CasaOS-Cool-Appstore-Generator",
+      "story": [
+        "Appstore generator for CasaOS supporting dockerhub and github packages container registries"
+      ],
+      "features": [
+        "Builds an extra app store for CasaOS, a system for running your own home server.",
+        "Looks up the newest version of every app.",
+        "Checks each app’s details before the store is published."
+      ],
+      "builtWith": [
+        "Node.js",
+        "Docker"
+      ],
+      "team": [
+        {
+          "name": "Pao Dayag",
+          "github": "WisdomSky"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2023/casaos-coolstore.webp",
+          "width": 1600,
+          "height": 789,
+          "alt": "The CasaOS app store open on a grid of apps with install buttons",
+          "caption": "From the project’s own code page."
+        }
+      ]
     },
     {
       "slug": "casaos-toolbox",
       "name": "casaos-toolbox",
       "about": "Additional features for CasaOS dashboard management",
-      "repo": "WisdomSky/CasaOS-Toolbox"
+      "repo": "WisdomSky/CasaOS-Toolbox",
+      "story": [
+        "Additional features for CasaOS including dashboard element management and access control"
+      ],
+      "features": [
+        "Hides apps and panels on the CasaOS dashboard.",
+        "Controls who can open which apps."
+      ],
+      "builtWith": [
+        "Docker",
+        "MariaDB"
+      ],
+      "team": [
+        {
+          "name": "Pao Dayag",
+          "github": "WisdomSky"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2023/casaos-toolbox.webp",
+          "width": 1600,
+          "height": 440,
+          "alt": "The CasaOS Toolbox dashboard with its App Hider and Panel Hider",
+          "caption": "From the maker’s own app store page."
+        }
+      ]
     },
     {
       "slug": "chessu",
       "name": "chessu",
       "about": "Online multiplayer chess web app.",
-      "repo": "dotnize/chessu"
+      "repo": "dotnize/chessu",
+      "features": [
+        "Plays chess against other people in real time.",
+        "Lets others watch a game and chat while it is on.",
+        "Keeps statistics and past games for players who make an account."
+      ],
+      "builtWith": [
+        "Next.js",
+        "Express",
+        "Socket.IO",
+        "PostgreSQL"
+      ],
+      "team": [
+        {
+          "name": "Nathaniel John Tampus",
+          "github": "dotnize"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2023/chessu.webp",
+          "width": 1279,
+          "height": 592,
+          "alt": "A chess game in progress in chessu, with the moves and a chat beside the board",
+          "caption": "From the project’s own code page."
+        }
+      ]
     },
     {
       "slug": "cloudflared-web",
       "name": "cloudflared-web",
       "about": "Docker image for managing Cloudflare Tunnel via web UI",
-      "repo": "WisdomSky/Cloudflared-web"
+      "repo": "WisdomSky/Cloudflared-web",
+      "story": [
+        "Docker image that packages both Cloudflared CLI and a UI for managing Cloudflare Tunnel via web browser"
+      ],
+      "features": [
+        "Puts a service from your home server online through a Cloudflare tunnel, without opening your network.",
+        "Starts and stops the tunnel with one click in the browser."
+      ],
+      "builtWith": [
+        "Docker",
+        "Node.js"
+      ],
+      "team": [
+        {
+          "name": "Pao Dayag",
+          "github": "WisdomSky"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2023/cloudflared-web.webp",
+          "width": 720,
+          "height": 420,
+          "alt": "Cloudflared-web with a field for a tunnel token and a Start button",
+          "caption": "From the project’s own code page. We blanked out the sample token."
+        }
+      ],
+      "links": [
+        {
+          "label": "Docker Hub",
+          "url": "https://hub.docker.com/r/wisdomsky/cloudflared-web"
+        }
+      ]
     },
     {
       "slug": "interior-designer-ai",
       "name": "interior-designer-ai",
       "about": "AI-powered room design generator",
-      "repo": "siegblink/interior-designer-ai"
+      "repo": "siegblink/interior-designer-ai",
+      "story": [
+        "Upload a sample room photo and get a design back in seconds"
+      ],
+      "features": [
+        "Redesigns a photo of your room in eight styles, from Scandinavian to industrial.",
+        "Lets you choose how far to go, from keeping the layout to rethinking the whole room.",
+        "Compares before and after with a slider."
+      ],
+      "builtWith": [
+        "Next.js",
+        "Replicate"
+      ],
+      "team": [
+        {
+          "name": "Siegfred Balona",
+          "github": "siegblink"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2023/interior-designer-ai.webp",
+          "width": 1600,
+          "height": 1040,
+          "alt": "Interior Designer AI with choices for theme, room type and style strength above a kitchen photo",
+          "caption": "From the project’s own code page."
+        }
+      ]
     },
     {
       "slug": "langcontrol",
       "name": "LangControl",
       "about": "LLM API and workflow management tool",
-      "repo": "RegulatedCloud/LangControl"
+      "repo": "RegulatedCloud/LangControl",
+      "story": [
+        "Quickly create and control your LLM api and workflow"
+      ],
+      "features": [
+        "Sets up the folders and files of a new project that uses AI language models.",
+        "Adds new features to it from ready-made patterns, including tests and diagrams."
+      ],
+      "builtWith": [
+        "Python"
+      ],
+      "team": [
+        {
+          "name": "Jacob Silva",
+          "github": "Funkmyster"
+        }
+      ]
     },
     {
       "slug": "pkgx-ossapp",
       "name": "ossapp",
       "about": "Streamlined package installation interface",
-      "repo": "pkgxdev/ossapp"
+      "repo": "pkgxdev/ossapp",
+      "story": [
+        "Query expansive pkgdb and install desired package versions with one click"
+      ],
+      "features": [
+        "Installs and updates developer tools from a window instead of typed commands.",
+        "Is translated into several languages by volunteers."
+      ],
+      "builtWith": [
+        "Svelte",
+        "Electron",
+        "Tailwind CSS"
+      ],
+      "links": [
+        {
+          "label": "pkgx, which it runs on",
+          "url": "/2023/pkgx"
+        }
+      ],
+      "since": "Its makers have stopped working on it and closed its code page to changes.",
+      "pictures": [
+        {
+          "src": "/images/2023/ossapp.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "The ossapp website above the app, open on its Discover page",
+          "caption": "Its website in December 2026."
+        }
+      ],
+      "url": "https://pkgx.app"
     },
     {
       "slug": "pkgx-pantry",
       "name": "pantry",
       "about": "Build library for pkgx packages",
-      "repo": "pkgxdev/pantry"
+      "repo": "pkgxdev/pantry",
+      "story": [
+        "Build library of all packages pkgx enables user to install"
+      ],
+      "features": [
+        "Holds the recipes that tell pkgx how to build and run each tool.",
+        "Welcomes a recipe for a tool that is still missing."
+      ],
+      "links": [
+        {
+          "label": "pkgx, which uses it",
+          "url": "/2023/pkgx"
+        }
+      ]
     },
     {
       "slug": "pkgx",
       "name": "pkgx",
       "about": "Next-gen cross-platform package manager",
-      "repo": "pkgxdev/pkgx"
+      "repo": "pkgxdev/pkgx",
+      "story": [
+        "Blazingly fast, standalone, cross‐platform binary that runs anything"
+      ],
+      "features": [
+        "Runs a developer tool without installing it first.",
+        "Runs any version of a tool, side by side.",
+        "Comes as one small program that needs nothing else."
+      ],
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://pkgx.dev"
+        }
+      ],
+      "example": "$ deno\ncommand not found: deno\n\n$ pkgx deno\nDeno 2.1.4\n\n$ pkgx node@14 --version\nNode.js v14.21.3"
     },
     {
       "slug": "rize-opensource",
       "name": "rize-opensource",
       "about": "Simple app for streamlining workplace tasks with MongoDB integration",
-      "repo": "HEYYOUDAREL/rize-opensource"
+      "repo": "HEYYOUDAREL/rize-opensource",
+      "features": [
+        "Keeps lists of clients, agencies and locations in one place.",
+        "Adds, edits and counts entries from the same screen."
+      ],
+      "builtWith": [
+        "React",
+        "Bootstrap",
+        "MongoDB"
+      ],
+      "team": [
+        {
+          "name": "Darel Rivas",
+          "github": "HEYYOUDAREL"
+        }
+      ]
     },
     {
       "slug": "stacks",
       "name": "stacks",
       "about": "Type-safe full-stack framework for Artisans",
-      "repo": "stacksjs/stacks"
+      "repo": "stacksjs/stacks",
+      "story": [
+        "Type-safe full-stack framework for developing modern clouds, apps & framework-agnostic libraries"
+      ],
+      "features": [
+        "Builds websites, desktop and phone apps, and command-line tools from one codebase.",
+        "Sets up and maintains the cloud servers they run on."
+      ],
+      "builtWith": [
+        "TypeScript"
+      ],
+      "pictures": [
+        {
+          "src": "/images/2023/stacks.webp",
+          "width": 1040,
+          "height": 680,
+          "alt": "The Stacks dashboard with system health, recent activity and quick links",
+          "caption": "The dashboard, from the project’s own code page."
+        }
+      ]
     },
     {
       "slug": "weavedb",
       "name": "weavedb",
       "about": "Decentralized NoSQL Database as a smart contract on Arweave",
-      "repo": "weavedb/weavedb"
+      "repo": "weavedb/weavedb",
+      "features": [
+        "Stores data on a network of computers instead of one company’s server.",
+        "Lets anyone check that the data is genuine, using mathematical proofs."
+      ],
+      "builtWith": [
+        "Arweave"
+      ],
+      "pictures": [
+        {
+          "src": "/images/2023/weavedb.webp",
+          "width": 733,
+          "height": 670,
+          "alt": "A hand-drawn diagram of how WeaveDB moves data between memory, disk and Arweave",
+          "caption": "How it works, from the project’s own documentation."
+        }
+      ]
+    }
+  ],
+  "organizers": [
+    {
+      "name": "JavaScript Cebu",
+      "href": "https://www.jscebu.org/",
+      "logo": "/images/2025/organizers/javascript-cebu.png",
+      "width": 393,
+      "height": 100
+    }
+  ],
+  "supporters": [
+    {
+      "label": "With",
+      "members": [
+        {
+          "name": "Cebu Tech Communities",
+          "href": "https://www.facebook.com/cebutechcommunities"
+        }
+      ]
     }
   ]
 }

@@ -106,31 +106,211 @@
       "slug": "agentica",
       "name": "Agentica",
       "about": "An infinite canvas for working with coding agents, with every change reviewed before it lands.",
-      "repo": "Neil-urk12/agentica"
+      "repo": "Neil-urk12/agentica",
+      "features": [
+        "Puts notes, drawings, files and coding agents side by side on one big canvas.",
+        "Shows every change an agent suggests, so you can accept it or drop it.",
+        "Runs on your own computer, with no account."
+      ],
+      "builtWith": [
+        "Tauri",
+        "Svelte"
+      ],
+      "team": [
+        {
+          "name": "Neil Jhonreise R. Vallecer",
+          "github": "Neil-urk12"
+        }
+      ],
+      "url": "https://aagentica.pages.dev",
+      "pictures": [
+        {
+          "src": "/images/2026/agentica.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "The Agentica website: Give your agents a place to think, beside notes and drawings joined on a canvas",
+          "caption": "Its website in December 2026."
+        }
+      ]
     },
     {
       "slug": "ayasib",
       "name": "AyaSib",
       "about": "Answers questions about Cebu City government services in Bisaya, with the official source.",
-      "repo": "methuselahnoreen/AyaSib"
+      "repo": "methuselahnoreen/AyaSib",
+      "features": [
+        "Answers in Bisaya with a short checklist: what to bring, where to go, the fee and how long it takes.",
+        "Shows the official source and the date it was last checked.",
+        "Says so when it isn’t sure, instead of guessing.",
+        "Keeps track of what you already have, before you leave the house."
+      ],
+      "builtWith": [
+        "Next.js",
+        "Qwen, an open AI model"
+      ],
+      "team": [
+        {
+          "name": "Methus",
+          "role": "Project manager and frontend",
+          "github": "methuselahnoreen"
+        },
+        {
+          "name": "Irish",
+          "role": "Frontend"
+        },
+        {
+          "name": "Stephanie",
+          "role": "Backend"
+        },
+        {
+          "name": "Elizah",
+          "role": "Backend"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2026/ayasib.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "The AyaSib home page in Bisaya, asking Andam Na?",
+          "caption": "The live version in December 2026."
+        }
+      ],
+      "url": "https://ayasib.vercel.app"
     },
     {
       "slug": "ghostbuster",
       "name": "GhostBuster",
       "about": "Fakes a phone call so you can slip out of an awkward moment. Speaks English, Tagalog and Cebuano.",
-      "repo": "JeriStack/GhostBuster"
+      "repo": "JeriStack/GhostBuster",
+      "features": [
+        "Rings like a real call, with your own caller name, photo, ringtone and recorded voice.",
+        "Blacks out the screen, so a double tap under the table sets up the call.",
+        "Works without a connection. No real call is made."
+      ],
+      "builtWith": [
+        "Flutter"
+      ],
+      "team": [
+        {
+          "name": "Jeril Mark Estinsu",
+          "role": "Lead maintainer"
+        },
+        {
+          "name": "Kevin Quijano",
+          "role": "Maintainer"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2026/ghostbuster.webp",
+          "width": 640,
+          "height": 640,
+          "alt": "The GhostBuster mascot: a ghost holding a ringing phone",
+          "caption": "The project’s mascot."
+        }
+      ],
+      "teamName": "VC Devs"
     },
     {
       "slug": "prehendo",
       "name": "Prehendo",
       "about": "A detective game that teaches junior high students to spot fake news.",
-      "repo": "FrncsLydzDev1321/prehendo"
+      "repo": "FrncsLydzDev1321/prehendo",
+      "features": [
+        "Shows students made-up posts and articles to investigate.",
+        "Teaches six tricks, such as fake experts, old photos and misleading headlines.",
+        "Lets teachers make new cases with AI, and approve each one before students see it.",
+        "Needs no login or personal details from students."
+      ],
+      "builtWith": [
+        "Next.js",
+        "Supabase",
+        "Gemma and GPT-OSS, open AI models"
+      ]
     },
     {
       "slug": "projecttrack",
       "name": "ProjectTrack",
       "about": "Puts scattered public records of DPWH projects across Cebu on one map that people can check.",
-      "repo": "kaids77/ProjectTRACK"
+      "repo": "kaids77/ProjectTRACK",
+      "features": [
+        "Maps public works projects across all 53 cities and towns of Cebu.",
+        "Lets people report from the site with a photo, and checks that they were really there.",
+        "Looks for signs that a photo was edited or reused.",
+        "Answers questions about projects and contractors."
+      ],
+      "builtWith": [
+        "React",
+        "React Native",
+        "FastAPI",
+        "Neo4j"
+      ],
+      "pictures": [
+        {
+          "src": "/images/2026/projecttrack.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "ProjectTrack’s map of Cebu with panels for places and project status",
+          "caption": "The live version in December 2026."
+        }
+      ],
+      "url": "https://projecttrack.pages.dev/"
+    }
+  ],
+  "supporters": [
+    {
+      "label": "Principal sponsors",
+      "members": [
+        {
+          "name": "lyf Cebu City",
+          "href": "https://www.discoverasr.com/en/lyf/philippines/lyf-cebu-city"
+        },
+        {
+          "name": "GitHub Education",
+          "href": "https://github.com/education"
+        }
+      ]
+    },
+    {
+      "label": "Senior sponsor",
+      "members": [
+        {
+          "name": "DOST Central Visayas"
+        }
+      ]
+    },
+    {
+      "label": "Junior sponsors",
+      "members": [
+        {
+          "name": "From Here Coworking"
+        },
+        {
+          "name": "Tutorials Dojo"
+        }
+      ]
+    },
+    {
+      "label": "Community partners",
+      "members": [
+        {
+          "name": "Hacktoberfest",
+          "href": "https://hacktoberfest.com/"
+        },
+        {
+          "name": "Major League Hacking",
+          "href": "https://mlh.io/"
+        },
+        {
+          "name": "DEV",
+          "href": "https://dev.to/"
+        },
+        {
+          "name": "DigitalOcean",
+          "href": "https://www.digitalocean.com/"
+        }
+      ]
     }
   ]
 }

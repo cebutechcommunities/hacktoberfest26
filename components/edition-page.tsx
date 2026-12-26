@@ -10,7 +10,7 @@ export function editionMetadata(year: number): Metadata {
   const { projects, gatherings } = editionOf(year);
   const title = gatherings ? `How ${year} went` : `The ${year} projects`;
   const description = gatherings
-    ? `Hacktoberfest Cebu ${year}: its ${gatherings.length} gatherings, ${projects.length} open-source projects, winners, organizers and sponsors.`
+    ? `Hacktoberfest Cebu ${year}: its ${gatherings.length === 1 ? "gathering" : `${gatherings.length} gatherings`}, ${projects.length} open-source projects, ${projects.some(({ award }) => award) ? "winners, organizers and sponsors" : "and who organized it"}.`
     : `The ${projects.length} open-source projects of Hacktoberfest Cebu ${year}, with links to their code.`;
   return {
     title,
@@ -41,6 +41,10 @@ function Timeline({ gatherings }: { gatherings: Gathering[] }) {
                 </a>
               )}
             </p>
+            {event.poster && (
+              // eslint-disable-next-line @next/next/no-img-element -- a local file, already sized
+              <img src={event.poster.src} width={event.poster.width} height={event.poster.height} loading="lazy" alt={event.poster.alt} />
+            )}
           </div>
         </li>
       ))}
@@ -67,6 +71,7 @@ function Contributions({ contributions }: { contributions: Contribution[] }) {
                 {each.by && `${each.title}, for `}
                 {each.project}
               </p>
+              {each.impact && <p>{each.impact}</p>}
               <p className="by">{each.award}</p>
             </a>
           </li>
@@ -110,7 +115,7 @@ export function EditionPage({ year }: { year: number }) {
         </section>
         {gatherings && (
           <section id="timeline" className="after-hero">
-            <h2>How the month went</h2>
+            <h2>{gatherings.length > 1 ? "How the month went" : "How it went"}</h2>
             {flow && <p>{flow}</p>}
             {recap && (
               <p>
@@ -124,19 +129,19 @@ export function EditionPage({ year }: { year: number }) {
           {won.length > 0 && (
             <div className="block">
               <h2>The winners</h2>
-              {won.every((project) => project.photo) ? <PhotoProjects projects={won} /> : <ProjectList projects={won} />}
+              {won.every((project) => project.photo) ? <PhotoProjects year={year} projects={won} /> : <ProjectList year={year} projects={won} />}
             </div>
           )}
           {rest.length > 0 && (
             <div className="block">
               <h2>{won.length > 0 ? "Also built that month" : "The projects"}</h2>
-              <ProjectList projects={rest} />
+              <ProjectList year={year} projects={rest} />
             </div>
           )}
           {open.length > 0 && (
             <div className="block">
               <h2>Projects that welcomed help</h2>
-              <ProjectList projects={open} />
+              <ProjectList year={year} projects={open} />
             </div>
           )}
           {contributions && <Contributions contributions={contributions} />}

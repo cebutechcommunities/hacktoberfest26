@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedProgram = [
@@ -93,12 +94,12 @@ test("home says what Hacktoberfest Cebu is, how the month works and how to take 
       assert.ok(html.includes(`<span>${title}, `), title);
       assert.ok(html.includes(`id="oct-${date.slice(-2)}"`), date);
     }
-    for (const year of [2026, ...Object.keys(pastYears)]) assert.ok(html.includes(`href="/${year}"`), year);
+    const header = html.slice(html.indexOf("<header"), html.indexOf("</header>"));
+    for (const year of [2026, ...Object.keys(pastYears)]) assert.ok(header.includes(`href="/${year}"`), year);
     // Every question leads to a project that is really listed.
-    const asked = [...html.matchAll(/<a href="(\/(?:\d{4})?)#([\w-]+)"[^>]*>(?:<img[^>]*>)?<h3>/g)];
+    const asked = [...html.matchAll(/<a href="(\/\d{4}\/[\w-]+)"[^>]*>(?:<img[^>]*>)?<h3>/g)];
     assert.equal(asked.length, 7);
-    for (const [, page, id] of asked)
-      assert.ok((await (await request(page)).text()).includes(`<li id="${id}"`), id);
+    for (const [, page] of asked) assert.equal((await request(page)).status, 200, page);
     assert.match(html, /property="og:image"/);
   }
 });
@@ -115,6 +116,17 @@ test("2026 has a record of its own: gatherings in order, who hosted them, and pr
   assert.doesNotMatch(html, /The winners/);
 });
 
+test("every picture exists, has a size and says what it shows", async () => {
+  for (const year of [2020, 2021, 2023, 2024, 2025, 2026]) {
+    const { projects, gatherings = [] } = JSON.parse(await readFile(new URL(`../content/${year}.json`, import.meta.url), "utf8"));
+    const pictures = [...projects.flatMap((project) => project.pictures ?? []), ...gatherings.flatMap(({ poster }) => poster ?? [])];
+    for (const { src, width, height, alt } of pictures) {
+      await access(new URL(`../public${src}`, import.meta.url));
+      assert.ok(width > 0 && height > 0 && alt, src);
+    }
+  }
+});
+
 test("every earlier year has a page with all its projects", async () => {
   for (const [year, count] of Object.entries(pastYears)) {
     const response = await request(`/${year}`);
@@ -126,19 +138,39 @@ test("every earlier year has a page with all its projects", async () => {
   for (const name of ["Totoo Ba Ito?", "Barangay Konek", "Quiz Attack", "BayanihanCebu", "Yurii Yankin", "Neil Vallecer"])
     assert.ok(html.includes(name), name);
   // How the year went: gatherings with attendance, teams, demos, judging, organizers and sponsors.
-  for (const each of ["Lisk Pitching Day", "170+ people came", "John Cez Casupanan", "https://youtu.be/CbO9pHo4uVQ", "How the work was judged", "Ethereum Philippines", "LegalMatch Philippines"])
+  for (const each of ["Lisk Pitching Day", "170+ people came", "John Cez Casupanan", "https://youtu.be/CbO9pHo4uVQ", "How the work was judged", "Ethereum Philippines", "LegalMatch Philippines", "Added a new Criteria page"])
     assert.ok(html.includes(each), each);
   assert.equal(html.match(/<time dateTime="2025-10-/g)?.length, 5);
+});
+
+test("every project has a page with its details and people", async () => {
+  let count = 0;
+  for (const year of [2026, ...Object.keys(pastYears)]) {
+    const list = await (await request(`/${year}`)).text();
+    const pages = new Set([...list.matchAll(/href="(\/\d{4}\/[^"#]+)"/g)].map(([, path]) => path));
+    for (const path of pages) {
+      const response = await request(path);
+      assert.equal(response.status, 200, path);
+      assert.doesNotMatch(await response.text(), /[\w.+-]+@(?:gmail|yahoo|outlook|hotmail)\./, path);
+    }
+    count += pages.size;
+  }
+  assert.equal(count, 73);
+  const html = (await (await request("/2025/totoo-ba-ito")).text()).replaceAll("<!-- -->", "");
+  for (const each of ["official FDA Datasets", "Flutter mobile developer", "https://github.com/Cezzyy", "https://totoo-ba.pages.dev/", "youtube-nocookie.com/embed/CbO9pHo4uVQ", "October 22, 2025", "Best overall project, 2025"])
+    assert.ok(html.includes(each), each);
+  for (const path of ["/2024/totoo-ba-ito", "/2025/nothing", "/1999/varo-dev"])
+    assert.equal((await request(path)).status, 404, path);
 });
 
 test("addresses of the original site lead to the same project here", async () => {
   for (const [from, to] of [
     ["/projects", "/2025#projects"],
     ["/projects/2020", "/2020#projects"],
-    ["/projects/varo-dev", "/2024#varo-dev"],
-    ["/projects/submitted/totoo-ba-ito", "/2025#totoo-ba-ito"],
-    ["/projects/submitted/quiz-attack-ai-powered-quiz-battles", "/2025#quiz-attack-ai-powered-quiz-battles"],
-    ["/projects/submitted/what-can-i-cook", "/2025#what-can-i-cook-2025"],
+    ["/projects/varo-dev", "/2024/varo-dev"],
+    ["/projects/submitted/totoo-ba-ito", "/2025/totoo-ba-ito"],
+    ["/projects/submitted/quiz-attack-ai-powered-quiz-battles", "/2025/quiz-attack-ai-powered-quiz-battles"],
+    ["/projects/submitted/what-can-i-cook", "/2025/what-can-i-cook-2025"],
     ["/contributions/best-open-source-contribution/2025", "/2025#contributions"],
     ["/events", "/2025#timeline"],
     ["/criteria", "/2025#judging"],
@@ -149,8 +181,9 @@ test("addresses of the original site lead to the same project here", async () =>
     assert.equal(response.status, 307, from);
     const target = new URL(response.headers.get("location"), "http://localhost");
     assert.equal(target.pathname + target.hash, to);
-    const page = await (await request(target.pathname)).text();
-    assert.ok(page.includes(`id="${target.hash.slice(1)}"`), to);
+    const page = await request(target.pathname);
+    assert.equal(page.status, 200, to);
+    if (target.hash) assert.ok((await page.text()).includes(`id="${target.hash.slice(1)}"`), to);
   }
 });
 
@@ -316,7 +349,10 @@ test("sitemap lists canonical public pages and robots permits crawling", async (
   assert.match(sitemap.headers.get("Content-Type"), /application\/xml/);
   const xml = await sitemap.text();
   assert.match(xml, /<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">/);
-  assert.deepEqual([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]), ["/", "/2026", "/2025", "/2024", "/2023", "/2021", "/2020"].map((path) => canonicalOrigin + path));
+  const listed = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+  assert.deepEqual(listed.slice(0, 7), ["/", "/2026", "/2025", "/2024", "/2023", "/2021", "/2020"].map((path) => canonicalOrigin + path));
+  assert.equal(new Set(listed).size, 7 + 73);
+  assert.ok(listed.includes(`${canonicalOrigin}/2025/totoo-ba-ito`));
   assert.doesNotMatch(xml, /\/api\/|calendar\.ics|lastmod/);
   const robots = await request("/robots.txt");
   assert.equal(robots.status, 200);

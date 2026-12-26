@@ -4,49 +4,227 @@
       "slug": "idpass-lite",
       "name": "idpass-lite",
       "about": "A library to create and interact with secure and biometrically-binding QR code identity cards",
-      "repo": "idpass/idpass-lite"
+      "repo": "idpass/idpass-lite",
+      "features": [
+        "Puts a person’s identity details in a QR code card.",
+        "Ties the card to its holder with biometrics.",
+        "Signs and encrypts the card, so it can’t be quietly changed."
+      ],
+      "builtWith": [
+        "C++",
+        "Java"
+      ],
+      "pictures": [
+        {
+          "src": "/images/2021/idpass-lite.webp",
+          "width": 625,
+          "height": 314,
+          "alt": "A QR code beside made-up identity details",
+          "caption": "A sample card with made-up details, from the project’s code page."
+        }
+      ],
+      "links": [
+        {
+          "label": "Documentation",
+          "url": "https://github.com/idpass/idpass-lite/wiki"
+        }
+      ]
     },
     {
       "slug": "quizshare",
       "name": "quizshare",
       "about": "Create quizzes and share it with others",
-      "repo": "mjcarnaje/quizshare"
+      "repo": "mjcarnaje/quizshare",
+      "features": [
+        "Lets anyone make a quiz, publish it and share it.",
+        "Lets others find quizzes, take them and see their results."
+      ],
+      "builtWith": [
+        "Next.js",
+        "GraphQL",
+        "Express",
+        "PostgreSQL"
+      ],
+      "team": [
+        {
+          "name": "Michael James Carnaje",
+          "github": "mjcarnaje"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2021/quizshare.webp",
+          "width": 1440,
+          "height": 560,
+          "alt": "The Quizshare home page with a search bar, sign up button and an empty list of quizzes",
+          "caption": "Run from its public code in December 2026, before any quiz was added."
+        }
+      ]
     },
     {
       "slug": "sanity-plugin-asset-source-pexels",
       "name": "sanity-plugin-asset-source-pexels",
       "about": "Use Pexels.com as media source for Sanity Studio",
-      "repo": "dorelljames/sanity-plugin-asset-source-pexels"
+      "repo": "dorelljames/sanity-plugin-asset-source-pexels",
+      "features": [
+        "Searches Pexels for free photos without leaving Sanity Studio.",
+        "Adds the chosen photo straight to the project."
+      ],
+      "builtWith": [
+        "TypeScript",
+        "Sanity Studio"
+      ],
+      "team": [
+        {
+          "name": "Dorell James",
+          "github": "dorelljames"
+        }
+      ],
+      "links": [
+        {
+          "label": "Install it from npm",
+          "url": "https://www.npmjs.com/package/sanity-plugin-asset-source-pexels"
+        }
+      ]
     },
     {
       "slug": "sanity-plugin-netlify-deploy-status-badge",
       "name": "sanity-plugin-netlify-deploy-status-badge",
       "about": "Display Netlify's status badge in Sanity Studio and your site's recent deploys. Plus, trigger a new build if you want to!",
-      "repo": "dorelljames/sanity-plugin-netlify-deploy-status-badge"
+      "repo": "dorelljames/sanity-plugin-netlify-deploy-status-badge",
+      "features": [
+        "Shows whether a website’s latest version went live, right where its content is edited.",
+        "Lists the recent versions.",
+        "Puts a new version online with one button."
+      ],
+      "builtWith": [
+        "TypeScript",
+        "Sanity Studio",
+        "Netlify"
+      ],
+      "team": [
+        {
+          "name": "Dorell James",
+          "github": "dorelljames"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2021/netlify-deploy-status.webp",
+          "width": 1600,
+          "height": 1043,
+          "alt": "A list of recent site deploys inside Sanity Studio, with a Trigger Deploy button",
+          "caption": "From the project’s own code page."
+        }
+      ],
+      "links": [
+        {
+          "label": "Install it from npm",
+          "url": "https://www.npmjs.com/package/sanity-plugin-netlify-deploy-status-badge"
+        }
+      ]
     },
     {
       "slug": "smartscanner-capacitor",
       "name": "smartscanner-capacitor",
       "about": "Capacitor plugin for the SmartScanner Core library to scan MRZ, NFC and barcodes",
-      "repo": "idpass/smartscanner-capacitor"
+      "repo": "newlogic/smartscanner-capacitor",
+      "features": [
+        "Adds ID scanning to phone apps made with Capacitor.",
+        "Reads the lines of text at the bottom of a passport, NFC chips and barcodes."
+      ],
+      "builtWith": [
+        "Capacitor",
+        "Android"
+      ],
+      "links": [
+        {
+          "label": "SmartScanner Core, the library it uses",
+          "url": "/2021/smartscanner-core"
+        },
+        {
+          "label": "Install it from npm",
+          "url": "https://www.npmjs.com/package/@idpass/smartscanner-capacitor"
+        }
+      ]
     },
     {
       "slug": "smartscanner-cordova",
       "name": "smartscanner-cordova",
       "about": "Cordova plugin for the SmartScanner Core library to scan MRZ, NFC and barcodes",
-      "repo": "idpass/smartscanner-cordova"
+      "repo": "newlogic/smartscanner-cordova",
+      "features": [
+        "Adds ID scanning to phone apps made with Cordova.",
+        "Reads the lines of text at the bottom of a passport, NFC chips, barcodes and printed text."
+      ],
+      "builtWith": [
+        "Cordova",
+        "Android"
+      ],
+      "links": [
+        {
+          "label": "SmartScanner Core, the library it uses",
+          "url": "/2021/smartscanner-core"
+        },
+        {
+          "label": "Install it from npm",
+          "url": "https://www.npmjs.com/package/@idpass/smartscanner-cordova"
+        }
+      ]
     },
     {
       "slug": "smartscanner-core",
       "name": "smartscanner-core",
       "about": "ID scanning Android app and library. Supports MRZ, NFC, Barcodes, and ID PASS Lite cards.",
-      "repo": "idpass/smartscanner-core"
+      "repo": "newlogic/smartscanner-core",
+      "features": [
+        "Reads the lines of text at the bottom of a passport.",
+        "Reads NFC chips, barcodes and ID PASS Lite cards.",
+        "Reads printed text.",
+        "Can be opened from other apps, such as the survey tool ODK."
+      ],
+      "builtWith": [
+        "Android"
+      ],
+      "links": [
+        {
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=org.newlogic.smartscanner"
+        },
+        {
+          "label": "ID PASS Lite",
+          "url": "/2021/idpass-lite"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2021/smartscanner.webp",
+          "width": 360,
+          "height": 720,
+          "alt": "The SmartScanner app with choices to scan an MRZ code, barcode, QR code or ID PASS Lite card",
+          "caption": "From its Google Play page."
+        }
+      ]
     },
     {
       "slug": "toolpress",
       "name": "toolpress",
       "about": "ToolPress is a Next.js app to display a list of tools (posts) from WordPress",
-      "repo": "laxmariappan/toolpress"
+      "repo": "laxmariappan/toolpress",
+      "features": [
+        "Turns the posts of a WordPress site into a browsable list of tools."
+      ],
+      "builtWith": [
+        "Next.js",
+        "GraphQL",
+        "WordPress"
+      ],
+      "team": [
+        {
+          "name": "Lax Mariappan",
+          "github": "laxmariappan"
+        }
+      ]
     }
   ]
 }

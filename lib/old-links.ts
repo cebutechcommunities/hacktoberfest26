@@ -7,10 +7,10 @@ export const oldLinks = [
   ...pastYears.flatMap((year) =>
     editionOf(year).projects.map(({ slug }) => ({
       source: year === 2025 ? `/projects/submitted/${slug.replace("what-can-i-cook-2025", "what-can-i-cook")}` : `/projects/${slug}`,
-      destination: `/${year}#${slug}`,
+      destination: `/${year}/${slug}`,
     })),
   ),
-  { source: "/projects/cebby", destination: "/2025#cebby" },
+  { source: "/projects/cebby", destination: "/2025/cebby" },
   { source: "/contributions", destination: "/2025#contributions" },
   { source: "/contributions/best-open-source-contribution", destination: "/2025#contributions" },
   { source: "/contributions/best-open-source-contribution/2025", destination: "/2025#contributions" },
