@@ -963,3 +963,147 @@ main:has(> .dark:last-child) + .join {
     transition: none;
   }
 }
+
+/* Motion. Things arrive once and then stay still; components/motion.tsx says when. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+  }
+  @keyframes unveil {
+    from {
+      clip-path: inset(0 0 100% 0);
+      scale: 1.05;
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes draw {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  /* On arrival */
+  .hero > div > *,
+  .edition > div > *,
+  .project > h1,
+  .project > p {
+    animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .hero > div > :nth-child(2),
+  .edition > div > :nth-child(2),
+  .project > .lead {
+    animation-delay: 90ms;
+  }
+  .hero > div > :nth-child(3),
+  .project > .by {
+    animation-delay: 180ms;
+  }
+  .hero img,
+  .project .lead-picture img {
+    animation: unveil 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .hero figure {
+    overflow: clip;
+  }
+  /* As the reader gets there */
+  .rise.wait,
+  .rule.wait > *,
+  .weave.wait path {
+    opacity: 0;
+  }
+  .weave.wait path {
+    animation: none;
+  }
+  .unveil.wait {
+    clip-path: inset(0 0 100% 0);
+  }
+  .rise.in,
+  .rule.in > * {
+    animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--wait) backwards;
+  }
+  .unveil.in {
+    animation: unveil 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--wait) backwards;
+  }
+  .rule {
+    --rule: var(--ink);
+    position: relative;
+    border-top-color: transparent !important;
+  }
+  .changes .rule {
+    --rule: var(--line);
+  }
+  .supporters .rule {
+    --rule: #ffffff40;
+  }
+  .rule::before {
+    content: "";
+    position: absolute;
+    inset: -2px 0 auto;
+    height: 2px;
+    background: var(--rule);
+    transform-origin: 0 50%;
+  }
+  .changes .rule::before,
+  .supporters .rule::before {
+    top: -1px;
+    height: 1px;
+  }
+  .rule.wait::before {
+    transform: scaleX(0);
+  }
+  .rule.in::before {
+    animation: draw 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--wait) backwards;
+  }
+  /* Under the pointer */
+  .projects li,
+  .asked a {
+    position: relative;
+  }
+  .projects li::after,
+  .asked li:not(.pictured) a::after {
+    content: "";
+    position: absolute;
+    inset: -2px 0 auto;
+    height: 4px;
+    background: var(--mango);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .projects li:has(h3 a:hover)::after,
+  .asked a:hover::after,
+  .asked a:focus-visible::after {
+    transform: none;
+  }
+  .asked img {
+    transition: transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+  .asked a:hover img {
+    transform: translateY(-6px);
+  }
+  .site-header nav a {
+    transition: border-color 0.2s;
+  }
+  .go {
+    transition:
+      background 0.2s,
+      transform 0.2s;
+  }
+  .go:active {
+    transform: scale(0.97);
+  }
+  /* From page to page: the header stays put, and a team photo moves to its place on the project's page. */
+  @view-transition {
+    navigation: auto;
+  }
+  .site-header {
+    view-transition-name: header;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 0.35s;
+  }
+}

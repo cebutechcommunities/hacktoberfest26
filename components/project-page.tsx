@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Header, Footer } from "@/components/site-chrome";
-import { editionOf, projectPath, yearPath, type Picture, type Project } from "@/lib/editions";
+import { editionOf, photoName, projectPath, yearPath, type Picture, type Project } from "@/lib/editions";
 import { siteOrigin, socialMetadata } from "@/lib/seo";
 
 type Props = { year: number; project: Project };
@@ -106,7 +106,7 @@ export function ProjectPage({ year, project }: Props) {
           )}
           {photo && (
             // eslint-disable-next-line @next/next/no-img-element -- a local file, already sized
-            <img className="photo" src={photo} width={1200} height={512} fetchPriority="high" alt={photoAlt(project)} />
+            <img className="photo" style={photoName(year, project.slug)} src={photo} width={1200} height={512} fetchPriority="high" alt={photoAlt(project)} />
           )}
           {lead && <Figure picture={lead} lead />}
           <div className="project-body">

@@ -3,7 +3,7 @@ import { Month } from "@/components/month";
 import { ProjectList } from "@/components/project-list";
 import { Weave } from "@/components/weave";
 import { gatherings } from "@/lib/content";
-import { currentYear, editionOf, isOver, projectPath, questions, yearPath, years } from "@/lib/editions";
+import { currentYear, editionOf, isOver, photoName, projectPath, questions, yearPath, years } from "@/lib/editions";
 import { siteOrigin, homeStructuredData, serializeStructuredData } from "@/lib/seo";
 
 export const homeMetadata = {
@@ -112,6 +112,7 @@ export function HomePage() {
                     // eslint-disable-next-line @next/next/no-img-element -- a local file, already sized
                     <img
                       src={project.photo}
+                      style={photoName(year, project.slug)}
                       width={1200}
                       height={512}
                       loading="lazy"
