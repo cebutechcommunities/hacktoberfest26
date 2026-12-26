@@ -47,7 +47,7 @@
       ],
       "team": [
         {
-          "name": "mjcarnaje",
+          "name": "Michael James Carnaje",
           "github": "mjcarnaje"
         }
       ],
@@ -128,7 +128,7 @@
       "slug": "smartscanner-capacitor",
       "name": "smartscanner-capacitor",
       "about": "Capacitor plugin for the SmartScanner Core library to scan MRZ, NFC and barcodes",
-      "repo": "idpass/smartscanner-capacitor",
+      "repo": "newlogic/smartscanner-capacitor",
       "features": [
         "Adds ID scanning to phone apps made with Capacitor.",
         "Reads the lines of text at the bottom of a passport, NFC chips and barcodes."
@@ -152,7 +152,7 @@
       "slug": "smartscanner-cordova",
       "name": "smartscanner-cordova",
       "about": "Cordova plugin for the SmartScanner Core library to scan MRZ, NFC and barcodes",
-      "repo": "idpass/smartscanner-cordova",
+      "repo": "newlogic/smartscanner-cordova",
       "features": [
         "Adds ID scanning to phone apps made with Cordova.",
         "Reads the lines of text at the bottom of a passport, NFC chips, barcodes and printed text."
@@ -176,7 +176,7 @@
       "slug": "smartscanner-core",
       "name": "smartscanner-core",
       "about": "ID scanning Android app and library. Supports MRZ, NFC, Barcodes, and ID PASS Lite cards.",
-      "repo": "idpass/smartscanner-core",
+      "repo": "newlogic/smartscanner-core",
       "features": [
         "Reads the lines of text at the bottom of a passport.",
         "Reads NFC chips, barcodes and ID PASS Lite cards.",
@@ -194,6 +194,15 @@
         {
           "label": "ID PASS Lite",
           "url": "/2021/idpass-lite"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2021/smartscanner.webp",
+          "width": 360,
+          "height": 720,
+          "alt": "The SmartScanner app with choices to scan an MRZ code, barcode, QR code or ID PASS Lite card",
+          "caption": "From its Google Play page."
         }
       ]
     },

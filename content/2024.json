@@ -5,7 +5,7 @@
     {
       "date": "2024-10-05",
       "title": "Opening Day",
-      "about": "A morning of talks on what open source is and how to use Git, with short talks by people who run open-source projects, then an afternoon of coding together.",
+      "about": "Prince John Santillan explained what open source is, and Avien Mexico Balois showed how to use Git. Neriah “BJ” Ato went through the hackathon’s rules. After short talks by people who run open-source projects, everyone coded together.",
       "place": "enspace Cebu, Cebu Business Park",
       "link": {
         "label": "Event page",
@@ -16,7 +16,12 @@
         "width": 1600,
         "height": 838,
         "alt": "Poster for Cebu Hacktoberfest 2024, October 5, 9 AM to 5:30 PM, at enspace CBP"
-      }
+      },
+      "hosts": [
+        "Dorell James",
+        "Neriah “BJ” Ato",
+        "Zyndly Kent Baja"
+      ]
     },
     {
       "date": "2024-10-15",
@@ -95,13 +100,7 @@
         "Vercel AI SDK",
         "PostgreSQL"
       ],
-      "since": "The team stopped working on varo.dev in August 2025. On its code page they thank the Cebu tech community for the 2024 win, and suggest oss.now for anyone who wants something similar.",
-      "links": [
-        {
-          "label": "oss.now, suggested by the team",
-          "url": "https://oss.now"
-        }
-      ]
+      "since": "The team stopped working on varo.dev in August 2025. On its code page they thank the Cebu tech community for the 2024 win."
     },
     {
       "slug": "what-can-i-cook",
@@ -265,7 +264,7 @@
       "slug": "lucky-defense-bot-v2",
       "name": "Lucky Defense Bot V2",
       "about": "Bot for the game Lucky Defense",
-      "repo": "DrineDev/Lucky-Defense-Bot-V2",
+      "repo": "ejcotejar/Lucky-Defense-Bot-V2",
       "story": [
         "This assistant bot is designed to play alongside you, either to assist your main account or to boost an alternate account. Development started in October, initially using Java as that was the language being studied. Currently, the bot lacks multithreading and improved unit processing.",
         "The bot can start its own game and follow a predefined strategy that sells all units except specific ones, such as Bandits, Hunters, Electro Robots, Trees, and Throwers. It automatically recruits units to earn credits for leveling up, collects daily rewards, and is currently being updated to handle shop automation. Future updates include adding automated Hunt Pass rewards collection. The strategy centers around obtaining the Bat Man unit and supporting units essential for its build, ensuring the bot actively contributes to winning."
@@ -305,6 +304,12 @@
       "features": [
         "Lists startups, investors, incubators, accelerators and government programs.",
         "Has places for pitches, events, jobs and messages."
+      ],
+      "team": [
+        {
+          "name": "Kennette Canales",
+          "github": "kennCK"
+        }
       ]
     },
     {
@@ -328,7 +333,7 @@
           "github": "Edrian496"
         },
         {
-          "name": "Mj Sinadyan",
+          "name": "Michael Jay Sinadjan",
           "github": "sinadjanmjv2"
         },
         {
@@ -412,6 +417,15 @@
         "Vue",
         "Firebase",
         "Fabric.js"
+      ],
+      "pictures": [
+        {
+          "src": "/images/2024/vicospaces-logo.webp",
+          "width": 480,
+          "height": 367,
+          "alt": "The ViCo logo with a ringed planet",
+          "caption": "The project’s logo."
+        }
       ]
     }
   ],
@@ -422,7 +436,7 @@
       "url": "https://github.com/dorelljames/event-ni/pull/5",
       "award": "Best overall contribution",
       "impact": "Implemented a sophisticated sorting feature that enhances event discovery by allowing users to filter events by month and year. This contribution significantly improved the user experience and navigation of the platform.",
-      "by": "Neil Kalman Alfeche"
+      "by": "Christopher Castro"
     }
   ],
   "organizers": [
