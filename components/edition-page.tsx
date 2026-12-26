@@ -67,6 +67,7 @@ function Contributions({ contributions }: { contributions: Contribution[] }) {
                 {each.by && `${each.title}, for `}
                 {each.project}
               </p>
+              {each.impact && <p>{each.impact}</p>}
               <p className="by">{each.award}</p>
             </a>
           </li>

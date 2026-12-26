@@ -253,7 +253,9 @@
       "title": "Sorting by month and year",
       "project": "event-ni",
       "url": "https://github.com/dorelljames/event-ni/pull/5",
-      "award": "Best overall contribution"
+      "award": "Best overall contribution",
+      "impact": "Implemented a sophisticated sorting feature that enhances event discovery by allowing users to filter events by month and year. This contribution significantly improved the user experience and navigation of the platform.",
+      "by": "Neil Kalman Alfeche"
     }
   ]
 }

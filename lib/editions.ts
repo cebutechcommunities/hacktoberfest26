@@ -33,6 +33,8 @@ export type Contribution = {
   project: string;
   url: string;
   award?: string;
+  /** What the change did, in the organizers' words. */
+  impact?: string;
   by?: string;
   photo?: string;
   photoAlt?: string;

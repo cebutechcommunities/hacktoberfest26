@@ -126,7 +126,7 @@ test("every earlier year has a page with all its projects", async () => {
   for (const name of ["Totoo Ba Ito?", "Barangay Konek", "Quiz Attack", "BayanihanCebu", "Yurii Yankin", "Neil Vallecer"])
     assert.ok(html.includes(name), name);
   // How the year went: gatherings with attendance, teams, demos, judging, organizers and sponsors.
-  for (const each of ["Lisk Pitching Day", "170+ people came", "John Cez Casupanan", "https://youtu.be/CbO9pHo4uVQ", "How the work was judged", "Ethereum Philippines", "LegalMatch Philippines"])
+  for (const each of ["Lisk Pitching Day", "170+ people came", "John Cez Casupanan", "https://youtu.be/CbO9pHo4uVQ", "How the work was judged", "Ethereum Philippines", "LegalMatch Philippines", "Added a new Criteria page"])
     assert.ok(html.includes(each), each);
   assert.equal(html.match(/<time dateTime="2025-10-/g)?.length, 5);
 });
