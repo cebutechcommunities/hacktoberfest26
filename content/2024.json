@@ -26,6 +26,48 @@
         {
           "label": "Highlights video",
           "url": "https://www.facebook.com/100064815843001/videos/416386414824072/"
+        },
+        {
+          "label": "Photo album",
+          "url": "https://www.facebook.com/media/set/?set=a.988453989991787&type=3"
+        }
+      ],
+      "photos": [
+        {
+          "src": "/images/2024/opening-room.webp",
+          "width": 417,
+          "height": 220,
+          "alt": "People at rows of tables with laptops, in front of tall windows"
+        },
+        {
+          "src": "/images/2024/opening-team.webp",
+          "width": 417,
+          "height": 220,
+          "alt": "Four people look at one laptop together"
+        },
+        {
+          "src": "/images/2024/opening-pair.webp",
+          "width": 417,
+          "height": 220,
+          "alt": "Two people think something through behind a laptop"
+        },
+        {
+          "src": "/images/2024/opening-talk.webp",
+          "width": 590,
+          "height": 311,
+          "alt": "Four people talking by the windows, one with a coffee"
+        },
+        {
+          "src": "/images/2024/opening-desk.webp",
+          "width": 417,
+          "height": 220,
+          "alt": "Four people smiling at the enspace front desk"
+        },
+        {
+          "src": "/images/2024/opening-thumbs.webp",
+          "width": 417,
+          "height": 220,
+          "alt": "Two people give a thumbs up"
         }
       ]
     },
@@ -66,8 +108,32 @@
       },
       "moreLinks": [
         {
-          "label": "Photos",
+          "label": "Photo album",
+          "url": "https://www.facebook.com/media/set/?set=a.995685555935297&type=3"
+        },
+        {
+          "label": "LegalMatch’s photos",
           "url": "https://x.com/LegalMatchPH/status/1850881512591286418"
+        }
+      ],
+      "photos": [
+        {
+          "src": "/images/2024/awarding-speaker.webp",
+          "width": 417,
+          "height": 220,
+          "alt": "A speaker with a microphone in front of the seated crowd"
+        },
+        {
+          "src": "/images/2024/awarding-hands.webp",
+          "width": 417,
+          "height": 220,
+          "alt": "People in the audience smile and raise their hands"
+        },
+        {
+          "src": "/images/2024/awarding-mic.webp",
+          "width": 417,
+          "height": 220,
+          "alt": "Two people share a microphone"
         }
       ]
     }

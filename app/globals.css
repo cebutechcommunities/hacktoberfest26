@@ -492,6 +492,11 @@ section > h2 + p {
 .timeline .photos img {
   margin-top: 0;
 }
+/* With four photos, the first one gets a row to itself. */
+.timeline .photos img:first-child:nth-last-child(4) {
+  grid-column: 1 / -1;
+  max-width: none;
+}
 .judging {
   display: grid;
   gap: 48px 6vw;
