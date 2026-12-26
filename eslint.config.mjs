@@ -24,6 +24,14 @@ const eslintConfig = defineConfig([
   jsxA11y.flatConfigs.recommended,
   next.configs["core-web-vitals"],
   {
+    // In production builds of this vinext version, next/link throws when clicked and the page never changes.
+    // Plain <a> links work, so use those until vinext is upgraded and links are tested in a browser.
+    rules: {
+      "@next/next/no-html-link-for-pages": "off",
+      "no-restricted-imports": ["error", { name: "next/link", message: "Use a plain <a>: next/link is broken in production here." }],
+    },
+  },
+  {
     languageOptions: {
       globals: {
         ...globals.browser,

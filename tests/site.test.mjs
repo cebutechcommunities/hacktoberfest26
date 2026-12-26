@@ -93,7 +93,8 @@ test("home says what Hacktoberfest Cebu is, how the month works and how to take 
       assert.ok(html.includes(`<span>${title}, `), title);
       assert.ok(html.includes(`id="oct-${date.slice(-2)}"`), date);
     }
-    for (const year of [2026, ...Object.keys(pastYears)]) assert.ok(html.includes(`href="/${year}"`), year);
+    const header = html.slice(html.indexOf("<header"), html.indexOf("</header>"));
+    for (const year of [2026, ...Object.keys(pastYears)]) assert.ok(header.includes(`href="/${year}"`), year);
     // Every question leads to a project that is really listed.
     const asked = [...html.matchAll(/<a href="(\/(?:\d{4})?)#([\w-]+)"[^>]*>(?:<img[^>]*>)?<h3>/g)];
     assert.equal(asked.length, 7);

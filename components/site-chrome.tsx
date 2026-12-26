@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import { yearPath, years } from "@/lib/editions";
 import { skyline } from "@/lib/skyline";
@@ -8,23 +7,22 @@ export const facebook = "https://www.facebook.com/cebutechcommunities";
 export function Header({ year }: { year?: number }) {
   return (
     <header className="site-header">
-      <Link className="brand" href="/">
+      <a className="brand" href="/">
         <Image src="/images/brand/badge.webp" alt="" width={60} height={60} unoptimized />
         Hacktoberfest Cebu
-      </Link>
-      {year ? (
-        <nav aria-label="Years">
-          {years.map((each) => (
-            <Link key={each} href={yearPath(each)} aria-current={each === year ? "page" : undefined}>
-              {each}
-            </Link>
-          ))}
-        </nav>
-      ) : (
+      </a>
+      {!year && (
         <nav aria-label="Main">
           <a href="#participate">Take part</a>
         </nav>
       )}
+      <nav aria-label="Years">
+        {years.map((each) => (
+          <a key={each} href={yearPath(each)} aria-current={each === year ? "page" : undefined}>
+            {each}
+          </a>
+        ))}
+      </nav>
     </header>
   );
 }
@@ -70,7 +68,7 @@ export function Footer() {
         <nav aria-label="Footer">
           <a href={facebook}>Facebook</a>
           <a href="https://github.com/cebutechcommunities">GitHub</a>
-          <Link href="/code-of-conduct">Code of conduct</Link>
+          <a href="/code-of-conduct">Code of conduct</a>
         </nav>
       </footer>
     </>

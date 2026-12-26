@@ -3,7 +3,6 @@
 import { useReducer, useRef, useState } from 'react';
 import { emptyParticipation, participationReducer, sampleProjects } from '@/lib/join-participation';
 import { EmailPreview, initialEmailPreferences } from './email-preview';
-import Link from 'next/link';
 import './join.css';
 
 type Stage = 'email' | 'verify' | 'welcome' | 'october' | 'create' | 'browse' | 'home' | 'updates';
@@ -42,7 +41,7 @@ export function JoinMock() {
   const titles: Record<Stage, string> = { email: 'YOUR OCTOBER\nSTARTS HERE.', verify: 'ONE SMALL STEP.\nTHEN YOU’RE IN.', welcome: returning ? 'GOOD TO HAVE\nYOU BACK.' : 'THERE’S A PLACE\nFOR YOU HERE.', october: 'FOUR GATHERINGS.\nROOM TO GROW.', create: 'GIVE YOUR IDEA\nA PLACE TO GROW.', browse: 'FIND SOMETHING\nYOU CARE ABOUT.', home: 'YOUR IDEAS. YOUR PEOPLE.\nYOUR OCTOBER.', updates: 'STAY IN THE LOOP.\nON YOUR TERMS.' };
   return <div className="join-app">
     <div className="join-demo"><span><strong>INTERACTIVE MOCK</strong> · Sample data. No emails sent or registrations saved. Refresh resets progress. Try returning@example.com for sample history; any other email for an unmatched record.</span><button onClick={reset}>Restart demo ↺</button></div>
-    <header className="join-header"><Link href="/" className="join-brand">HACKTOBERFEST <span>CEBU / 2026</span></Link><Link href="/#october">Explore the event ↗</Link></header>
+    <header className="join-header"><a href="/" className="join-brand">HACKTOBERFEST <span>CEBU / 2026</span></a><a href="/#october">Explore the event ↗</a></header>
     <main className="join-layout">
       <aside className="join-aside"><p className="join-kicker">MADE IN CEBU. OPEN TO EVERYONE.</p><div className="join-poster"><span>COME<br/>CURIOUS.<br/><em>BUILD</em><br/><em>TOGETHER.</em></span><div className="join-poster-foot">03 / 10 / 18 / 25 <span>OCT ’26 ↗</span></div></div><p>You don’t need a team, a finished idea, or years of experience to get started.</p>{registered ? <nav className="join-account-nav" aria-label="Participant navigation">{([['home', 'My October'], ['browse', 'Explore projects & teams'], ['create', 'Start a project'], ['october', 'Gatherings & preparation'], ['updates', 'Updates & email preferences']] as const).map(([destination, label]) => <button key={destination} aria-current={stage === destination ? 'page' : undefined} onClick={() => destination === 'create' ? openProjectForm() : go(destination)}>{label}<span>↗</span></button>)}</nav> : <ol className="join-progress">{['Join the community', 'Explore your October'].map((label, i) => <li key={label} aria-current={step === i ? 'step' : undefined} className={step === i ? 'active' : ''}><span>0{i + 1}</span>{label}</li>)}</ol>}</aside>
       <section className="join-content"><p className="join-kicker">{registered ? 'YOUR OCTOBER / DEMO' : 'JOIN THE COMMUNITY'}</p><h1 tabIndex={-1} ref={heading}>{titles[stage]}</h1>
