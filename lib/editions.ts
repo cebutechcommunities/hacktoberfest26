@@ -8,6 +8,7 @@ import y2026 from "@/content/2026.json";
 import asked from "@/content/questions.json";
 import type { GatheringTime, Venue } from "./gathering-state";
 
+export type Picture = { src: string; width: number; height: number; alt: string; caption?: string };
 export type Project = {
   slug: string;
   name: string;
@@ -21,9 +22,17 @@ export type Project = {
   team?: { name: string; role?: string; github?: string }[];
   /** The project in its makers' own words, one entry per paragraph. */
   story?: string[];
+  /** What it does, in the site’s words, one thing per entry. */
+  features?: string[];
+  /** A few lines that show it in use, from its own code page. */
+  example?: string;
+  builtWith?: string[];
+  /** What became of it after that October. */
+  since?: string;
   note?: string;
   links?: { label: string; url: string }[];
-  screenshot?: { src: string; width: number; height: number };
+  /** Screenshots and graphics. The first one leads the page when there is no team photo. */
+  pictures?: Picture[];
   /** The day it was handed in. */
   submitted?: string;
   openToContributors?: boolean;
@@ -49,6 +58,7 @@ export type Gathering = {
   attended?: string;
   hosts?: string[];
   link?: { label: string; url: string };
+  poster?: Picture;
   // The rest feeds the calendar and the public event data. Leave out what isn't confirmed.
   summary?: string;
   time?: GatheringTime | null;
@@ -67,7 +77,7 @@ export type Edition = {
   contributions?: Contribution[];
   judging?: { title: string; parts: (string | number)[][]; note?: string }[];
   organizers?: { name: string; href: string; logo: string; width: number; height: number }[];
-  supporters?: { label: string; members: { name: string; href: string }[] }[];
+  supporters?: { label: string; members: { name: string; href?: string }[] }[];
 };
 
 const editions: Record<number, Edition> = {

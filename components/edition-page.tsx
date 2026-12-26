@@ -10,7 +10,7 @@ export function editionMetadata(year: number): Metadata {
   const { projects, gatherings } = editionOf(year);
   const title = gatherings ? `How ${year} went` : `The ${year} projects`;
   const description = gatherings
-    ? `Hacktoberfest Cebu ${year}: its ${gatherings.length} gatherings, ${projects.length} open-source projects, winners, organizers and sponsors.`
+    ? `Hacktoberfest Cebu ${year}: its ${gatherings.length === 1 ? "gathering" : `${gatherings.length} gatherings`}, ${projects.length} open-source projects, ${projects.some(({ award }) => award) ? "winners, organizers and sponsors" : "and who organized it"}.`
     : `The ${projects.length} open-source projects of Hacktoberfest Cebu ${year}, with links to their code.`;
   return {
     title,
@@ -41,6 +41,10 @@ function Timeline({ gatherings }: { gatherings: Gathering[] }) {
                 </a>
               )}
             </p>
+            {event.poster && (
+              // eslint-disable-next-line @next/next/no-img-element -- a local file, already sized
+              <img src={event.poster.src} width={event.poster.width} height={event.poster.height} loading="lazy" alt={event.poster.alt} />
+            )}
           </div>
         </li>
       ))}
@@ -111,7 +115,7 @@ export function EditionPage({ year }: { year: number }) {
         </section>
         {gatherings && (
           <section id="timeline" className="after-hero">
-            <h2>How the month went</h2>
+            <h2>{gatherings.length > 1 ? "How the month went" : "How it went"}</h2>
             {flow && <p>{flow}</p>}
             {recap && (
               <p>

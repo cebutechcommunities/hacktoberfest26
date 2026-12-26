@@ -9,49 +9,213 @@
           "name": "Dorell James",
           "github": "dorelljames"
         }
-      ]
+      ],
+      "url": "https://dorelljames.com"
     },
     {
       "slug": "endpoints",
       "name": "endpoints",
       "about": "View and send custom responses to requests on HTTP endpoints",
-      "repo": "uncaughtxcptn/endpoints"
+      "repo": "uncaughtxcptn/endpoints",
+      "features": [
+        "Gives you a web address that records every request sent to it, so you can see exactly what arrived.",
+        "Lets you choose the reply it sends back: the status, the content type and the body."
+      ],
+      "builtWith": [
+        "Python",
+        "JavaScript",
+        "Redis",
+        "PostgreSQL"
+      ],
+      "team": [
+        {
+          "name": "Arnelle Balane",
+          "github": "arnellebalane"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2020/endpoints.webp",
+          "width": 909,
+          "height": 1374,
+          "alt": "Endpoints showing a test address, its custom reply and a list of the requests it received",
+          "caption": "From the project’s own code page."
+        }
+      ]
     },
     {
       "slug": "figma-dot-grid",
       "name": "figma-dot-grid",
       "about": "Figma plugin for easily generating dot grids",
-      "repo": "arnellebalane/figma-dot-grid"
+      "repo": "arnellebalane/figma-dot-grid",
+      "features": [
+        "Adds a grid of dots to a Figma design in one step.",
+        "Lets you set the grid’s width and height, the size and color of the dots, and the gap between them."
+      ],
+      "builtWith": [
+        "Figma plugin",
+        "JavaScript"
+      ],
+      "team": [
+        {
+          "name": "Arnelle Balane",
+          "github": "arnellebalane"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2020/figma-dot-grid.webp",
+          "width": 746,
+          "height": 128,
+          "alt": "The Dot Grid plugin’s logo",
+          "caption": "The plugin’s logo."
+        }
+      ]
     },
     {
       "slug": "google-meet-pip",
       "name": "google-meet-pip",
       "about": "Chrome extension to display a selected Google Meet participant's video in a Picture-in-Picture window",
-      "repo": "arnellebalane/google-meet-pip"
+      "repo": "arnellebalane/google-meet-pip",
+      "features": [
+        "Keeps your own video in view while you present something else on your screen.",
+        "Keeps one person visible while you switch to other tabs or apps."
+      ],
+      "builtWith": [
+        "Chrome extension"
+      ],
+      "team": [
+        {
+          "name": "Arnelle Balane",
+          "github": "arnellebalane"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2020/google-meet-pip.webp",
+          "width": 920,
+          "height": 680,
+          "alt": "Google Meet Picture-in-Picture: keep your video stream in display while presenting something else on your screen",
+          "caption": "The project’s Chrome Web Store graphic."
+        }
+      ],
+      "links": [
+        {
+          "label": "Chrome Web Store",
+          "url": "https://chrome.google.com/webstore/detail/google-meet-pip/ibkkdnfblcekolaagnljieekcaccfpjo"
+        }
+      ]
     },
     {
       "slug": "imgur-upload-cli",
       "name": "imgur-upload-cli",
       "about": "CLI for uploading images to imgur.com",
-      "repo": "arnellebalane/imgur-upload-cli"
+      "repo": "arnellebalane/imgur-upload-cli",
+      "features": [
+        "Uploads one image, several, or a whole folder with a single command.",
+        "Uploads the newest image in a folder, which is handy for screenshots.",
+        "Keeps a history of uploads, so an image can be removed later."
+      ],
+      "builtWith": [
+        "Node.js"
+      ],
+      "team": [
+        {
+          "name": "Arnelle Balane",
+          "github": "arnellebalane"
+        }
+      ],
+      "links": [
+        {
+          "label": "Install it from npm",
+          "url": "https://www.npmjs.com/package/imgur-upload-cli"
+        }
+      ],
+      "example": "$ imgur-upload path/to/image.jpg\n$ imgur-upload path/to/*.jpg\n$ imgur-upload latest path/to/directory\n$ imgur-upload history"
     },
     {
       "slug": "mdi-cli",
       "name": "mdi-cli",
       "about": "Generate material design icons from the command line",
-      "repo": "arnellebalane/mdi-cli"
+      "repo": "arnellebalane/mdi-cli",
+      "features": [
+        "Makes several icons in one go, all with the same size, padding, corners and colors.",
+        "Asks for each setting step by step, or takes them all in one command."
+      ],
+      "builtWith": [
+        "Node.js"
+      ],
+      "team": [
+        {
+          "name": "Arnelle Balane",
+          "github": "arnellebalane"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2020/mdi-cli.webp",
+          "width": 1224,
+          "height": 790,
+          "alt": "A terminal running mdi, with questions about icon names, size, padding and colors",
+          "caption": "A moment from the maker’s own demo."
+        }
+      ],
+      "links": [
+        {
+          "label": "Install it from npm",
+          "url": "https://www.npmjs.com/package/mdi-cli"
+        }
+      ]
     },
     {
       "slug": "snippets",
       "name": "snippets",
       "about": "Host code snippets online",
-      "repo": "arnellebalane/snippets"
+      "repo": "arnellebalane/snippets",
+      "features": [
+        "Keeps a piece of code online at its own address, so it can be shared as a link."
+      ],
+      "builtWith": [
+        "TypeScript",
+        "React",
+        "Prisma",
+        "AWS"
+      ],
+      "team": [
+        {
+          "name": "Arnelle Balane",
+          "github": "arnellebalane"
+        }
+      ]
     },
     {
       "slug": "streaks",
       "name": "streaks",
       "about": "Keep track of anything using Github-style streaks",
-      "repo": "arnellebalane/streaks"
+      "repo": "arnellebalane/streaks",
+      "features": [
+        "Tracks any habit day by day, on the kind of graph GitHub uses for code.",
+        "Shows statistics for each streak.",
+        "Keeps everything in your own browser."
+      ],
+      "builtWith": [
+        "Vue"
+      ],
+      "team": [
+        {
+          "name": "Arnelle Balane",
+          "github": "arnellebalane"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2020/streaks.webp",
+          "width": 1080,
+          "height": 720,
+          "alt": "The Streaks logo",
+          "caption": "The project’s own sharing graphic."
+        }
+      ]
     },
     {
       "slug": "zio-netty",

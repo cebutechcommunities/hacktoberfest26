@@ -88,7 +88,31 @@
         "An AI-powered Product and Industry Verification Checker using the official FDA Datasets"
       ],
       "url": "https://totoo-ba.pages.dev/",
-      "submitted": "2025-10-22"
+      "submitted": "2025-10-22",
+      "features": [
+        "Checks a product or company against the FDA’s official lists.",
+        "Works on the web and as a phone app."
+      ],
+      "builtWith": [
+        "React",
+        "Flutter",
+        "Python",
+        "Supabase"
+      ],
+      "links": [
+        {
+          "label": "Code of the website",
+          "url": "https://github.com/Neil-urk12/totoo-ba-web"
+        },
+        {
+          "label": "Code of the phone app",
+          "url": "https://github.com/Neil-urk12/totoo-ba-mobile"
+        },
+        {
+          "label": "Code of the server",
+          "url": "https://github.com/Neil-urk12/totoo-ba-backend"
+        }
+      ]
     },
     {
       "slug": "barangay-konek",
@@ -123,7 +147,26 @@
       "story": [
         "Barangay Konek revolutionizes barangay services through AI and blockchain, bringing convenience, transparency, and accessibility to every Filipino."
       ],
-      "submitted": "2025-10-11"
+      "submitted": "2025-10-11",
+      "features": [
+        "Lets residents request a barangay certificate online and follow its progress.",
+        "Gives officials one place to approve and issue requests.",
+        "Records certificates on a blockchain, so anyone can check that one is real."
+      ],
+      "builtWith": [
+        "Next.js",
+        "Supabase",
+        "Lisk"
+      ],
+      "pictures": [
+        {
+          "src": "/images/2025/barangay-konek-logo.webp",
+          "width": 380,
+          "height": 380,
+          "alt": "The Barangay Konek logo: a K and the map of the Philippines inside a sun",
+          "caption": "The project’s logo."
+        }
+      ]
     },
     {
       "slug": "quiz-attack-ai-powered-quiz-battles",
@@ -143,7 +186,25 @@
         "A competitive 1v1 quiz battle web app where students challenge each other using AI-generated lectures and quizzes. Built with React, Firebase, and Google Gemini."
       ],
       "url": "https://quizattack.app/",
-      "submitted": "2025-10-10"
+      "submitted": "2025-10-10",
+      "features": [
+        "Writes a short lesson and a quiz on any topic you choose.",
+        "Turns the quiz into a live battle, where right answers attack and defend."
+      ],
+      "builtWith": [
+        "React",
+        "Firebase",
+        "Google Gemini"
+      ],
+      "pictures": [
+        {
+          "src": "/images/2025/quiz-attack-app.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "The Quiz Attack sign-in screen",
+          "caption": "The live version in December 2026."
+        }
+      ]
     },
     {
       "slug": "bayanihancebu",
@@ -178,7 +239,26 @@
       "story": [
         "BayanihanCebu is a blockchain-powered disaster relief platform that enhances transparency, coordination, and accountability during calamities in Cebu. By integrating Laravel’s robust backend with Lisk blockchain technology, it ensures that every donation, request, and transaction is traceable and tamper-proof. This system streamlines coordination among barangays, BDRRMC, and LDRRMO—eliminating duplication, reducing delays, and rebuilding public trust in disaster response operations."
       ],
-      "submitted": "2025-10-25"
+      "submitted": "2025-10-25",
+      "features": [
+        "Takes disaster reports with a photo and a place, and marks how serious they are.",
+        "Shows affected barangays and what they need on a map.",
+        "Records every donation on a blockchain, so donors can follow it."
+      ],
+      "builtWith": [
+        "Laravel",
+        "Lisk",
+        "Solidity"
+      ],
+      "pictures": [
+        {
+          "src": "/images/2025/bayanihancebu-logo.webp",
+          "width": 380,
+          "height": 380,
+          "alt": "The BayanihanCebu logo: people carrying a house under a rising sun",
+          "caption": "The project’s logo."
+        }
+      ]
     },
     {
       "slug": "the_adaptifork",
@@ -189,7 +269,31 @@
       "story": [
         "The_AdaptiFork is a highly modular and contributor-friendly browser extension designed to act as a customizable accessibility hub for the entire web. Our primary goal is to help make browsing the internet accessible to all people, ensuring that everyone can participate fully in the digital world. We aim to help the community get by, making daily web interaction easier and more inclusive."
       ],
-      "submitted": "2025-10-25"
+      "submitted": "2025-10-25",
+      "features": [
+        "Changes how any website looks: colors, contrast, text size, fonts and spacing.",
+        "Makes reading easier, with a reading mode and a focus mode.",
+        "Hides pictures, videos, ads and pop-ups."
+      ],
+      "builtWith": [
+        "Chrome extension",
+        "JavaScript"
+      ],
+      "team": [
+        {
+          "name": "Arcgel Chavez",
+          "github": "Arcgel"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2025/adaptifork.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "A page listing the extension’s tools: 56+ tools, 7 categories, 8 preset themes",
+          "caption": "The feature page that comes with its code."
+        }
+      ]
     },
     {
       "slug": "project-resq",
@@ -227,7 +331,25 @@
           "url": "https://drive.google.com/drive/folders/1d8pdu7J6jWCQqEPCKuyXpsG3XQOAq-Tf"
         }
       ],
-      "submitted": "2025-10-24"
+      "submitted": "2025-10-24",
+      "features": [
+        "Lets local governments and groups set up a volunteer mission.",
+        "Lets people find a mission near them and join.",
+        "Shows missions and donations as they change."
+      ],
+      "builtWith": [
+        "Next.js",
+        "Supabase"
+      ],
+      "pictures": [
+        {
+          "src": "/images/2025/project-resq-logo.webp",
+          "width": 380,
+          "height": 380,
+          "alt": "The Project ResQ logo: a map pin over the letter R",
+          "caption": "The project’s logo."
+        }
+      ]
     },
     {
       "slug": "anti-ghost-project",
@@ -244,7 +366,11 @@
       "story": [
         "The Anti-Ghost-Project (AGP) is a blockchain-based system designed to bring transparency and immutability to government and non-government projects. By leveraging Ethereum smart contracts and n8n for workflow automation, AGP ensures that all project transactions and records are securely stored and publicly accessible."
       ],
-      "submitted": "2025-10-24"
+      "submitted": "2025-10-24",
+      "builtWith": [
+        "Ethereum",
+        "n8n"
+      ]
     },
     {
       "slug": "marshal",
@@ -287,7 +413,26 @@
           "url": "https://drive.google.com/file/d/1gs3OfUzsC2zUQbCBPqsk8mnwJG5i0U7A/view"
         }
       ],
-      "submitted": "2025-10-24"
+      "submitted": "2025-10-24",
+      "features": [
+        "Brings in assignments from Google Classroom.",
+        "Makes a study plan with AI.",
+        "Blocks distracting sites while you study.",
+        "Works out your grade average."
+      ],
+      "builtWith": [
+        "Chrome extension",
+        "Google Gemini"
+      ],
+      "pictures": [
+        {
+          "src": "/images/2025/marshal.webp",
+          "width": 440,
+          "height": 825,
+          "alt": "Marshal’s Focus Mode statistics, with time saved, blocked sites, peak time and day streak",
+          "caption": "The statistics page, opened from its public code."
+        }
+      ]
     },
     {
       "slug": "finding-dormy",
@@ -317,7 +462,25 @@
       "story": [
         "A platform for convenience that aims to help users find dormmates in order to fill their living space or to find living spaces themselves, matching with other people that fits their preferences through filters."
       ],
-      "submitted": "2025-10-24"
+      "submitted": "2025-10-24",
+      "features": [
+        "Finds people to share a place with, using filters for what matters to you.",
+        "Finds places that still have room."
+      ],
+      "builtWith": [
+        "Vue",
+        "Express",
+        "PostgreSQL"
+      ],
+      "pictures": [
+        {
+          "src": "/images/2025/finding-dormy-logo.webp",
+          "width": 380,
+          "height": 253,
+          "alt": "The Finding Dormy logo",
+          "caption": "The project’s logo."
+        }
+      ]
     },
     {
       "slug": "trustchain",
@@ -356,7 +519,19 @@
           "url": "https://drive.google.com/file/d/1x9MqDNASkvXbp4Uai0hxUe8cdyzajWwF/view"
         }
       ],
-      "submitted": "2025-10-24"
+      "submitted": "2025-10-24",
+      "features": [
+        "Records every donation on a blockchain.",
+        "Checks with AI whether a campaign is real.",
+        "Releases money step by step, as progress is confirmed."
+      ],
+      "builtWith": [
+        "Next.js",
+        "FastAPI",
+        "Supabase",
+        "Lisk",
+        "Solidity"
+      ]
     },
     {
       "slug": "ph-alert-api",
@@ -376,7 +551,14 @@
       "story": [
         "Ruby on Rails API that provides real-time disaster and emergency alerts across the Philippines. Aiming to make earthquakes, flood, typhoons, and other hazard data more accessible for developers, community responders, and citizens."
       ],
-      "submitted": "2025-10-10"
+      "submitted": "2025-10-10",
+      "features": [
+        "Is planned to give other apps current alerts on typhoons, floods, earthquakes and volcanoes.",
+        "Is planned to narrow alerts down by region, province or how serious they are."
+      ],
+      "builtWith": [
+        "Ruby on Rails"
+      ]
     },
     {
       "slug": "sabot",
@@ -411,8 +593,28 @@
         "For this project, we are betting on the idea that this platform will be introduced by buyers or sellers in online marketplace chats when trust is uncertain—with scams, fake profiles, or edited screenshots in mind—often saying, “Hey, to make sure this deal is safe for both of us, let’s use Sabot—it verifies our IDs and checks our chat to avoid scams and keep everything transparent.”",
         "Using AI, the platform automatically looks at conversation screenshots from both sides and creates clear summaries of the transactions, making sure everyone agrees on the terms without worrying about messages being deleted or edited later. It also offers intelligent safety suggestions, like \"add warranty to the conversation,\" which will be deliberated by both parties, and real-time market price validation to detect inconsistencies or potential scams. The process ends in Transaction Mode—a safe space where verified users can confidently finish their exchanges, with features like real-time location sharing for meetings, emergency alerts, and ongoing AI monitoring to ensure fairness, responsibility, and trust. In case the transaction goes south, information obtained from the verification process is automatically sent to cybercrime agencies."
       ],
-      "url": "https://sabot-hf.vercel.app/",
-      "submitted": "2025-10-07"
+      "url": "https://www.sabotchain.com/",
+      "submitted": "2025-10-07",
+      "features": [
+        "Records what a buyer and a seller agreed on.",
+        "Holds the payment safely until both sides have done their part.",
+        "Gives both sides a way to settle a dispute."
+      ],
+      "builtWith": [
+        "Next.js",
+        "Lisk",
+        "Solidity",
+        "Google Gemini"
+      ],
+      "pictures": [
+        {
+          "src": "/images/2025/sabot.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "The Sabot home page: When trust is uncertain, bring in Sabot",
+          "caption": "The live version in December 2026."
+        }
+      ]
     },
     {
       "slug": "philippines-mirror-initiative",
@@ -431,7 +633,14 @@
         "With limited connection quality outside major cities, accessibility of and downloading free software (eg Ubuntu, Fedora and Debian) is limited and slow. This restricts the adoption and use of Open Source in Education in the Philippines.",
         "This project seeks to deploy, maintain, quantify and document a network of inexpensive RaspberryPi 5s, each with a large SSD to act as a geographically-redundant mirror."
       ],
-      "submitted": "2025-10-05"
+      "submitted": "2025-10-05",
+      "features": [
+        "Keeps copies of free software close to where people live, so downloads are faster.",
+        "Runs on small, low-cost Raspberry Pi computers."
+      ],
+      "builtWith": [
+        "Raspberry Pi"
+      ]
     },
     {
       "slug": "openmarket",
@@ -442,7 +651,23 @@
       "story": [
         "OpenMarket is a decentralized application that allows Filipino public market vendors and wholesalers to directly buy fresh harvest from the local farmers"
       ],
-      "submitted": "2025-10-11"
+      "submitted": "2025-10-11",
+      "features": [
+        "Lets farmers list their harvest and sell directly to market vendors.",
+        "Follows an order from planting to delivery.",
+        "Makes it easier to see where produce came from."
+      ],
+      "builtWith": [
+        "React",
+        "Solidity",
+        "Hardhat"
+      ],
+      "team": [
+        {
+          "name": "0xDanki",
+          "github": "0xDanki"
+        }
+      ]
     },
     {
       "slug": "pizzapy-website",
@@ -454,7 +679,11 @@
         "Codebase for Official PizzaPy Website. We are looking to rebrand the entire website, add a Blog Feature, and update Sponsor and Partner Details!"
       ],
       "url": "https://pizzapy.ph/",
-      "submitted": "2025-10-11"
+      "submitted": "2025-10-11",
+      "builtWith": [
+        "Django",
+        "Tailwind CSS"
+      ]
     },
     {
       "slug": "pxe-liveos-network-bootable-benchmark-validation-and-debug-os",
@@ -465,7 +694,20 @@
       "story": [
         "pxe-liveos builds an Ubuntu 24.04 PXE-bootable image with a curated suite of useful tool for validating and debugging systems."
       ],
-      "submitted": "2025-10-04"
+      "submitted": "2025-10-04",
+      "features": [
+        "Starts a computer over the network, with nothing installed on it.",
+        "Comes with tools for testing and finding faults."
+      ],
+      "builtWith": [
+        "Ubuntu"
+      ],
+      "team": [
+        {
+          "name": "Daniel J Blueman",
+          "github": "dblueman"
+        }
+      ]
     },
     {
       "slug": "color-palette-generator",
@@ -473,7 +715,31 @@
       "about": "Generates random color palettes.",
       "repo": "NoelPCortes/color-palette-generator",
       "openToContributors": true,
-      "submitted": "2025-09-28"
+      "submitted": "2025-09-28",
+      "features": [
+        "Makes five random colors with one click.",
+        "Shows the code of each color."
+      ],
+      "builtWith": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "team": [
+        {
+          "name": "Noel Arcenio Cortes",
+          "github": "NoelPCortes"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2025/color-palette-generator.webp",
+          "width": 1600,
+          "height": 896,
+          "alt": "Color Palette Generator showing five colors and their codes",
+          "caption": "Run from its public code in December 2026."
+        }
+      ]
     },
     {
       "slug": "kumprador-ai",
@@ -485,7 +751,32 @@
         "An AI-powered grocery budgeting assistant that helps users make smart shopping decisions using latest market data from Bantay Presyo (www.bantaypresyo.da.gov.ph). Built with a conversational interface that understands Cebuano and provides personalized budget analysis for Region 7 markets."
       ],
       "url": "https://kumprador-ai-web.vercel.app/",
-      "submitted": "2025-09-27"
+      "submitted": "2025-09-27",
+      "features": [
+        "Plans meals and groceries that fit your budget.",
+        "Uses prices from Bantay Presyo, for markets in Region 7.",
+        "Understands Cebuano."
+      ],
+      "builtWith": [
+        "Next.js",
+        "GraphQL",
+        "Tailwind CSS"
+      ],
+      "team": [
+        {
+          "name": "maynard88",
+          "github": "maynard88"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2025/kumprador-ai.webp",
+          "width": 1600,
+          "height": 1024,
+          "alt": "Kumprador AI greeting the user and explaining how it plans meals on a budget",
+          "caption": "The live version in December 2026."
+        }
+      ]
     },
     {
       "slug": "jscebu-website",
@@ -494,7 +785,29 @@
       "repo": "javascriptcebu/website-astro",
       "openToContributors": true,
       "url": "https://jscebu-astro.netlify.app/",
-      "submitted": "2025-09-25"
+      "submitted": "2025-09-25",
+      "features": [
+        "Shows the community’s events, projects and members.",
+        "Has a page on Hacktoberfest."
+      ],
+      "builtWith": [
+        "Astro"
+      ],
+      "pictures": [
+        {
+          "src": "/images/2025/jscebu-website.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "The JavaScript Cebu home page",
+          "caption": "The live version in December 2026."
+        }
+      ],
+      "links": [
+        {
+          "label": "JavaScript Cebu",
+          "url": "https://www.jscebu.org"
+        }
+      ]
     },
     {
       "slug": "space-invaders",
@@ -505,7 +818,16 @@
       "story": [
         "My project as you can tell by the name replicates space invaders, and it's purpose is to help individuals without internet play old games."
       ],
-      "submitted": "2025-09-24"
+      "submitted": "2025-09-24",
+      "builtWith": [
+        "Java"
+      ],
+      "team": [
+        {
+          "name": "Noel Arcenio Cortes",
+          "github": "NoelPCortes"
+        }
+      ]
     },
     {
       "slug": "what-can-i-cook-2025",
@@ -514,7 +836,44 @@
       "repo": "OlegAngelo/what-can-i-cook",
       "openToContributors": true,
       "url": "https://whatcanicookonline.vercel.app/",
-      "submitted": "2025-09-22"
+      "submitted": "2025-09-22",
+      "features": [
+        "Takes your ingredients in one typed line.",
+        "Suggests recipes you can make with them."
+      ],
+      "builtWith": [
+        "Next.js"
+      ],
+      "team": [
+        {
+          "name": "Mac Dylan Philippe M. Balagtas",
+          "role": "Team lead",
+          "github": "mcdylanb"
+        },
+        {
+          "name": "Niño Angelo U. Balagtas",
+          "github": "OlegAngelo"
+        },
+        {
+          "name": "John Laurence Sison",
+          "github": "SeesonLau"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2024/what-can-i-cook.webp",
+          "width": 1600,
+          "height": 896,
+          "alt": "What Can I Cook, one line that reads: I want to cook but my ingredients are only apple potato carrots",
+          "caption": "The live version in December 2026."
+        }
+      ],
+      "links": [
+        {
+          "label": "Where it started, in 2024",
+          "url": "/2024/what-can-i-cook"
+        }
+      ]
     },
     {
       "slug": "ruta",
@@ -525,7 +884,22 @@
       "story": [
         "Ruta is a web application that helps commuters navigate jeepney and bus routes in Cebu. It provides route options, fare details, and location guidance to make public transportation easier and more efficient."
       ],
-      "submitted": "2025-09-20"
+      "submitted": "2025-09-20",
+      "features": [
+        "Shows jeepney and bus routes on a map of Cebu.",
+        "Suggests a route to where you’re going."
+      ],
+      "builtWith": [
+        "Next.js",
+        "Leaflet",
+        "OpenAI"
+      ],
+      "team": [
+        {
+          "name": "JoachimRay",
+          "github": "JoachimRay"
+        }
+      ]
     },
     {
       "slug": "swync",
@@ -537,7 +911,21 @@
         "Swipe + Connect",
         "Discover meaningful professional connections through intelligent matching.  Network smarter, not harder, and build relationships that advance your career."
       ],
-      "submitted": "2025-09-18"
+      "submitted": "2025-09-18",
+      "features": [
+        "Shows professionals one at a time. Swipe right to connect.",
+        "Opens a chat when both people say yes."
+      ],
+      "builtWith": [
+        "Next.js",
+        "Supabase"
+      ],
+      "team": [
+        {
+          "name": "jawogamay",
+          "github": "jawogamay"
+        }
+      ]
     },
     {
       "slug": "prompt-ui",
@@ -550,11 +938,29 @@
       ],
       "url": "https://prompt-ui.nize.ph",
       "submitted": "2025-09-18",
-      "screenshot": {
-        "src": "/images/2025/prompt-ui.webp",
-        "width": 1640,
-        "height": 1001
-      }
+      "pictures": [
+        {
+          "src": "/images/2025/prompt-ui.webp",
+          "width": 1640,
+          "height": 1001,
+          "alt": "Screenshot of prompt-ui"
+        }
+      ],
+      "features": [
+        "Makes a web page from a description.",
+        "Shows the result right away."
+      ],
+      "builtWith": [
+        "SvelteKit",
+        "Google Gemini",
+        "Tailwind CSS"
+      ],
+      "team": [
+        {
+          "name": "Nathaniel John Tampus",
+          "github": "dotnize"
+        }
+      ]
     },
     {
       "slug": "jeepney-design-system",
@@ -563,7 +969,25 @@
       "repo": "adobocorp/jeepney-design-system",
       "openToContributors": true,
       "url": "https://jeepney-design-system.vercel.app/",
-      "submitted": "2025-09-18"
+      "submitted": "2025-09-18",
+      "features": [
+        "Gives designers and developers the same ready-made buttons and text styles.",
+        "Lets you try each part in the browser before using it."
+      ],
+      "builtWith": [
+        "React",
+        "Tailwind CSS",
+        "Storybook"
+      ],
+      "pictures": [
+        {
+          "src": "/images/2025/jeepney-design-system.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "The button of the Jeepney Design System, with its settings",
+          "caption": "The live version in December 2026."
+        }
+      ]
     },
     {
       "slug": "cebby",
@@ -571,7 +995,39 @@
       "about": "A directory of tech events in Cebu.",
       "repo": "getcebby/cebby",
       "openToContributors": true,
-      "submitted": "2025-09-12"
+      "submitted": "2025-09-12",
+      "features": [
+        "Brings events from many communities and sites into one list.",
+        "Shows where each listing came from and when it was last checked.",
+        "Has a calendar, and keeps the events you save."
+      ],
+      "builtWith": [
+        "Astro",
+        "Supabase",
+        "Cloudflare"
+      ],
+      "team": [
+        {
+          "name": "Dorell James",
+          "github": "dorelljames"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2025/cebby.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "The Cebby events page, with the skyline of Cebu, an event and a calendar",
+          "caption": "The live version in December 2026."
+        }
+      ],
+      "links": [
+        {
+          "label": "Where it started, in 2024",
+          "url": "/2024/cebevents"
+        }
+      ],
+      "url": "https://www.getcebby.com"
     }
   ],
   "contributions": [

@@ -12,7 +12,13 @@ Each year of Hacktoberfest Cebu is one file here. To change something on the sit
 | A winner | add `"award": "Best overall project"` to the project |
 | What a project is about, in the team's own words | `story` of the project, one entry per paragraph |
 | A team's names, roles and GitHub names | `team` and `teamName` of the project |
-| A project's demo video, team photo or screenshot | `video`, `photo` and `screenshot` of the project |
+| A project's demo video or team photo | `video` and `photo` of the project |
+| Screenshots and graphics of a project | `pictures` of the project. Say in `alt` what the picture shows, and in `caption` where it comes from |
+| What a project does, in short points | `features` of the project |
+| A few lines that show a project in use | `example` of the project |
+| What a project was made with | `builtWith` of the project |
+| What became of a project later | `since` of the project |
+| An event's poster | `poster` of that gathering |
 | A project's links | `repo` for its code, `url` for the live version, `links` for anything else |
 | Organizers and sponsors | `organizers` and `supporters` in that year's file |
 | The everyday questions on the home page | `questions.json` |

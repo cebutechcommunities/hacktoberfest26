@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
 const expectedProgram = [
@@ -113,6 +114,17 @@ test("2026 has a record of its own: gatherings in order, who hosted them, and pr
   assert.equal(html.match(/<li id="[^"]+"><h3>/g)?.length, 5);
   // Results wait for the organizers.
   assert.doesNotMatch(html, /The winners/);
+});
+
+test("every picture exists, has a size and says what it shows", async () => {
+  for (const year of [2020, 2021, 2023, 2024, 2025, 2026]) {
+    const { projects, gatherings = [] } = JSON.parse(await readFile(new URL(`../content/${year}.json`, import.meta.url), "utf8"));
+    const pictures = [...projects.flatMap((project) => project.pictures ?? []), ...gatherings.flatMap(({ poster }) => poster ?? [])];
+    for (const { src, width, height, alt } of pictures) {
+      await access(new URL(`../public${src}`, import.meta.url));
+      assert.ok(width > 0 && height > 0 && alt, src);
+    }
+  }
 });
 
 test("every earlier year has a page with all its projects", async () => {
