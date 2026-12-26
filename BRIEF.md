@@ -1,5 +1,7 @@
 # Hacktoberfest Cebu 2026 — Open Assembly
 
+> History. This was the direction before October 2026. The site now covers every year, leads with what Hacktoberfest Cebu is for, and follows the Cebu Tech Communities design system. See README.md.
+
 ## Project
 
 A welcoming public website that explains Hacktoberfest and open source, documents Cebu's participation through real people and projects, introduces the October 2026 gatherings, and connects visitors to Cebu's communities after the event through Cebby.

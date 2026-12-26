@@ -1,0 +1,76 @@
+{
+  "projects": [
+    {
+      "slug": "varo-dev",
+      "name": "Varo.dev",
+      "about": "A matchmaking platform for developers, open-source projects, and indie founders.",
+      "repo": "mugnavo/varo.dev",
+      "url": "https://varo.dev",
+      "award": "Best overall project"
+    },
+    {
+      "slug": "what-can-i-cook",
+      "name": "What Can I Cook",
+      "about": "Suggest list of recipes based on what ingredients you have with only a single line.",
+      "repo": "OlegAngelo/what-can-i-cook",
+      "url": "https://whatcanicookonline.vercel.app/",
+      "award": "Best use of AI"
+    },
+    {
+      "slug": "helpful-tooltips-extension",
+      "name": "Helpful Tooltips Extension",
+      "about": "Get instant insights every time you visit a website! Our extension provides a quick, informative pop-up notification about the site you're visiting, right when you open it.",
+      "repo": "Arcgel/HelpfulTooltip",
+      "award": "Most fun / best Easter egg"
+    },
+    {
+      "slug": "cebevents",
+      "name": "CebEvents",
+      "about": "Explore all events from local communities here in Cebu aggregated in one place. Whether that's from meetup.com, Facebook, Eventbrite, Lu.ma, or any other event listing sites."
+    },
+    {
+      "slug": "devtools",
+      "name": "devtools",
+      "about": "A system that offers a collection of dev tools, frameworks and dependencies."
+    },
+    {
+      "slug": "lucky-defense-bot-v2",
+      "name": "Lucky Defense Bot V2",
+      "about": "Bot for the game Lucky Defense",
+      "repo": "DrineDev/Lucky-Defense-Bot-V2"
+    },
+    {
+      "slug": "ph-startup-org",
+      "name": "phstartup.org",
+      "about": "Philippine StartUp Ecosystem Directory",
+      "repo": "phstartup/phstartup_web"
+    },
+    {
+      "slug": "react-cebu-website-v2",
+      "name": "React Cebu Website v2",
+      "about": "The React Cebu website connects local developers through meetups, workshops, and events focused on React.js and JavaScript. It offers event info, resources, and ways to join the community, supporting collaboration and learning in Cebu's tech scene.",
+      "repo": "jacobbalane/react-cebu-website-v2",
+      "url": "https://react-cebu.netlify.app"
+    },
+    {
+      "slug": "reflect-php",
+      "name": "reflect",
+      "about": "Clearer API for PHP attributes and reflection",
+      "repo": "princejohnsantillan/reflect"
+    },
+    {
+      "slug": "vicospaces",
+      "name": "ViCoSpaces",
+      "about": "A virtual co-working space, co-llaborative application targeted for college students for productivity.",
+      "repo": "Neil-urk12/ViCoSpaces"
+    }
+  ],
+  "contributions": [
+    {
+      "title": "Sorting by month and year",
+      "project": "event-ni",
+      "url": "https://github.com/dorelljames/event-ni/pull/5",
+      "award": "Best overall contribution"
+    }
+  ]
+}

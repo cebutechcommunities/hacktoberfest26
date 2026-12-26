@@ -1,0 +1,37 @@
+[
+  {
+    "ask": "Is this product genuine?",
+    "year": 2025,
+    "slug": "totoo-ba-ito"
+  },
+  {
+    "ask": "How do I reach my barangay?",
+    "year": 2025,
+    "slug": "barangay-konek"
+  },
+  {
+    "ask": "Which jeepney do I take?",
+    "year": 2025,
+    "slug": "ruta"
+  },
+  {
+    "ask": "Who needs help after a disaster?",
+    "year": 2025,
+    "slug": "bayanihancebu"
+  },
+  {
+    "ask": "What do I bring to City Hall?",
+    "year": 2026,
+    "slug": "ayasib"
+  },
+  {
+    "ask": "Is this news real?",
+    "year": 2026,
+    "slug": "prehendo"
+  },
+  {
+    "ask": "What’s being built with public money?",
+    "year": 2026,
+    "slug": "projecttrack"
+  }
+]

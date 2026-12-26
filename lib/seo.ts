@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { gatherings } from "./content";
+import { currentYear } from "./editions";
 import { gatheringTimes } from "./gathering-state";
 
-export const siteOrigin = "https://hf26.cebutechcommunities.org";
-export const homeTitle = "Hacktoberfest Cebu 2026 — Learn, build, find your people";
+export const siteOrigin = "https://hf.cebutechcommunities.org";
+export const homeTitle = "Hacktoberfest Cebu: the month Cebu builds its own tech";
 export const homeDescription =
-  "Four gatherings in Cebu this October: open-source AI learning, mentoring and checkpoints for the project competition, and people to build with. See venues, times and how to register.";
+  "An October of meetups, mentoring and a project competition run by Cebu’s tech communities. See how it works, what people have built since 2020, and how to take part.";
 
 export function metadataOrigin(host: string | null) {
   // Local assets stay local; preview and production hosts share one search identity.
@@ -19,7 +20,7 @@ export function socialMetadata(
   description: string,
   path: string,
   image = "/og.png",
-  alt = "Hacktoberfest Cebu 2026 — four October gatherings to learn, build, and meet people in Cebu",
+  alt = "Hacktoberfest Cebu",
 ): Pick<Metadata, "openGraph" | "twitter"> {
   return {
     openGraph: {
@@ -60,7 +61,7 @@ export const homeStructuredData = {
     {
       "@type": "EventSeries",
       "@id": `${siteOrigin}/#october`,
-      name: "Hacktoberfest Cebu 2026",
+      name: `Hacktoberfest Cebu ${currentYear}`,
       url: `${siteOrigin}/#october`,
       description: homeDescription,
       subEvent: gatherings.map((event) => ({

@@ -1,0 +1,56 @@
+{
+  "projects": [
+    {
+      "slug": "dorellblog",
+      "name": "dorellblog",
+      "about": "Personal website"
+    },
+    {
+      "slug": "endpoints",
+      "name": "endpoints",
+      "about": "View and send custom responses to requests on HTTP endpoints",
+      "repo": "uncaughtxcptn/endpoints"
+    },
+    {
+      "slug": "figma-dot-grid",
+      "name": "figma-dot-grid",
+      "about": "Figma plugin for easily generating dot grids",
+      "repo": "arnellebalane/figma-dot-grid"
+    },
+    {
+      "slug": "google-meet-pip",
+      "name": "google-meet-pip",
+      "about": "Chrome extension to display a selected Google Meet participant's video in a Picture-in-Picture window",
+      "repo": "arnellebalane/google-meet-pip"
+    },
+    {
+      "slug": "imgur-upload-cli",
+      "name": "imgur-upload-cli",
+      "about": "CLI for uploading images to imgur.com",
+      "repo": "arnellebalane/imgur-upload-cli"
+    },
+    {
+      "slug": "mdi-cli",
+      "name": "mdi-cli",
+      "about": "Generate material design icons from the command line",
+      "repo": "arnellebalane/mdi-cli"
+    },
+    {
+      "slug": "snippets",
+      "name": "snippets",
+      "about": "Host code snippets online",
+      "repo": "arnellebalane/snippets"
+    },
+    {
+      "slug": "streaks",
+      "name": "streaks",
+      "about": "Keep track of anything using Github-style streaks",
+      "repo": "arnellebalane/streaks"
+    },
+    {
+      "slug": "zio-netty",
+      "name": "zio-netty",
+      "about": "ZIO Bindings for Netty Java Library"
+    }
+  ]
+}
