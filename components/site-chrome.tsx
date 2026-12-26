@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { currentYear, years } from "@/lib/editions";
+import { yearPath, years } from "@/lib/editions";
 import { skyline } from "@/lib/skyline";
 
 export const facebook = "https://www.facebook.com/cebutechcommunities";
@@ -15,7 +15,7 @@ export function Header({ year }: { year?: number }) {
       {year ? (
         <nav aria-label="Years">
           {years.map((each) => (
-            <Link key={each} href={each === currentYear ? "/" : `/${each}`} aria-current={each === year ? "page" : undefined}>
+            <Link key={each} href={yearPath(each)} aria-current={each === year ? "page" : undefined}>
               {each}
             </Link>
           ))}

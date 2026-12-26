@@ -31,6 +31,7 @@ function Timeline({ gatherings }: { gatherings: Gathering[] }) {
           <div>
             <h3>{event.title}</h3>
             <p>{event.about}</p>
+            {event.hosts && <p>Hosted by {new Intl.ListFormat("en").format(event.hosts)}.</p>}
             <p className="by">
               {event.attended && `${event.attended} people came. `}
               {event.place && `${event.place}. `}
@@ -86,7 +87,7 @@ function Contributions({ contributions }: { contributions: Contribution[] }) {
 }
 
 export function EditionPage({ year }: { year: number }) {
-  const { summary, gatherings, projects: all, contributions, judging, organizers, supporters } = editionOf(year);
+  const { summary, flow, recap, gatherings, projects: all, contributions, judging, organizers, supporters } = editionOf(year);
   const won = all.filter((project) => project.award);
   const open = all.filter((project) => project.openToContributors);
   const rest = all.filter((project) => !project.award && !project.openToContributors);
@@ -110,6 +111,12 @@ export function EditionPage({ year }: { year: number }) {
         {gatherings && (
           <section id="timeline" className="after-hero">
             <h2>How the month went</h2>
+            {flow && <p>{flow}</p>}
+            {recap && (
+              <p>
+                <a href={recap.url}>{recap.label}</a>
+              </p>
+            )}
             <Timeline gatherings={gatherings} />
           </section>
         )}

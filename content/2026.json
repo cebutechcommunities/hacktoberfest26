@@ -1,4 +1,6 @@
 {
+  "summary": "Four gatherings took projects from a first idea to the awarding, with a theme for the year: open AI models, and the open tools around them.",
+  "flow": "Teams met their mentors at the opening. Checkpoints during the two workshop days gave them help while building and again before putting their work online. The month closed with the awards.",
   "gatherings": [
     {
       "date": "2026-10-03",
@@ -17,7 +19,19 @@
         "address": "E Capitol Rd"
       },
       "registrationUrl": null,
-      "eventUrl": "https://www.facebook.com/events/1123083846891808/"
+      "eventUrl": "https://www.facebook.com/events/1123083846891808/",
+      "hosts": [
+        "Cebu Tech Communities",
+        "AI Pilipinas Cebu",
+        "CeGNULUG",
+        "JavaScript Cebu",
+        "DEVCON Cebu",
+        "PizzaPy"
+      ],
+      "link": {
+        "label": "Facebook event",
+        "url": "https://www.facebook.com/events/1123083846891808/"
+      }
     },
     {
       "date": "2026-10-10",
@@ -36,7 +50,14 @@
         "address": "S&T Complex, Sudlon, Lahug"
       },
       "registrationUrl": "https://events.mlh.com/events/14973-hacktoberfest-meetup-cebu-city-x-cebu-tech-communities",
-      "eventUrl": "https://www.facebook.com/events/1767145084336466/"
+      "eventUrl": "https://www.facebook.com/events/1767145084336466/",
+      "hosts": [
+        "AWS User Group Central Visayas"
+      ],
+      "link": {
+        "label": "Meetup page",
+        "url": "https://www.meetup.com/aws-usergroup-ph-central-visayas/events/316853299/"
+      }
     },
     {
       "date": "2026-10-18",
@@ -48,7 +69,15 @@
       "time": null,
       "venue": null,
       "registrationUrl": null,
-      "eventUrl": null
+      "eventUrl": null,
+      "hosts": [
+        "AWS User Group Central Visayas",
+        "CeGNULUG"
+      ],
+      "link": {
+        "label": "Luma page",
+        "url": "https://luma.com/6dt4sxr7"
+      }
     },
     {
       "date": "2026-10-25",
@@ -60,7 +89,16 @@
       "time": null,
       "venue": null,
       "registrationUrl": null,
-      "eventUrl": null
+      "eventUrl": null,
+      "hosts": [
+        "Cebu Tech Communities",
+        "JavaScript Cebu",
+        "DEVCON Cebu"
+      ],
+      "link": {
+        "label": "Facebook event",
+        "url": "https://www.facebook.com/events/2377331016417323"
+      }
     }
   ],
   "projects": [

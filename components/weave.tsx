@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export type Cell = { year: number; slug: string; name: string; about: string; award?: string };
+export type Cell = { year: number; page?: string; slug: string; name: string; about: string; award?: string };
 
 const greens = ["#0b3325", "#175440", "#1f6b4a", "#2c7f5a"];
 const A = 32;
@@ -38,8 +38,7 @@ export function YearCells({ cells, on, onPick }: { cells: Cell[]; on?: string; o
 }
 
 /** One diamond per project, a stack per year. Reads out whichever one is picked. */
-export function Weave({ cells, currentYear }: { cells: Cell[]; currentYear: number }) {
-  const page = (year: number) => (year === currentYear ? "/" : `/${year}`);
+export function Weave({ cells }: { cells: Cell[] }) {
   const years = [...new Set(cells.map((cell) => cell.year))];
   const [current, setCurrent] = useState(cells.findLast((cell) => cell.award) ?? cells[0]);
   // Say nothing until someone asks, so screen readers don't announce every diamond the pointer crosses.
@@ -58,7 +57,7 @@ export function Weave({ cells, currentYear }: { cells: Cell[]; currentYear: numb
           return (
             <li key={year}>
               <YearCells cells={mine} on={current.slug} onPick={setCurrent} />
-              <a href={year === currentYear ? "/#projects" : page(year)}>
+              <a href={mine[0].page}>
                 <b>{year}</b> <span>{mine.length} projects</span>
               </a>
             </li>
@@ -67,7 +66,7 @@ export function Weave({ cells, currentYear }: { cells: Cell[]; currentYear: numb
       </ul>
       <div className="read">
         <div aria-live={asked ? "polite" : "off"} className="read-text">
-          <a href={`${page(current.year)}#${current.slug}`}>{current.name}</a>
+          <a href={`${current.page}#${current.slug}`}>{current.name}</a>
           <span>{current.about}</span>
           <span className="by">{current.award ? `${current.award}, ${current.year}` : current.year}</span>
         </div>

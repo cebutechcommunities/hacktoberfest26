@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EditionPage, editionMetadata } from "@/components/edition-page";
 import { HomePage, homeMetadata } from "@/components/home-page";
-import { currentYear, years } from "@/lib/editions";
+import { isOver, years } from "@/lib/editions";
 
 type Props = { params: Promise<{ year: string }> };
 
@@ -15,10 +15,10 @@ async function read({ params }: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const year = await read(props);
-  return year === currentYear ? homeMetadata : editionMetadata(year);
+  return isOver(year) ? editionMetadata(year) : homeMetadata;
 }
 
 export default async function Year(props: Props) {
   const year = await read(props);
-  return year === currentYear ? <HomePage /> : <EditionPage year={year} />;
+  return isOver(year) ? <EditionPage year={year} /> : <HomePage />;
 }

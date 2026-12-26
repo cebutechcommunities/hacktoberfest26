@@ -6,6 +6,8 @@ Each year of Hacktoberfest Cebu is one file here. To change something on the sit
 | --- | --- |
 | A gathering's date, place or description | `gatherings` in that year's file |
 | How many people came, or a link to the video | `attended` and `link` of that gathering |
+| How one gathering led to the next | `flow` in that year's file |
+| A write-up on Medium | `"recap": { "label": "Read the full story on Medium", "url": "https://…" }` in that year's file |
 | A project | `projects` in that year's file |
 | A winner | add `"award": "Best overall project"` to the project |
 | A team's names, demo video or photo | `team`, `video` and `photo` of the project |
@@ -21,4 +23,4 @@ The home page is always about the newest year.
 1. Copy the newest file, name it after the new year, and replace what's in it. `"projects": []` is fine until there are projects. Keep the four `step` texts if the month works the same way.
 2. Add the new file to the two lists at the top of `lib/editions.ts`.
 
-The year before then keeps its own page, with its gatherings, projects, winners and sponsors.
+The year before keeps its own page, with its gatherings, projects, winners and sponsors. A year gets that page the day after its last gathering.

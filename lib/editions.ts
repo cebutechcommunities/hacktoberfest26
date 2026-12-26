@@ -37,6 +37,7 @@ export type Gathering = {
   step?: string;
   place?: string;
   attended?: string;
+  hosts?: string[];
   link?: { label: string; url: string };
   // The rest feeds the calendar and the public event data. Leave out what isn't confirmed.
   summary?: string;
@@ -47,6 +48,10 @@ export type Gathering = {
 };
 export type Edition = {
   summary?: string;
+  /** How one gathering led to the next. */
+  flow?: string;
+  /** A longer write-up somewhere else, such as on Medium. */
+  recap?: { label: string; url: string };
   gatherings?: Gathering[];
   projects: Project[];
   contributions?: Contribution[];
@@ -64,12 +69,18 @@ const editions: Record<number, Edition> = {
   2026: y2026,
 };
 
-/** Newest first. The home page is always about the first one. */
+/** Newest first. The home page is always about the first one, which gets its own page once its month is over. */
 export const years = Object.keys(editions).map(Number).sort((a, b) => b - a);
 export const currentYear = years[0];
 export const pastYears = years.slice(1);
 export const editionOf = (year: number) => editions[year];
-export const yearPath = (year: number) => (year === currentYear ? "/" : `/${year}`);
+
+export function isOver(year: number, now = new Date()) {
+  const last = editions[year].gatherings?.at(-1);
+  return year !== currentYear || Boolean(last && now >= new Date(`${last.date}T23:59:59+08:00`));
+}
+/** Where a year is told in full. */
+export const yearPath = (year: number) => (isOver(year) ? `/${year}` : "/");
 
 /** Everyday questions that teams here turned into projects. */
 export const questions: { ask: string; year: number; slug: string }[] = asked;

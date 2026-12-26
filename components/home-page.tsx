@@ -3,7 +3,7 @@ import { Month } from "@/components/month";
 import { ProjectList } from "@/components/project-list";
 import { Weave } from "@/components/weave";
 import { gatherings } from "@/lib/content";
-import { currentYear, editionOf, questions, yearPath, years } from "@/lib/editions";
+import { currentYear, editionOf, isOver, questions, yearPath, years } from "@/lib/editions";
 import { siteOrigin, homeStructuredData, serializeStructuredData } from "@/lib/seo";
 
 export const homeMetadata = {
@@ -11,9 +11,7 @@ export const homeMetadata = {
 };
 
 const edition = editionOf(currentYear);
-const cells = [...years]
-  .reverse()
-  .flatMap((year) => editionOf(year).projects.map(({ slug, name, about, award }) => ({ year, slug, name, about, award })));
+const past = [...years].reverse();
 const steps = (edition.gatherings ?? []).map((event, index) => {
   const { day, weekday } = gatherings[index];
   return {
@@ -25,16 +23,18 @@ const steps = (edition.gatherings ?? []).map((event, index) => {
     where: [event.title, event.place].filter(Boolean).join(", "),
   };
 });
-const asked = questions.map(({ ask, year, slug }) => {
-  const project = editionOf(year).projects.find((each) => each.slug === slug)!;
-  return { ask, year, project, href: `${yearPath(year)}#${slug}` };
-});
 // One of the photographed teams is already in the opening photo.
 const pictured = (slug: string) => slug !== "bayanihancebu";
 
 export function HomePage() {
-  const last = gatherings.at(-1);
-  const over = last ? new Date() >= new Date(`${last.endDate}T00:00:00+08:00`) : false;
+  const over = isOver(currentYear);
+  const cells = past.flatMap((year) =>
+    editionOf(year).projects.map(({ slug, name, about, award }) => ({ year, page: yearPath(year), slug, name, about, award })),
+  );
+  const asked = questions.map(({ ask, year, slug }) => {
+    const project = editionOf(year).projects.find((each) => each.slug === slug)!;
+    return { ask, year, project, href: `${yearPath(year)}#${slug}` };
+  });
   return (
     <>
       <script
@@ -81,7 +81,14 @@ export function HomePage() {
 
         <section id="october">
           <h2>From an idea to something people can use</h2>
-          <p>This {over ? "was" : "is"} the program for October {currentYear}: gatherings about a week apart, each with its own part to play.</p>
+          <p>This {over ? "was" : "is"} the program for October {currentYear}: gatherings about a week apart, each with its own part to play.
+            {over && (
+              <>
+                {" "}
+                <a href={`/${currentYear}`}>See how {currentYear} went</a>.
+              </>
+            )}
+          </p>
           {steps.length > 0 && <Month steps={steps} />}
         </section>
 
@@ -125,7 +132,7 @@ export function HomePage() {
           <h2>{cells.length} projects since {years.at(-1)}</h2>
           <p>Each diamond is one project that was built, or opened up for others to help with, at Hacktoberfest Cebu. Open a
             year to see how it went.</p>
-          <Weave cells={cells} currentYear={currentYear} />
+          <Weave cells={cells} />
         </section>
       </main>
       <Footer />

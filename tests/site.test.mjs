@@ -79,8 +79,8 @@ function request(path, method = "GET", host = "localhost") {
 
 const pastYears = { 2025: 26, 2024: 10, 2023: 15, 2021: 8, 2020: 9 };
 
-test("home and /2026 say what Hacktoberfest Cebu is, how the month works and how to take part", async () => {
-  for (const path of ["/", "/2026"]) {
+test("home says what Hacktoberfest Cebu is, how the month works and how to take part", async () => {
+  for (const path of ["/"]) {
     const response = await request(path);
     assert.equal(response.status, 200);
     const html = (await response.text()).replaceAll("&amp;", "&").replaceAll("<!-- -->", "");
@@ -93,7 +93,7 @@ test("home and /2026 say what Hacktoberfest Cebu is, how the month works and how
       assert.ok(html.includes(`<span>${title}, `), title);
       assert.ok(html.includes(`id="oct-${date.slice(-2)}"`), date);
     }
-    for (const year of Object.keys(pastYears)) assert.ok(html.includes(`href="/${year}"`), year);
+    for (const year of [2026, ...Object.keys(pastYears)]) assert.ok(html.includes(`href="/${year}"`), year);
     // Every question leads to a project that is really listed.
     const asked = [...html.matchAll(/<a href="(\/(?:\d{4})?)#([\w-]+)"[^>]*>(?:<img[^>]*>)?<h3>/g)];
     assert.equal(asked.length, 7);
@@ -101,6 +101,18 @@ test("home and /2026 say what Hacktoberfest Cebu is, how the month works and how
       assert.ok((await (await request(page)).text()).includes(`<li id="${id}"`), id);
     assert.match(html, /property="og:image"/);
   }
+});
+
+test("2026 has a record of its own: gatherings in order, who hosted them, and projects", async () => {
+  const html = (await (await request("/2026")).text()).replaceAll("&amp;", "&").replaceAll("<!-- -->", "");
+  for (const { date, title } of expectedProgram) {
+    assert.ok(html.includes(`dateTime="${date}"`), date);
+    assert.ok(html.includes(`<h3>${title}</h3>`), title);
+  }
+  assert.match(html, /Hosted by AWS User Group Central Visayas and CeGNULUG\./);
+  assert.equal(html.match(/<li id="[^"]+"><h3>/g)?.length, 5);
+  // Results wait for the organizers.
+  assert.doesNotMatch(html, /The winners/);
 });
 
 test("every earlier year has a page with all its projects", async () => {
@@ -265,7 +277,7 @@ test("search and social metadata describe the purpose and canonical aliases", as
   for (const host of ["localhost:3000", "127.0.0.1:3000", "preview.pages.dev", "hf26.cebutechcommunities.org", "localhost.example.com"]) {
     for (const path of ["/", "/2026", "/2025"]) {
       const html = await (await request(path, "GET", host)).text();
-      const canonical = path === "/2025" ? "/2025" : "/";
+      const canonical = path;
       const links = [...html.matchAll(/<link\b[^>]*rel="canonical"[^>]*>/g)];
       assert.equal(links.length, 1);
       const canonicalHref = links[0][0].match(/href="([^"]+)"/)?.[1];
@@ -273,7 +285,9 @@ test("search and social metadata describe the purpose and canonical aliases", as
       assert.equal(new URL(metaValue(html, "og:url")).href, `${canonicalOrigin}${canonical}`);
       const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
       const description = metaValue(html, "description");
-      if (path === "/2025") {
+      if (path === "/2026") {
+        assert.equal(title, "How 2026 went | Hacktoberfest Cebu");
+      } else if (path === "/2025") {
         assert.equal(title, "How 2025 went | Hacktoberfest Cebu");
         assert.match(description, /Hacktoberfest Cebu 2025: its 5 gatherings, 26 open-source projects/);
       } else {
@@ -302,8 +316,8 @@ test("sitemap lists canonical public pages and robots permits crawling", async (
   assert.match(sitemap.headers.get("Content-Type"), /application\/xml/);
   const xml = await sitemap.text();
   assert.match(xml, /<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">/);
-  assert.deepEqual([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]), ["/", "/2025", "/2024", "/2023", "/2021", "/2020"].map((path) => canonicalOrigin + path));
-  assert.doesNotMatch(xml, /\/2026|\/api\/|calendar\.ics|lastmod/);
+  assert.deepEqual([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]), ["/", "/2026", "/2025", "/2024", "/2023", "/2021", "/2020"].map((path) => canonicalOrigin + path));
+  assert.doesNotMatch(xml, /\/api\/|calendar\.ics|lastmod/);
   const robots = await request("/robots.txt");
   assert.equal(robots.status, 200);
   assert.match(robots.headers.get("Content-Type"), /text\/plain/);
@@ -311,7 +325,7 @@ test("sitemap lists canonical public pages and robots permits crawling", async (
 });
 
 test("homepage JSON-LD locates confirmed gatherings without inventing the rest", async () => {
-  for (const path of ["/", "/2026"]) {
+  for (const path of ["/"]) {
     const html = await (await request(path)).text();
     const scripts = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
     assert.equal(scripts.length, 1);
