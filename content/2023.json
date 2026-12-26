@@ -4,31 +4,46 @@
       "slug": "awesome-cloud-cost-control",
       "name": "awsome-cloud-cost-control",
       "about": "Curated list of cloud cost control resources",
-      "repo": "Funkmyster/awesome-cloud-cost-control"
+      "repo": "Funkmyster/awesome-cloud-cost-control",
+      "story": [
+        "A curated list of awesome cloud cost control blogs, podcasts, standards, projects, and examples"
+      ]
     },
     {
       "slug": "awesome-cloud-security",
       "name": "awesome-cloud-security",
       "about": "Curated list of cloud security resources",
-      "repo": "Funkmyster/awesome-cloud-security"
+      "repo": "Funkmyster/awesome-cloud-security",
+      "story": [
+        "A curated list of awesome cloud security blogs, podcasts, standards, projects, and examples"
+      ]
     },
     {
       "slug": "awesome-supply-chain",
       "name": "awesome-supply-chain",
       "about": "Curated list of supply chain resources",
-      "repo": "Funkmyster/awesome-supply-chain"
+      "repo": "Funkmyster/awesome-supply-chain",
+      "story": [
+        "A curated list of awesome supply chain blogs, podcasts, standards, projects, and examples"
+      ]
     },
     {
       "slug": "casaos-appstore-generator",
       "name": "casaos-appstore-generator",
       "about": "Appstore generator for CasaOS supporting multiple container registries",
-      "repo": "WisdomSky/CasaOS-Cool-Appstore-Generator"
+      "repo": "WisdomSky/CasaOS-Cool-Appstore-Generator",
+      "story": [
+        "Appstore generator for CasaOS supporting dockerhub and github packages container registries"
+      ]
     },
     {
       "slug": "casaos-toolbox",
       "name": "casaos-toolbox",
       "about": "Additional features for CasaOS dashboard management",
-      "repo": "WisdomSky/CasaOS-Toolbox"
+      "repo": "WisdomSky/CasaOS-Toolbox",
+      "story": [
+        "Additional features for CasaOS including dashboard element management and access control"
+      ]
     },
     {
       "slug": "chessu",
@@ -40,37 +55,55 @@
       "slug": "cloudflared-web",
       "name": "cloudflared-web",
       "about": "Docker image for managing Cloudflare Tunnel via web UI",
-      "repo": "WisdomSky/Cloudflared-web"
+      "repo": "WisdomSky/Cloudflared-web",
+      "story": [
+        "Docker image that packages both Cloudflared CLI and a UI for managing Cloudflare Tunnel via web browser"
+      ]
     },
     {
       "slug": "interior-designer-ai",
       "name": "interior-designer-ai",
       "about": "AI-powered room design generator",
-      "repo": "siegblink/interior-designer-ai"
+      "repo": "siegblink/interior-designer-ai",
+      "story": [
+        "Upload a sample room photo and get a design back in seconds"
+      ]
     },
     {
       "slug": "langcontrol",
       "name": "LangControl",
       "about": "LLM API and workflow management tool",
-      "repo": "RegulatedCloud/LangControl"
+      "repo": "RegulatedCloud/LangControl",
+      "story": [
+        "Quickly create and control your LLM api and workflow"
+      ]
     },
     {
       "slug": "pkgx-ossapp",
       "name": "ossapp",
       "about": "Streamlined package installation interface",
-      "repo": "pkgxdev/ossapp"
+      "repo": "pkgxdev/ossapp",
+      "story": [
+        "Query expansive pkgdb and install desired package versions with one click"
+      ]
     },
     {
       "slug": "pkgx-pantry",
       "name": "pantry",
       "about": "Build library for pkgx packages",
-      "repo": "pkgxdev/pantry"
+      "repo": "pkgxdev/pantry",
+      "story": [
+        "Build library of all packages pkgx enables user to install"
+      ]
     },
     {
       "slug": "pkgx",
       "name": "pkgx",
       "about": "Next-gen cross-platform package manager",
-      "repo": "pkgxdev/pkgx"
+      "repo": "pkgxdev/pkgx",
+      "story": [
+        "Blazingly fast, standalone, cross‐platform binary that runs anything"
+      ]
     },
     {
       "slug": "rize-opensource",
@@ -82,7 +115,10 @@
       "slug": "stacks",
       "name": "stacks",
       "about": "Type-safe full-stack framework for Artisans",
-      "repo": "stacksjs/stacks"
+      "repo": "stacksjs/stacks",
+      "story": [
+        "Type-safe full-stack framework for developing modern clouds, apps & framework-agnostic libraries"
+      ]
     },
     {
       "slug": "weavedb",

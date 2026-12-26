@@ -1,10 +1,10 @@
-import { projectLink, type Project } from "@/lib/editions";
+import { projectPath, type Project } from "@/lib/editions";
 
 function TeamAndDemo({ project }: { project: Project }) {
   if (!project.team && !project.video) return null;
   return (
     <p className="team">
-      {project.team && `By ${project.team.join(", ")}. `}
+      {project.team && `By ${project.team.map(({ name }) => name).join(", ")}. `}
       {project.video && (
         <a href={project.video} aria-label={`Watch the demo of ${project.name}`}>
           Watch the demo
@@ -14,30 +14,29 @@ function TeamAndDemo({ project }: { project: Project }) {
   );
 }
 
-export function ProjectList({ projects }: { projects: Project[] }) {
+export function ProjectList({ year, projects }: { year: number; projects: Project[] }) {
   return (
     <ul className="projects">
-      {projects.map((project) => {
-        const href = projectLink(project);
-        return (
-          <li key={project.slug} id={project.slug}>
-            <h3>{href ? <a href={href}>{project.name}</a> : project.name}</h3>
-            <p>{project.about}</p>
-            {project.award && <p className="by">{project.award}</p>}
-            <TeamAndDemo project={project} />
-          </li>
-        );
-      })}
+      {projects.map((project) => (
+        <li key={project.slug} id={project.slug}>
+          <h3>
+            <a href={projectPath(year, project)}>{project.name}</a>
+          </h3>
+          <p>{project.about}</p>
+          {project.award && <p className="by">{project.award}</p>}
+          <TeamAndDemo project={project} />
+        </li>
+      ))}
     </ul>
   );
 }
 
-export function PhotoProjects({ projects }: { projects: Project[] }) {
+export function PhotoProjects({ year, projects }: { year: number; projects: Project[] }) {
   return (
     <ul className="made">
       {projects.map((project) => (
         <li key={project.slug} id={project.slug}>
-          <a href={projectLink(project)}>
+          <a href={projectPath(year, project)}>
             {/* eslint-disable-next-line @next/next/no-img-element -- a local file, already sized */}
             <img
               src={project.photo}

@@ -10,9 +10,14 @@ Each year of Hacktoberfest Cebu is one file here. To change something on the sit
 | A write-up on Medium | `"recap": { "label": "Read the full story on Medium", "url": "https://…" }` in that year's file |
 | A project | `projects` in that year's file |
 | A winner | add `"award": "Best overall project"` to the project |
-| A team's names, demo video or photo | `team`, `video` and `photo` of the project |
+| What a project is about, in the team's own words | `story` of the project, one entry per paragraph |
+| A team's names, roles and GitHub names | `team` and `teamName` of the project |
+| A project's demo video, team photo or screenshot | `video`, `photo` and `screenshot` of the project |
+| A project's links | `repo` for its code, `url` for the live version, `links` for anything else |
 | Organizers and sponsors | `organizers` and `supporters` in that year's file |
 | The everyday questions on the home page | `questions.json` |
+
+Every project gets its own page, at the year and its `slug`, such as `/2025/totoo-ba-ito`. Don't change a `slug` later, because links to the page would break.
 
 The site leaves out anything that isn't filled in, so an unfinished file still gives a good page. Only write what is confirmed.
 

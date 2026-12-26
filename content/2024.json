@@ -6,7 +6,30 @@
       "about": "A matchmaking platform for developers, open-source projects, and indie founders.",
       "repo": "mugnavo/varo.dev",
       "url": "https://varo.dev",
-      "award": "Best overall project"
+      "award": "Best overall project",
+      "story": [
+        "This is an experimental project exploring how we can utilize AI and LLMs in our user experiences, in contrast to traditional UIs that we use today. Users can chat with our AI to look for developers to match with, and once they both match, they can chat with each other in the app for collaboration. We have lots of ideas for future features, such as showcasing open-source projects to match with to fully utilize this project's potential."
+      ],
+      "teamName": "Mugnavo",
+      "team": [
+        {
+          "name": "Nathaniel John Tampus",
+          "role": "Team lead",
+          "github": "dotnize"
+        },
+        {
+          "name": "Josh Kenshi Dimpas",
+          "github": "JoshCunningHum"
+        },
+        {
+          "name": "Khent Harold Amancio",
+          "github": "haerld"
+        },
+        {
+          "name": "Marion Emmanuel Buhat",
+          "github": "Peroxidize"
+        }
+      ]
     },
     {
       "slug": "what-can-i-cook",
@@ -14,55 +37,215 @@
       "about": "Suggest list of recipes based on what ingredients you have with only a single line.",
       "repo": "OlegAngelo/what-can-i-cook",
       "url": "https://whatcanicookonline.vercel.app/",
-      "award": "Best use of AI"
+      "award": "Best use of AI",
+      "story": [
+        "\"After coding, we'd open the fridge and see a bunch of ingredients but had no idea what to cook because we're not good at cooking. So, we made this app to help people like us easily figure out what to make with what we have.\" - Gelo"
+      ],
+      "teamName": "Solucion",
+      "team": [
+        {
+          "name": "Mac Dylan Philippe M. Balagtas",
+          "role": "Team lead",
+          "github": "mcdylanb"
+        },
+        {
+          "name": "Niño Angelo U. Balagtas",
+          "github": "OlegAngelo"
+        },
+        {
+          "name": "John Laurence Sison",
+          "github": "SeesonLau"
+        }
+      ]
     },
     {
       "slug": "helpful-tooltips-extension",
       "name": "Helpful Tooltips Extension",
       "about": "Get instant insights every time you visit a website! Our extension provides a quick, informative pop-up notification about the site you're visiting, right when you open it.",
       "repo": "Arcgel/HelpfulTooltip",
-      "award": "Most fun / best Easter egg"
+      "award": "Most fun / best Easter egg",
+      "story": [
+        "Unlike conventional security tools, Helpful Tool Tips promotes user awareness with ease and personality, ensuring information retention through humor. With future plans for customizable features and AI-driven enhancements, we aim to deliver an intuitive browsing safeguard that resonates across age groups and expertise levels."
+      ],
+      "teamName": "AI-MARRK",
+      "team": [
+        {
+          "name": "Arcgel Chavez",
+          "role": "Team lead"
+        },
+        {
+          "name": "Rowen Roel Borgonia"
+        },
+        {
+          "name": "Kent Jay Otadoy"
+        },
+        {
+          "name": "Manuel Cando"
+        }
+      ]
     },
     {
       "slug": "cebevents",
       "name": "CebEvents",
-      "about": "Explore all events from local communities here in Cebu aggregated in one place. Whether that's from meetup.com, Facebook, Eventbrite, Lu.ma, or any other event listing sites."
+      "about": "Explore all events from local communities here in Cebu aggregated in one place. Whether that's from meetup.com, Facebook, Eventbrite, Lu.ma, or any other event listing sites.",
+      "story": [
+        "Initiated by Dorell James for the Hacktoberfest 2024, this web app's goal is to gather all events from local communities here in Cebu in one place so that it's easier for everyone to find and attend events that they might be interested in. But more than that, it's also a way to give back to the community by contributing to open source.",
+        "This project is built with Next.js, Tailwind CSS, and Supabase.",
+        "The events service, which is where the data for this web app comes from, is sync through with the help of Supabase Edge Functions and cron triggers to regularly schedule the sync of events from Facebook pages."
+      ],
+      "team": [
+        {
+          "name": "Dorell James",
+          "github": "dorelljames"
+        }
+      ],
+      "screenshot": {
+        "src": "/images/2024/cebevents.webp",
+        "width": 1600,
+        "height": 1082
+      }
     },
     {
       "slug": "devtools",
       "name": "devtools",
-      "about": "A system that offers a collection of dev tools, frameworks and dependencies."
+      "about": "A system that offers a collection of dev tools, frameworks and dependencies.",
+      "story": [
+        "DevTools is an innovative, open-source platform created to streamline the development workflow by providing a centralized hub for developers to access essential frameworks, libraries, and dependencies. Leveraging modern technologies such as React.js and Laravel, DevTools offers a unified space where developers—especially beginners—can quickly and easily find the tools they need without having to scour multiple sources. By simplifying the setup process, DevTools helps users focus more on coding, learning, and building, and less on tedious configuration, accelerating project deployment and boosting productivity. Whether you’re just starting out or are a seasoned developer, DevTools is your go-to resource for smoother, faster development."
+      ],
+      "teamName": "PONGKOL.DEVS",
+      "team": [
+        {
+          "name": "Cedrick Alegsao",
+          "role": "Team lead"
+        },
+        {
+          "name": "John Anthony Rico"
+        },
+        {
+          "name": "Kent John Bryan Flores"
+        },
+        {
+          "name": "Jhon Ryan Cuadra"
+        }
+      ],
+      "links": [
+        {
+          "label": "Server code",
+          "url": "https://github.com/cedrickcuencaalegsao/dev-tools-server"
+        },
+        {
+          "label": "Client code",
+          "url": "https://github.com/cedrickcuencaalegsao/dev-tools-client"
+        }
+      ]
     },
     {
       "slug": "lucky-defense-bot-v2",
       "name": "Lucky Defense Bot V2",
       "about": "Bot for the game Lucky Defense",
-      "repo": "DrineDev/Lucky-Defense-Bot-V2"
+      "repo": "DrineDev/Lucky-Defense-Bot-V2",
+      "story": [
+        "This assistant bot is designed to play alongside you, either to assist your main account or to boost an alternate account. Development started in October, initially using Java as that was the language being studied. Currently, the bot lacks multithreading and improved unit processing.",
+        "The bot can start its own game and follow a predefined strategy that sells all units except specific ones, such as Bandits, Hunters, Electro Robots, Trees, and Throwers. It automatically recruits units to earn credits for leveling up, collects daily rewards, and is currently being updated to handle shop automation. Future updates include adding automated Hunt Pass rewards collection. The strategy centers around obtaining the Bat Man unit and supporting units essential for its build, ensuring the bot actively contributes to winning."
+      ],
+      "teamName": "Kalapukan Bombers",
+      "team": [
+        {
+          "name": "Edwell John Cotejar",
+          "role": "Team lead"
+        },
+        {
+          "name": "Judd Tagalog"
+        },
+        {
+          "name": "Matthew Spyke Lim"
+        },
+        {
+          "name": "Matt Xavier Viduya"
+        }
+      ]
     },
     {
       "slug": "ph-startup-org",
       "name": "phstartup.org",
       "about": "Philippine StartUp Ecosystem Directory",
-      "repo": "phstartup/phstartup_web"
+      "repo": "phstartup/phstartup_web",
+      "story": [
+        "Built with Next.js, Prisma and AWS Amplify."
+      ]
     },
     {
       "slug": "react-cebu-website-v2",
       "name": "React Cebu Website v2",
       "about": "The React Cebu website connects local developers through meetups, workshops, and events focused on React.js and JavaScript. It offers event info, resources, and ways to join the community, supporting collaboration and learning in Cebu's tech scene.",
       "repo": "jacobbalane/react-cebu-website-v2",
-      "url": "https://react-cebu.netlify.app"
+      "url": "https://react-cebu.netlify.app",
+      "story": [
+        "This open source project is a redesign of the React Cebu website at react.jscebu.org. The old website repo can no longer be set up given its age. Thus, the team decided to start from scratch, thus, unexpectedly now they're competing on the Hacktoberfest 2024."
+      ],
+      "teamName": "React Cebu Website",
+      "team": [
+        {
+          "name": "Jacob Balane",
+          "role": "Team lead",
+          "github": "jacobbalane"
+        },
+        {
+          "name": "Edrian Sulague",
+          "github": "Edrian496"
+        },
+        {
+          "name": "Mj Sinadyan",
+          "github": "sinadjanmjv2"
+        },
+        {
+          "name": "Jeahael Suhot",
+          "github": "jah09"
+        }
+      ],
+      "screenshot": {
+        "src": "/images/2024/react-cebu-website-v2.webp",
+        "width": 1600,
+        "height": 1101
+      }
     },
     {
       "slug": "reflect-php",
       "name": "reflect",
       "about": "Clearer API for PHP attributes and reflection",
-      "repo": "princejohnsantillan/reflect"
+      "repo": "princejohnsantillan/reflect",
+      "team": [
+        {
+          "name": "Prince John Santillan",
+          "github": "princejohnsantillan"
+        }
+      ]
     },
     {
       "slug": "vicospaces",
       "name": "ViCoSpaces",
       "about": "A virtual co-working space, co-llaborative application targeted for college students for productivity.",
-      "repo": "Neil-urk12/ViCoSpaces"
+      "repo": "Neil-urk12/ViCoSpaces",
+      "story": [
+        "ViCo addresses the challenge of miscommunication during virtual brainstorming by providing a real-time collaborative whiteboard with shape library and chat integration, enabling clearer idea sharing. Built with Firebase for seamless data synchronization, it offers unique features like grid snapping for precision drawing and supports a highly interactive and user-friendly experience. The project showcases our team's flexibility, with each member contributing to different aspects of development, reflecting the same collaborative spirit we aim to deliver to users. We envision expanding ViCoSpaces with features like video call integration and AI-powered brainstorming tools as seen on our app's roadmap, making it suitable for various sectors, from education to corporate settings. Ultimately, ViCoSpaces aims to be the go-to platform for creative and effective remote teamwork."
+      ],
+      "teamName": "Lo-k Divs",
+      "team": [
+        {
+          "name": "Neil Jhonreise R. Vallecer",
+          "role": "Team lead",
+          "github": "Neil-urk12"
+        },
+        {
+          "name": "John Cez Casupanan"
+        },
+        {
+          "name": "Stan Leigh Morales"
+        },
+        {
+          "name": "Christian Dave Alicaba"
+        }
+      ]
     }
   ],
   "contributions": [

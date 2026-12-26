@@ -62,12 +62,33 @@
       "award": "Best overall project",
       "photo": "/images/2025/totoo-ba-ito.webp",
       "team": [
-        "Neil Jhonreise R. Vallecer",
-        "John Cez Casupanan",
-        "Christian Dave Alicaba",
-        "Jose Emmanuel Betonio"
+        {
+          "name": "Neil Jhonreise R. Vallecer",
+          "role": "Team lead",
+          "github": "Neil-urk12"
+        },
+        {
+          "name": "John Cez Casupanan",
+          "role": "Flutter mobile developer",
+          "github": "Cezzyy"
+        },
+        {
+          "name": "Christian Dave Alicaba",
+          "role": "Frontend developer",
+          "github": "ChristianAlicaba2002"
+        },
+        {
+          "name": "Jose Emmanuel Betonio",
+          "role": "Designer",
+          "github": "JoseBetonio"
+        }
       ],
-      "video": "https://youtu.be/CbO9pHo4uVQ"
+      "video": "https://youtu.be/CbO9pHo4uVQ",
+      "story": [
+        "An AI-powered Product and Industry Verification Checker using the official FDA Datasets"
+      ],
+      "url": "https://totoo-ba.pages.dev/",
+      "submitted": "2025-10-22"
     },
     {
       "slug": "barangay-konek",
@@ -77,12 +98,32 @@
       "award": "Best use of blockchain",
       "photo": "/images/2025/barangay-konek.webp",
       "team": [
-        "Rob Wilson Caldosa",
-        "Bebie Grace Balbuena",
-        "Shobi Ortiz Umaran",
-        "Lorenfe Cuadero"
+        {
+          "name": "Rob Wilson Caldosa",
+          "role": "Team lead",
+          "github": "robwilsoncaldosa"
+        },
+        {
+          "name": "Bebie Grace Balbuena",
+          "role": "Software engineer",
+          "github": "Bebie44001"
+        },
+        {
+          "name": "Shobi Ortiz Umaran",
+          "role": "UI/UX designer",
+          "github": "ArtiLshob2424"
+        },
+        {
+          "name": "Lorenfe Cuadero",
+          "role": "Software engineer",
+          "github": "LCuadero"
+        }
       ],
-      "video": "https://youtu.be/qRyh4UJRBvI"
+      "video": "https://youtu.be/qRyh4UJRBvI",
+      "story": [
+        "Barangay Konek revolutionizes barangay services through AI and blockchain, bringing convenience, transparency, and accessibility to every Filipino."
+      ],
+      "submitted": "2025-10-11"
     },
     {
       "slug": "quiz-attack-ai-powered-quiz-battles",
@@ -92,8 +133,17 @@
       "award": "Best use of AI",
       "photo": "/images/2025/quiz-attack.webp",
       "team": [
-        "Vince"
-      ]
+        {
+          "name": "Vince",
+          "role": "Team lead",
+          "github": "EdocEdoc"
+        }
+      ],
+      "story": [
+        "A competitive 1v1 quiz battle web app where students challenge each other using AI-generated lectures and quizzes. Built with React, Firebase, and Google Gemini."
+      ],
+      "url": "https://quizattack.app/",
+      "submitted": "2025-10-10"
     },
     {
       "slug": "bayanihancebu",
@@ -103,19 +153,43 @@
       "award": "Best Easter egg",
       "photo": "/images/2025/bayanihancebu.webp",
       "team": [
-        "Chelsie Faith Maranga",
-        "Jan Louise Baroro",
-        "Judd Jala",
-        "Carl Rey Tibon"
+        {
+          "name": "Chelsie Faith Maranga",
+          "role": "Team lead",
+          "github": "chelsipit"
+        },
+        {
+          "name": "Jan Louise Baroro",
+          "role": "Frontend developer, UI/UX",
+          "github": "Jlb-dot"
+        },
+        {
+          "name": "Judd Jala",
+          "role": "Backend developer",
+          "github": "jadjala"
+        },
+        {
+          "name": "Carl Rey Tibon",
+          "role": "Blockchain developer, database",
+          "github": "carlreyyy"
+        }
       ],
-      "video": "https://youtu.be/riHq0HgD0iA"
+      "video": "https://youtu.be/riHq0HgD0iA",
+      "story": [
+        "BayanihanCebu is a blockchain-powered disaster relief platform that enhances transparency, coordination, and accountability during calamities in Cebu. By integrating Laravel’s robust backend with Lisk blockchain technology, it ensures that every donation, request, and transaction is traceable and tamper-proof. This system streamlines coordination among barangays, BDRRMC, and LDRRMO—eliminating duplication, reducing delays, and rebuilding public trust in disaster response operations."
+      ],
+      "submitted": "2025-10-25"
     },
     {
       "slug": "the_adaptifork",
       "name": "The_AdaptiFork",
       "about": "A modular browser extension that makes websites more accessible.",
       "repo": "Arcgel/The_AdaptiFork",
-      "video": "https://youtu.be/alLE0aPBeuc"
+      "video": "https://youtu.be/alLE0aPBeuc",
+      "story": [
+        "The_AdaptiFork is a highly modular and contributor-friendly browser extension designed to act as a customizable accessibility hub for the entire web. Our primary goal is to help make browsing the internet accessible to all people, ensuring that everyone can participate fully in the digital world. We aim to help the community get by, making daily web interaction easier and more inclusive."
+      ],
+      "submitted": "2025-10-25"
     },
     {
       "slug": "project-resq",
@@ -123,11 +197,37 @@
       "about": "Coordinates volunteers and disaster response.",
       "repo": "cjclarenceretiza/Project-ResQ",
       "team": [
-        "Jesrelle Kurt O. Pabalan",
-        "CJ Clarence M. Retiza",
-        "Alexis Vince V. Antolihao",
-        "Niño Gian Lorenz L. Pelenio"
-      ]
+        {
+          "name": "Jesrelle Kurt O. Pabalan",
+          "role": "Team lead",
+          "github": "borkurt9"
+        },
+        {
+          "name": "CJ Clarence M. Retiza",
+          "role": "Developer",
+          "github": "cjclarenceretiza"
+        },
+        {
+          "name": "Alexis Vince V. Antolihao",
+          "role": "Frontend developer",
+          "github": "Vinnywashere36"
+        },
+        {
+          "name": "Niño Gian Lorenz L. Pelenio",
+          "role": "Designer",
+          "github": "Geeyannn"
+        }
+      ],
+      "story": [
+        "Project ResQ is a community-driven disaster response and volunteer coordination platform designed to connect local governments, organizations, and citizens in real time. It allows anyone — from LGUs to student groups — to create, join, and manage volunteer missions for relief efforts, donation drives, and emergency response. Through transparency, collaboration, and technology, ResQ empowers Filipinos to take part in rebuilding and saving communities together."
+      ],
+      "links": [
+        {
+          "label": "Video",
+          "url": "https://drive.google.com/drive/folders/1d8pdu7J6jWCQqEPCKuyXpsG3XQOAq-Tf"
+        }
+      ],
+      "submitted": "2025-10-24"
     },
     {
       "slug": "anti-ghost-project",
@@ -135,8 +235,16 @@
       "about": "Uses blockchain to keep projects transparent.",
       "repo": "AvanirOmitsumete/Anti-Ghost-Project---AGP",
       "team": [
-        "Manuel Cando"
-      ]
+        {
+          "name": "Manuel Cando",
+          "role": "Team lead",
+          "github": "Felaeia"
+        }
+      ],
+      "story": [
+        "The Anti-Ghost-Project (AGP) is a blockchain-based system designed to bring transparency and immutability to government and non-government projects. By leveraging Ethereum smart contracts and n8n for workflow automation, AGP ensures that all project transactions and records are securely stored and publicly accessible."
+      ],
+      "submitted": "2025-10-24"
     },
     {
       "slug": "marshal",
@@ -144,12 +252,42 @@
       "about": "A Chrome extension that organizes schoolwork from Google Classroom.",
       "repo": "Norvzki/Marshal",
       "team": [
-        "Norvel Ian Gendoy",
-        "Tyrone Gareth Cular",
-        "Mary Marghareth Bueno",
-        "Andrei Brent Wahing"
+        {
+          "name": "Norvel Ian Gendoy",
+          "role": "Team lead",
+          "github": "Norvzki"
+        },
+        {
+          "name": "Tyrone Gareth Cular",
+          "role": "Frontend developer",
+          "github": "tgcular"
+        },
+        {
+          "name": "Mary Marghareth Bueno",
+          "role": "Fullstack developer",
+          "github": "marghareth"
+        },
+        {
+          "name": "Andrei Brent Wahing",
+          "role": "Backend developer",
+          "github": "AndreiWahing"
+        }
       ],
-      "video": "https://youtu.be/Qo1ETgeX6QY"
+      "video": "https://youtu.be/Qo1ETgeX6QY",
+      "story": [
+        "Marshal is a Chrome extension that helps students stay organized and focused by integrating with Google Classroom. It automatically syncs assignments, generates AI-powered study plans, tracks grades, and blocks distracting websites during study sessions."
+      ],
+      "links": [
+        {
+          "label": "Guide",
+          "url": "https://drive.google.com/file/d/16lk04SlG8iT4AM-ZJvhhzk8DkGqNru-p/view"
+        },
+        {
+          "label": "Trailer",
+          "url": "https://drive.google.com/file/d/1gs3OfUzsC2zUQbCBPqsk8mnwJG5i0U7A/view"
+        }
+      ],
+      "submitted": "2025-10-24"
     },
     {
       "slug": "finding-dormy",
@@ -157,12 +295,29 @@
       "about": "Matches people with roommates and places to live.",
       "repo": "DareDevilLuc/FindingDormy",
       "team": [
-        "Kyle Casirayan",
-        "Russel Buno",
-        "Diane Bustamante",
-        "Dave Gagani"
+        {
+          "name": "Kyle Casirayan",
+          "role": "Team lead",
+          "github": "DareDevilLuc"
+        },
+        {
+          "name": "Russel Buno",
+          "role": "Backend"
+        },
+        {
+          "name": "Diane Bustamante",
+          "role": "Frontend, designer"
+        },
+        {
+          "name": "Dave Gagani",
+          "role": "Frontend, designer"
+        }
       ],
-      "video": "https://youtu.be/QJYk7eg1DGE"
+      "video": "https://youtu.be/QJYk7eg1DGE",
+      "story": [
+        "A platform for convenience that aims to help users find dormmates in order to fill their living space or to find living spaces themselves, matching with other people that fits their preferences through filters."
+      ],
+      "submitted": "2025-10-24"
     },
     {
       "slug": "trustchain",
@@ -170,12 +325,38 @@
       "about": "A donation platform that combines blockchain and AI fact-checking.",
       "repo": "Edrian496/Hacktoberfest-2025",
       "team": [
-        "Kyle Sepulveda",
-        "Edrian Sulague",
-        "Shan Michael Raboy",
-        "Elgin Karl Lastimoso"
+        {
+          "name": "Kyle Sepulveda",
+          "role": "Team lead",
+          "github": "Nagazta"
+        },
+        {
+          "name": "Edrian Sulague",
+          "role": "Backend developer",
+          "github": "Edrian496"
+        },
+        {
+          "name": "Shan Michael Raboy",
+          "role": "UI/UX, frontend developer",
+          "github": "ShanRaboy11"
+        },
+        {
+          "name": "Elgin Karl Lastimoso",
+          "role": "Frontend developer",
+          "github": "Karl104"
+        }
       ],
-      "video": "https://youtu.be/hPOnchVn22I"
+      "video": "https://youtu.be/hPOnchVn22I",
+      "story": [
+        "A transparent disaster relief donation platform that combines blockchain technology, AI-powered fact-checking, and modern web development to ensure accountability and trust in charitable donations."
+      ],
+      "links": [
+        {
+          "label": "More video",
+          "url": "https://drive.google.com/file/d/1x9MqDNASkvXbp4Uai0hxUe8cdyzajWwF/view"
+        }
+      ],
+      "submitted": "2025-10-24"
     },
     {
       "slug": "ph-alert-api",
@@ -183,9 +364,19 @@
       "about": "An API for disaster and emergency alerts in the Philippines.",
       "repo": "JohnReyGimenez/Ph-Alert-API",
       "team": [
-        "John Rey Gimenez",
-        "John Niño Peñaranda"
-      ]
+        {
+          "name": "John Rey Gimenez",
+          "role": "Team lead",
+          "github": "JohnReyGimenez"
+        },
+        {
+          "name": "John Niño Peñaranda"
+        }
+      ],
+      "story": [
+        "Ruby on Rails API that provides real-time disaster and emergency alerts across the Philippines. Aiming to make earthquakes, flood, typhoons, and other hazard data more accessible for developers, community responders, and citizens."
+      ],
+      "submitted": "2025-10-10"
     },
     {
       "slug": "sabot",
@@ -193,12 +384,35 @@
       "about": "Verifies and mediates deals made on online marketplaces.",
       "repo": "gian-gg/sabot",
       "team": [
-        "Kint Louise Borbano",
-        "James Gabriel Elijah P. Ty",
-        "Eliseo P. Alcaraz",
-        "Geri Gian Epanto"
+        {
+          "name": "Kint Louise Borbano",
+          "role": "Team lead",
+          "github": "kiloumanjaro"
+        },
+        {
+          "name": "James Gabriel Elijah P. Ty",
+          "role": "Backend developer",
+          "github": "JGEPT"
+        },
+        {
+          "name": "Eliseo P. Alcaraz",
+          "role": "Blockchain developer",
+          "github": "eliseoalcaraz"
+        },
+        {
+          "name": "Geri Gian Epanto",
+          "role": "Frontend developer",
+          "github": "gian-gg"
+        }
       ],
-      "video": "https://youtu.be/SOUhmg-Kqlo"
+      "video": "https://youtu.be/SOUhmg-Kqlo",
+      "story": [
+        "Sabot is a third-party web platform that provides a secure verification and mediation layer for online transactions between buyers and sellers. Acting as an independent trust authority, Sabot elevates transactions in marketplace platforms, ensuring that both parties are verified, communications are authentic, and deals proceed transparently and safely.",
+        "For this project, we are betting on the idea that this platform will be introduced by buyers or sellers in online marketplace chats when trust is uncertain—with scams, fake profiles, or edited screenshots in mind—often saying, “Hey, to make sure this deal is safe for both of us, let’s use Sabot—it verifies our IDs and checks our chat to avoid scams and keep everything transparent.”",
+        "Using AI, the platform automatically looks at conversation screenshots from both sides and creates clear summaries of the transactions, making sure everyone agrees on the terms without worrying about messages being deleted or edited later. It also offers intelligent safety suggestions, like \"add warranty to the conversation,\" which will be deliberated by both parties, and real-time market price validation to detect inconsistencies or potential scams. The process ends in Transaction Mode—a safe space where verified users can confidently finish their exchanges, with features like real-time location sharing for meetings, emergency alerts, and ongoing AI monitoring to ensure fairness, responsibility, and trust. In case the transaction goes south, information obtained from the verification process is automatically sent to cybercrime agencies."
+      ],
+      "url": "https://sabot-hf.vercel.app/",
+      "submitted": "2025-10-07"
     },
     {
       "slug": "philippines-mirror-initiative",
@@ -206,99 +420,158 @@
       "about": "Raspberry Pi mirrors that bring open-source software to schools.",
       "repo": "dblueman/philippines-mirror-initiative",
       "team": [
-        "Daniel J Blueman"
-      ]
+        {
+          "name": "Daniel J Blueman",
+          "role": "Team lead",
+          "github": "dblueman"
+        }
+      ],
+      "note": "We'll work on a project plan and connect to DOST region 6 on this.",
+      "story": [
+        "With limited connection quality outside major cities, accessibility of and downloading free software (eg Ubuntu, Fedora and Debian) is limited and slow. This restricts the adoption and use of Open Source in Education in the Philippines.",
+        "This project seeks to deploy, maintain, quantify and document a network of inexpensive RaspberryPi 5s, each with a large SSD to act as a geographically-redundant mirror."
+      ],
+      "submitted": "2025-10-05"
     },
     {
       "slug": "openmarket",
       "name": "OpenMarket",
       "about": "Connects market vendors with local farmers.",
       "repo": "0xDanki/openmarket",
-      "openToContributors": true
+      "openToContributors": true,
+      "story": [
+        "OpenMarket is a decentralized application that allows Filipino public market vendors and wholesalers to directly buy fresh harvest from the local farmers"
+      ],
+      "submitted": "2025-10-11"
     },
     {
       "slug": "pizzapy-website",
       "name": "PizzaPy Website",
       "about": "The website of Cebu’s Python community.",
       "repo": "pizzapy/pizzapy-website",
-      "openToContributors": true
+      "openToContributors": true,
+      "story": [
+        "Codebase for Official PizzaPy Website. We are looking to rebrand the entire website, add a Blog Feature, and update Sponsor and Partner Details!"
+      ],
+      "url": "https://pizzapy.ph/",
+      "submitted": "2025-10-11"
     },
     {
       "slug": "pxe-liveos-network-bootable-benchmark-validation-and-debug-os",
       "name": "PXE LiveOS",
       "about": "A network-bootable Ubuntu image for testing machines.",
       "repo": "dblueman/pxe-liveos",
-      "openToContributors": true
+      "openToContributors": true,
+      "story": [
+        "pxe-liveos builds an Ubuntu 24.04 PXE-bootable image with a curated suite of useful tool for validating and debugging systems."
+      ],
+      "submitted": "2025-10-04"
     },
     {
       "slug": "color-palette-generator",
       "name": "Color Palette Generator",
       "about": "Generates random color palettes.",
       "repo": "NoelPCortes/color-palette-generator",
-      "openToContributors": true
+      "openToContributors": true,
+      "submitted": "2025-09-28"
     },
     {
       "slug": "kumprador-ai",
       "name": "Kumprador AI",
       "about": "A grocery budget assistant that uses Bantay Presyo prices.",
       "repo": "maynard88/kumprador.ai",
-      "openToContributors": true
+      "openToContributors": true,
+      "story": [
+        "An AI-powered grocery budgeting assistant that helps users make smart shopping decisions using latest market data from Bantay Presyo (www.bantaypresyo.da.gov.ph). Built with a conversational interface that understands Cebuano and provides personalized budget analysis for Region 7 markets."
+      ],
+      "url": "https://kumprador-ai-web.vercel.app/",
+      "submitted": "2025-09-27"
     },
     {
       "slug": "jscebu-website",
       "name": "JSCebu Website",
       "about": "JavaScript Cebu’s website, rebuilt with Astro.",
       "repo": "javascriptcebu/website-astro",
-      "openToContributors": true
+      "openToContributors": true,
+      "url": "https://jscebu-astro.netlify.app/",
+      "submitted": "2025-09-25"
     },
     {
       "slug": "space-invaders",
       "name": "Space Invaders",
       "about": "The classic game, in the browser.",
       "repo": "NoelPCortes/SpaceInvaders",
-      "openToContributors": true
+      "openToContributors": true,
+      "story": [
+        "My project as you can tell by the name replicates space invaders, and it's purpose is to help individuals without internet play old games."
+      ],
+      "submitted": "2025-09-24"
     },
     {
       "slug": "what-can-i-cook-2025",
       "name": "What Can I Cook?",
       "about": "Suggests recipes from the ingredients you have.",
       "repo": "OlegAngelo/what-can-i-cook",
-      "openToContributors": true
+      "openToContributors": true,
+      "url": "https://whatcanicookonline.vercel.app/",
+      "submitted": "2025-09-22"
     },
     {
       "slug": "ruta",
       "name": "Ruta",
       "about": "Helps commuters find jeepney and bus routes in Cebu.",
       "repo": "JoachimRay/Ruta",
-      "openToContributors": true
+      "openToContributors": true,
+      "story": [
+        "Ruta is a web application that helps commuters navigate jeepney and bus routes in Cebu. It provides route options, fare details, and location guidance to make public transportation easier and more efficient."
+      ],
+      "submitted": "2025-09-20"
     },
     {
       "slug": "swync",
       "name": "Swync",
       "about": "A professional networking app that matches people.",
       "repo": "jawogamay/swync-app",
-      "openToContributors": true
+      "openToContributors": true,
+      "story": [
+        "Swipe + Connect",
+        "Discover meaningful professional connections through intelligent matching.  Network smarter, not harder, and build relationships that advance your career."
+      ],
+      "submitted": "2025-09-18"
     },
     {
       "slug": "prompt-ui",
       "name": "prompt-ui",
       "about": "Turns text prompts into web pages.",
       "repo": "dotnize/prompt-ui",
-      "openToContributors": true
+      "openToContributors": true,
+      "story": [
+        "An oversimplified UI generator for creating web pages from text prompts with Gemini and Tailwind CSS."
+      ],
+      "url": "https://prompt-ui.nize.ph",
+      "submitted": "2025-09-18",
+      "screenshot": {
+        "src": "/images/2025/prompt-ui.webp",
+        "width": 1640,
+        "height": 1001
+      }
     },
     {
       "slug": "jeepney-design-system",
       "name": "Jeepney Design System",
       "about": "A design system for web and native apps.",
       "repo": "adobocorp/jeepney-design-system",
-      "openToContributors": true
+      "openToContributors": true,
+      "url": "https://jeepney-design-system.vercel.app/",
+      "submitted": "2025-09-18"
     },
     {
       "slug": "cebby",
       "name": "Cebby",
       "about": "A directory of tech events in Cebu.",
       "repo": "getcebby/cebby",
-      "openToContributors": true
+      "openToContributors": true,
+      "submitted": "2025-09-12"
     }
   ],
   "contributions": [
