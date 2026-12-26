@@ -57,7 +57,27 @@
       "link": {
         "label": "Meetup page",
         "url": "https://www.meetup.com/aws-usergroup-ph-central-visayas/events/316853299/"
-      }
+      },
+      "photos": [
+        {
+          "src": "/images/2026/meetup-hans.webp",
+          "width": 417,
+          "height": 219,
+          "alt": "Hans Al Koch points at his slides on a screen"
+        },
+        {
+          "src": "/images/2026/meetup-help.webp",
+          "width": 417,
+          "height": 219,
+          "alt": "Hans Al Koch leans over a table to look at a laptop with three people"
+        },
+        {
+          "src": "/images/2026/meetup-table.webp",
+          "width": 417,
+          "height": 219,
+          "alt": "People at a long table smile while listening"
+        }
+      ]
     },
     {
       "date": "2026-10-18",

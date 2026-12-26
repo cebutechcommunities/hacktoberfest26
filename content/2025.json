@@ -23,6 +23,26 @@
           "label": "Photos",
           "url": "https://www.facebook.com/groups/philippinehackathons/posts/3332474533570210/"
         }
+      ],
+      "photos": [
+        {
+          "src": "/images/2025/kickoff-crowd.webp",
+          "width": 422,
+          "height": 273,
+          "alt": "A full room at The Company poses for a photo"
+        },
+        {
+          "src": "/images/2025/kickoff-romar.webp",
+          "width": 422,
+          "height": 273,
+          "alt": "Romar Mayer Micabalo speaks in front of a slide introducing himself"
+        },
+        {
+          "src": "/images/2025/kickoff-schedule.webp",
+          "width": 422,
+          "height": 273,
+          "alt": "A speaker goes through the month’s schedule on the screen"
+        }
       ]
     },
     {
@@ -63,7 +83,34 @@
       "link": {
         "label": "Facebook post",
         "url": "https://www.facebook.com/share/19xoMAAAEE/"
-      }
+      },
+      "photos": [
+        {
+          "src": "/images/2025/awarding-everyone.webp",
+          "width": 819,
+          "height": 368,
+          "alt": "Everyone at the awarding day poses together under paper lanterns, one with a pumpkin face"
+        },
+        {
+          "src": "/images/2025/awarding-totoo-ba-ito.webp",
+          "width": 1200,
+          "height": 540,
+          "alt": "The Totoo Ba Ito team with their certificate and two hosts"
+        },
+        {
+          "src": "/images/2025/awarding-barangay-konek.webp",
+          "width": 1200,
+          "height": 540,
+          "alt": "The Barangay Konek team with their certificate and two hosts"
+        },
+        {
+          "src": "/images/2025/awarding-quiz-attack.webp",
+          "width": 1200,
+          "height": 540,
+          "alt": "The Quiz Attack maker with a certificate and two hosts"
+        }
+      ],
+      "place": "enspace Cebu, Cebu Business Park"
     }
   ],
   "projects": [
