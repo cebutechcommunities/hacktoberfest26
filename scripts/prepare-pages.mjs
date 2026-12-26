@@ -39,6 +39,7 @@ await writeFile(
         "/_next/static/*",
         "/fonts/*",
         "/images/*",
+        "/door-sw.js",
         "/favicon.png",
         "/og.png",
         "/vinext-client-entry-manifest.json",

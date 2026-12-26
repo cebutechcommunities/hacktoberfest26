@@ -35,15 +35,31 @@ The tests exercise the built Worker: public pages, the record of each year, old 
 - `/calendar.ics`: download all four tentative dates. `?date=2026-10-03` selects one.
 - `/api/v1/events` and `/openapi.json`: public, read-only event information.
 
-Registration, login, and social submission services are not connected. No attendee data is collected. Calendar downloads explicitly do not reserve a place.
+Calendar downloads explicitly do not reserve a place. Project submission isn't connected.
 
 ## History and deployment
 
 This site replaces two earlier ones: the original at hf.cebutechcommunities.org ([its code](https://github.com/javascriptcebu/hacktoberfest.jscebu.org)) and the October 2026 site at hf26.cebutechcommunities.org. The public record of every year was carried over, and the old addresses lead to the same content here. Signing in, submitting projects and volunteering were not carried over.
 
-The app uses React/vinext and produces Cloudflare-compatible output. It needs no database or other service.
+The app uses React/vinext and produces Cloudflare-compatible output. The public pages need no database or other service. Registration does; see below.
 
 See `BRIEF.md` and `IMPLEMENTATION.md` for the site's first direction and the notes on sources and credits.
+
+## Registration and check-in
+
+A practice version, not open to the public. People register at `/register` and get a pass at `/pass`, volunteers check them in at `/door`, and organizers follow along at `/organize`. All of it answers 404 unless the site is given:
+
+| Setting | What it is |
+| --- | --- |
+| `DB` | A Cloudflare D1 database with the files in `migrations/` applied |
+| `SESSION_SECRET` | A long random text that protects sign-in. Never write it in the code. |
+| `PRACTICE_KEY` | Only for test copies: opens `/practice`, where anyone with the key can try each role. Never set it on the real site. |
+
+- `lib/october/program.ts`: the gatherings people register for. They are sample dates for now.
+- `lib/october/store.ts`: everything that reads or changes the database.
+- `components/october/door-store.ts`: the list on a volunteer's phone, which keeps working without signal.
+
+Before it opens for real: sign-in with OneCebby, a way to choose volunteers and organizers, emails, and deleting personal details on December 31. The pages already promise that date.
 
 ## Cloudflare Pages
 
@@ -63,7 +79,7 @@ npm run pages:dev
 
 Avoid `npm run pages:deploy`. It uploads from your computer and also changes the project's output folder to `../../dist/pages`, which makes every later build from GitHub fail. If that happens, set it back to `dist/pages` in Cloudflare.
 
-`scripts/prepare-pages.mjs` packages the built application into `dist/pages`: public assets at the root and a bundled server in Pages' `_worker.js`. Pages Functions serve the app routes, event API, and calendar downloads. `_routes.json` lets static assets bypass Functions. No database or other service binding is needed.
+`scripts/prepare-pages.mjs` packages the built application into `dist/pages`: public assets at the root and a bundled server in Pages' `_worker.js`. Pages Functions serve the app routes, event API, and calendar downloads. `_routes.json` lets static assets bypass Functions. The public pages need no database or other service binding.
 
 Bundling the complete server first preserves Vite's references between its server and SSR modules. Pages uses the same compatibility date as the existing vinext build. The preparation script also creates a local Pages configuration pointer so Wrangler does not pick up Vite's separate Worker deployment configuration.
 
