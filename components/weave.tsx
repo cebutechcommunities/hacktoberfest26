@@ -66,7 +66,7 @@ export function Weave({ cells }: { cells: Cell[] }) {
       </ul>
       <div className="read">
         <div aria-live={asked ? "polite" : "off"} className="read-text">
-          <a href={`${current.page}#${current.slug}`}>{current.name}</a>
+          <a href={`/${current.year}/${current.slug}`}>{current.name}</a>
           <span>{current.about}</span>
           <span className="by">{current.award ? `${current.award}, ${current.year}` : current.year}</span>
         </div>

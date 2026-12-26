@@ -17,7 +17,15 @@ export type Project = {
   award?: string;
   photo?: string;
   video?: string;
-  team?: string[];
+  teamName?: string;
+  team?: { name: string; role?: string; github?: string }[];
+  /** The project in its makers' own words, one entry per paragraph. */
+  story?: string[];
+  note?: string;
+  links?: { label: string; url: string }[];
+  screenshot?: { src: string; width: number; height: number };
+  /** The day it was handed in. */
+  submitted?: string;
   openToContributors?: boolean;
 };
 export type Contribution = {
@@ -25,6 +33,8 @@ export type Contribution = {
   project: string;
   url: string;
   award?: string;
+  /** What the change did, in the organizers' words. */
+  impact?: string;
   by?: string;
   photo?: string;
   photoAlt?: string;
@@ -85,6 +95,5 @@ export const yearPath = (year: number) => (isOver(year) ? `/${year}` : "/");
 /** Everyday questions that teams here turned into projects. */
 export const questions: { ask: string; year: number; slug: string }[] = asked;
 
-export function projectLink(project: Project) {
-  return project.repo ? `https://github.com/${project.repo}` : project.url;
-}
+/** Every project has a page of its own. */
+export const projectPath = (year: number, project: { slug: string }) => `/${year}/${project.slug}`;

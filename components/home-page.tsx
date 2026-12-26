@@ -3,7 +3,7 @@ import { Month } from "@/components/month";
 import { ProjectList } from "@/components/project-list";
 import { Weave } from "@/components/weave";
 import { gatherings } from "@/lib/content";
-import { currentYear, editionOf, isOver, questions, yearPath, years } from "@/lib/editions";
+import { currentYear, editionOf, isOver, projectPath, questions, yearPath, years } from "@/lib/editions";
 import { siteOrigin, homeStructuredData, serializeStructuredData } from "@/lib/seo";
 
 export const homeMetadata = {
@@ -33,7 +33,7 @@ export function HomePage() {
   );
   const asked = questions.map(({ ask, year, slug }) => {
     const project = editionOf(year).projects.find((each) => each.slug === slug)!;
-    return { ask, year, project, href: `${yearPath(year)}#${slug}` };
+    return { ask, year, project, href: projectPath(year, project) };
   });
   return (
     <>
@@ -98,7 +98,7 @@ export function HomePage() {
             <p>
               Some of that month’s projects. Built one that isn’t here? <a href={facebook}>Tell us</a>.
             </p>
-            <ProjectList projects={edition.projects} />
+            <ProjectList year={currentYear} projects={edition.projects} />
           </section>
         )}
 

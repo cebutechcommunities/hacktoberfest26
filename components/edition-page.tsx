@@ -67,6 +67,7 @@ function Contributions({ contributions }: { contributions: Contribution[] }) {
                 {each.by && `${each.title}, for `}
                 {each.project}
               </p>
+              {each.impact && <p>{each.impact}</p>}
               <p className="by">{each.award}</p>
             </a>
           </li>
@@ -124,19 +125,19 @@ export function EditionPage({ year }: { year: number }) {
           {won.length > 0 && (
             <div className="block">
               <h2>The winners</h2>
-              {won.every((project) => project.photo) ? <PhotoProjects projects={won} /> : <ProjectList projects={won} />}
+              {won.every((project) => project.photo) ? <PhotoProjects year={year} projects={won} /> : <ProjectList year={year} projects={won} />}
             </div>
           )}
           {rest.length > 0 && (
             <div className="block">
               <h2>{won.length > 0 ? "Also built that month" : "The projects"}</h2>
-              <ProjectList projects={rest} />
+              <ProjectList year={year} projects={rest} />
             </div>
           )}
           {open.length > 0 && (
             <div className="block">
               <h2>Projects that welcomed help</h2>
-              <ProjectList projects={open} />
+              <ProjectList year={year} projects={open} />
             </div>
           )}
           {contributions && <Contributions contributions={contributions} />}

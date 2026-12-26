@@ -3,7 +3,13 @@
     {
       "slug": "dorellblog",
       "name": "dorellblog",
-      "about": "Personal website"
+      "about": "Personal website",
+      "team": [
+        {
+          "name": "Dorell James",
+          "github": "dorelljames"
+        }
+      ]
     },
     {
       "slug": "endpoints",
