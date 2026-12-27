@@ -17,7 +17,10 @@ export type Project = {
   url?: string;
   award?: string;
   photo?: string;
+  /** The demo, on YouTube. */
   video?: string;
+  /** The demo as a file of our own, for teams that handed one in. */
+  demo?: { src: string; poster: string; width: number; height: number };
   teamName?: string;
   team?: { name: string; role?: string; github?: string }[];
   /** The project in its makers' own words, one entry per paragraph. */

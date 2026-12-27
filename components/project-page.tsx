@@ -90,9 +90,9 @@ export function ProjectPage({ year, project }: Props) {
   const { projects } = editionOf(year);
   const index = projects.indexOf(project);
   const next = projects[(index + 1) % projects.length];
-  const { photo, pictures = [], story, features, example, builtWith, since, note, video, submitted } = project;
-  // The team photo leads. Without one, the first wide picture does.
-  const lead = photo || !pictures[0] || pictures[0].width < 1000 ? undefined : pictures[0];
+  const { photo, pictures = [], story, features, example, builtWith, since, note, video, demo, submitted } = project;
+  // The team photo or our own copy of the demo leads. Without them, the first wide picture does.
+  const lead = photo || demo || !pictures[0] || pictures[0].width < 1000 ? undefined : pictures[0];
   // Descriptions from before 2024 come from the code pages, not from the makers.
   const signed = year >= 2024 && Boolean(project.team || submitted);
   return (
@@ -116,6 +116,20 @@ export function ProjectPage({ year, project }: Props) {
             <img className="photo" style={photoName(year, project.slug)} src={photo} width={1200} height={512} fetchPriority="high" alt={photoAlt(project)} />
           )}
           {lead && <Figure picture={lead} lead />}
+          {demo && (
+            // eslint-disable-next-line jsx-a11y/media-has-caption -- the teams handed in no captions
+            <video
+              id="demo"
+              src={demo.src}
+              poster={demo.poster}
+              width={demo.width}
+              height={demo.height}
+              aria-label={`Demo of ${project.name}`}
+              controls
+              playsInline
+              preload="none"
+            />
+          )}
           <div className="project-body">
             <div>
               {story && signed && <h2>In the makers’ words</h2>}

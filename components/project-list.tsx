@@ -1,13 +1,14 @@
 import { photoName, projectPath, type Project } from "@/lib/editions";
 
-function TeamAndDemo({ project }: { project: Project }) {
+function TeamAndDemo({ year, project }: { year: number; project: Project }) {
   const makers = project.team ? project.team.map(({ name }) => name).join(", ") : project.teamName && `team ${project.teamName}`;
-  if (!makers && !project.video) return null;
+  const demo = project.demo ? `${projectPath(year, project)}#demo` : project.video;
+  if (!makers && !demo) return null;
   return (
     <p className="team">
       {makers && `By ${makers}${/[.?!]$/.test(makers) ? "" : "."} `}
-      {project.video && (
-        <a href={project.video} aria-label={`Watch the demo of ${project.name}`}>
+      {demo && (
+        <a href={demo} aria-label={`Watch the demo of ${project.name}`}>
           Watch the demo
         </a>
       )}
@@ -25,7 +26,7 @@ export function ProjectList({ year, projects }: { year: number; projects: Projec
           </h3>
           <p>{project.about}</p>
           {project.award && <p className="by">{project.award}</p>}
-          <TeamAndDemo project={project} />
+          <TeamAndDemo year={year} project={project} />
         </li>
       ))}
     </ul>
@@ -51,7 +52,7 @@ export function PhotoProjects({ year, projects }: { year: number; projects: Proj
             <p>{project.about}</p>
             <p className="by">{project.award}</p>
           </a>
-          <TeamAndDemo project={project} />
+          <TeamAndDemo year={year} project={project} />
         </li>
       ))}
     </ul>
