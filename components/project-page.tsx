@@ -56,7 +56,14 @@ function Links({ project }: { project: Project }) {
 }
 
 function Team({ project }: { project: Project }) {
-  if (!project.team) return null;
+  if (!project.team && !project.teamName) return null;
+  if (!project.team)
+    return (
+      <div>
+        <h2>Who made it</h2>
+        <p>Team {project.teamName}</p>
+      </div>
+    );
   return (
     <div>
       <h2>{project.teamName ? `Team ${project.teamName}` : "Who made it"}</h2>

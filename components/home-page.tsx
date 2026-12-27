@@ -11,6 +11,7 @@ export const homeMetadata = {
 };
 
 const edition = editionOf(currentYear);
+const winners = edition.projects.filter(({ award }) => award);
 const past = [...years].reverse();
 const steps = (edition.gatherings ?? []).map((event, index) => {
   const { day, weekday } = gatherings[index];
@@ -96,9 +97,16 @@ export function HomePage() {
           <section id="projects" className="after-hero">
             <h2>Built in October {currentYear}</h2>
             <p>
-              Some of that month’s projects. Built one that isn’t here? <a href={facebook}>Tell us</a>.
+              {winners.length > 0 ? (
+                <>
+                  The projects that won awards. <a href={`/${currentYear}#projects`}>See all {edition.projects.length} projects</a>.
+                </>
+              ) : (
+                "Some of that month’s projects."
+              )}{" "}
+              Built one that isn’t here? <a href={facebook}>Tell us</a>.
             </p>
-            <ProjectList year={currentYear} projects={edition.projects} />
+            <ProjectList year={currentYear} projects={winners.length > 0 ? winners : edition.projects} />
           </section>
         )}
 

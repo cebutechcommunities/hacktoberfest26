@@ -1,5 +1,5 @@
 {
-  "summary": "Four gatherings took projects from a first idea to the awarding, with a theme for the year: open AI models, and the open tools around them.",
+  "summary": "Four gatherings took projects from a first idea to the awarding, with a theme for the year: open AI models, and the open tools around them. Twenty-one teams joined the project competition, and seven of them won awards.",
   "flow": "Teams met their mentors at the opening. Checkpoints during the two workshop days gave them help while building and again before putting their work online. The month closed with the awards.",
   "gatherings": [
     {
@@ -151,7 +151,162 @@
           "alt": "The Agentica website: Give your agents a place to think, beside notes and drawings joined on a canvas",
           "caption": "Its website in December 2026."
         }
+      ],
+      "teamName": "403 Forbidden",
+      "award": "Best overall project"
+    },
+    {
+      "slug": "bantay-baha",
+      "name": "Bantay Baha",
+      "about": "A flood early warning for barangays beside a creek, with a 3D simulator to try it in.",
+      "award": "Best use of AI",
+      "repo": "unknowndevice077/bantay-baha",
+      "url": "https://embeddedbantaybaha.vercel.app/",
+      "features": [
+        "Measures the creek with a solar-powered sensor on a pole.",
+        "Estimates the water level 30 and 60 minutes ahead.",
+        "Notices when a reading looks wrong, and trusts the higher, safer one.",
+        "Gives advice in several languages, including Cebuano and Tagalog.",
+        "Has a story game where you are the barangay captain for one night."
+      ],
+      "builtWith": [
+        "TypeScript",
+        "Three.js",
+        "ESP32"
+      ],
+      "teamName": "2big"
+    },
+    {
+      "slug": "pinky",
+      "name": "Pinky",
+      "about": "A dating app for LGBTQ+ people that helps start a respectful conversation.",
+      "award": "Most funny or best Easter egg",
+      "repo": "JoachimRay/Pinky",
+      "features": [
+        "Shows profiles to browse, and a Violet is how you say you like someone.",
+        "Suggests a first message based on the other person’s profile.",
+        "Can reword your message to sound warm, playful or flirty.",
+        "Still offers suggestions when the AI isn’t available."
+      ],
+      "builtWith": [
+        "React Native",
+        "Expo",
+        "Qwen, an open AI model"
+      ],
+      "teamName": "IDE.A purok 1"
+    },
+    {
+      "slug": "shiftpane",
+      "name": "ShiftPane",
+      "about": "Turns your phone or tablet into a second monitor, with live widgets beside it.",
+      "award": "Second place overall, third place for best use of AI",
+      "repo": "kwiruu/shiftpane",
+      "url": "https://shiftpane.vercel.app/",
+      "features": [
+        "Connects by scanning a QR code, with no cable and no app store.",
+        "Fits the new screen to the size of your phone.",
+        "Splits the phone between the monitor and widgets such as the clock or what’s playing.",
+        "Lets you make your own widget without code, or describe it to an AI model on your computer."
+      ],
+      "builtWith": [
+        "Electron",
+        "React",
+        "Rust"
+      ],
+      "teamName": "AltF4"
+    },
+    {
+      "slug": "projecttrack",
+      "name": "ProjectTrack",
+      "about": "Puts scattered public records of DPWH projects across Cebu on one map that people can check.",
+      "repo": "kaids77/ProjectTRACK",
+      "features": [
+        "Maps public works projects across all 53 cities and towns of Cebu.",
+        "Lets people report from the site with a photo, and checks that they were really there.",
+        "Looks for signs that a photo was edited or reused.",
+        "Answers questions about projects and contractors."
+      ],
+      "builtWith": [
+        "React",
+        "React Native",
+        "FastAPI",
+        "Neo4j"
+      ],
+      "pictures": [
+        {
+          "src": "/images/2026/projecttrack.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "ProjectTrack’s map of Cebu with panels for places and project status",
+          "caption": "The live version in December 2026."
+        }
+      ],
+      "url": "https://projecttrack.pages.dev/",
+      "teamName": "Reyal or Pake?",
+      "award": "Third place overall, second place for best use of AI",
+      "team": [
+        {
+          "name": "Charlie C. Mangyao",
+          "role": "Lead maintainer",
+          "github": "kaids77"
+        },
+        {
+          "name": "Gideon P. Ayao",
+          "role": "Core maintainer",
+          "github": "TechGid27"
+        }
       ]
+    },
+    {
+      "slug": "asa-cebu",
+      "name": "ASA Cebu",
+      "about": "Finds your way inside a mall, starting with a sample map of SM Seaside City Cebu.",
+      "award": "Second place for most funny or best Easter egg",
+      "repo": "jirstenchan/asa",
+      "features": [
+        "Shows a route between two spots, across floors by stairs, elevator or escalator.",
+        "Estimates where you are as you walk.",
+        "Lets an admin add a mall by drawing on its floor plan."
+      ],
+      "builtWith": [
+        "Flutter"
+      ],
+      "teamName": "Teampura"
+    },
+    {
+      "slug": "ghostbuster",
+      "name": "GhostBuster",
+      "about": "Fakes a phone call so you can slip out of an awkward moment. Speaks English, Tagalog and Cebuano.",
+      "repo": "JeriStack/GhostBuster",
+      "features": [
+        "Rings like a real call, with your own caller name, photo, ringtone and recorded voice.",
+        "Blacks out the screen, so a double tap under the table sets up the call.",
+        "Works without a connection. No real call is made."
+      ],
+      "builtWith": [
+        "Flutter"
+      ],
+      "team": [
+        {
+          "name": "Jeril Mark Estinsu",
+          "role": "Lead maintainer"
+        },
+        {
+          "name": "Kevin Quijano",
+          "role": "Maintainer"
+        }
+      ],
+      "pictures": [
+        {
+          "src": "/images/2026/ghostbuster.webp",
+          "width": 640,
+          "height": 640,
+          "alt": "The GhostBuster mascot: a ghost holding a ringing phone",
+          "caption": "The project’s mascot."
+        }
+      ],
+      "teamName": "VC Devs",
+      "award": "Third place for most funny or best Easter egg"
     },
     {
       "slug": "ayasib",
@@ -196,41 +351,124 @@
           "caption": "The live version in December 2026."
         }
       ],
-      "url": "https://ayasib.vercel.app"
+      "url": "https://ayasib.vercel.app",
+      "teamName": "3G"
     },
     {
-      "slug": "ghostbuster",
-      "name": "GhostBuster",
-      "about": "Fakes a phone call so you can slip out of an awkward moment. Speaks English, Tagalog and Cebuano.",
-      "repo": "JeriStack/GhostBuster",
+      "slug": "bankada",
+      "name": "Bankada",
+      "about": "Helps a group of up to ten people save toward one goal together.",
+      "url": "https://bankada.netlify.app/",
       "features": [
-        "Rings like a real call, with your own caller name, photo, ringtone and recorded voice.",
-        "Blacks out the screen, so a double tap under the table sets up the call.",
-        "Works without a connection. No real call is made."
+        "Reads receipts with AI, for money put in and money taken out.",
+        "Keeps one record that the whole group can see.",
+        "Doesn’t connect to anyone’s bank account."
       ],
+      "teamName": "TriN1"
+    },
+    {
+      "slug": "fpms",
+      "name": "FPMS",
+      "about": "Gathers the public posts of Facebook pages you follow into one feed.",
+      "repo": "Felaeia/FMPS",
+      "features": [
+        "Checks each page on a schedule.",
+        "Shows a preview before you add a page."
+      ],
+      "builtWith": [
+        "React",
+        "ASP.NET Core",
+        "Playwright"
+      ],
+      "teamName": "MMK"
+    },
+    {
+      "slug": "greenhouse-iot",
+      "name": "Greenhouse IoT",
+      "about": "Waters a greenhouse on its own, and lets growers watch it from an app.",
+      "repo": "invalid-code/dbtc-hacktoberfest-2026-g2",
+      "url": "https://dbtc-hacktoberfest-2026-g2-frontend-iota.vercel.app/",
+      "features": [
+        "Measures soil moisture, temperature and humidity.",
+        "Checks the weather forecast before deciding when to water.",
+        "Shows live readings and the watering history."
+      ],
+      "builtWith": [
+        "ESP32",
+        "FastAPI",
+        "Flutter"
+      ],
+      "teamName": "Bagwis Elite 88"
+    },
+    {
+      "slug": "hackaton",
+      "name": "Hackaton",
+      "about": "Estimates the flood risk of a place from its elevation, the weather and the water nearby.",
+      "repo": "leilabangoy22/Hackaton",
       "builtWith": [
         "Flutter"
       ],
-      "team": [
-        {
-          "name": "Jeril Mark Estinsu",
-          "role": "Lead maintainer"
-        },
-        {
-          "name": "Kevin Quijano",
-          "role": "Maintainer"
-        }
+      "teamName": "Lalay and Friends"
+    },
+    {
+      "slug": "heat-risk-map",
+      "name": "Heat Risk Map",
+      "about": "Shows how hot it will feel in towns across Central Visayas, up to 48 hours ahead.",
+      "repo": "Knett1729/heat-risk-map",
+      "url": "https://heat-risk-map.vercel.app",
+      "features": [
+        "Moves through the hours with a slider.",
+        "Groups the heat into clear danger levels.",
+        "Answers questions about staying safe in the heat."
       ],
-      "pictures": [
-        {
-          "src": "/images/2026/ghostbuster.webp",
-          "width": 640,
-          "height": 640,
-          "alt": "The GhostBuster mascot: a ghost holding a ringing phone",
-          "caption": "The project’s mascot."
-        }
+      "builtWith": [
+        "Leaflet",
+        "Open-Meteo"
       ],
-      "teamName": "VC Devs"
+      "teamName": "Syntax Error"
+    },
+    {
+      "slug": "locomi",
+      "name": "Locomi",
+      "about": "A small online community for one place, open only to people on its Wi-Fi.",
+      "repo": "Sykiie/hacktoberfest2026",
+      "features": [
+        "Has a shared feed, and a board where people leave notes.",
+        "Lets guests join by scanning a QR code, with or without an account.",
+        "Runs on a computer at the venue, not on someone else’s server."
+      ],
+      "builtWith": [
+        "React",
+        "Node.js"
+      ],
+      "teamName": "Gemma&Us"
+    },
+    {
+      "slug": "mediaponics",
+      "name": "Mediaponics",
+      "about": "One search for images, GIFs, music and sound effects to use in your videos.",
+      "repo": "JamesInopia/mediaponics",
+      "features": [
+        "Filters by type, license and date.",
+        "Collects from Wikimedia Commons, and skips anything with an unclear license.",
+        "Plays a preview of a sound before you take it."
+      ],
+      "builtWith": [
+        "Next.js",
+        "Supabase"
+      ],
+      "teamName": "Two Hackers And No Kwarta"
+    },
+    {
+      "slug": "padung-go",
+      "name": "Padung-Go",
+      "about": "A guide to getting around Cebu by public transport, with routes and fares.",
+      "url": "https://padung-go.app/",
+      "features": [
+        "Finds a route, with the estimated fare.",
+        "Shows the discounts for students, senior citizens and persons with disabilities."
+      ],
+      "teamName": "okay ra haha"
     },
     {
       "slug": "prehendo",
@@ -250,32 +488,111 @@
       ]
     },
     {
-      "slug": "projecttrack",
-      "name": "ProjectTrack",
-      "about": "Puts scattered public records of DPWH projects across Cebu on one map that people can check.",
-      "repo": "kaids77/ProjectTRACK",
+      "slug": "rapkrazy",
+      "name": "Rapkrazy",
+      "about": "A rap game: write lyrics over a beat, and a robot raps them back.",
+      "repo": "AngeloManlangit/rapkrazy",
+      "url": "https://rapkrazy.vercel.app",
       "features": [
-        "Maps public works projects across all 53 cities and towns of Cebu.",
-        "Lets people report from the site with a photo, and checks that they were really there.",
-        "Looks for signs that a photo was edited or reused.",
-        "Answers questions about projects and contractors."
+        "Helps with fill-in-the-blank lines, a syllable counter and an AI ghostwriter.",
+        "Has a battle for two, where each player picks the words the other must rhyme with."
       ],
       "builtWith": [
+        "Vue",
+        "Supabase",
+        "eSpeak NG"
+      ],
+      "teamName": "Devtones"
+    },
+    {
+      "slug": "startlete",
+      "name": "Startlete",
+      "about": "Helps Filipino athletes get discovered and funded. The athletes and donations in it are samples.",
+      "repo": "Metach1/hacktoberfest-2026",
+      "url": "https://startlete.vercel.app",
+      "features": [
+        "Finds athletes by region on a map of the Philippines.",
+        "Filters by name and sport.",
+        "Shows how funding an athlete would work, without moving real money."
+      ],
+      "builtWith": [
+        "Next.js",
+        "Supabase"
+      ],
+      "teamName": "Pancake"
+    },
+    {
+      "slug": "tambayayong",
+      "name": "Tambayayong",
+      "about": "Turns meeting notes in English, Bisaya, Tagalog or a mix into a clear to-do list.",
+      "repo": "Miguma/SWUdevs",
+      "features": [
+        "Finds the tasks, who took them on, and when they are due.",
+        "Shows the exact words each task came from.",
+        "Waits for a person to approve each suggestion.",
+        "Saves the result as a PDF, a spreadsheet or meeting minutes."
+      ],
+      "builtWith": [
+        "Next.js",
+        "Qwen, an open AI model"
+      ],
+      "teamName": "SWUdevs"
+    },
+    {
+      "slug": "tasklens",
+      "name": "TaskLens",
+      "about": "Turns screenshots, voice notes and text into tasks and reminders, on your own computer.",
+      "repo": "clarkkkkkkk/tasklens-desktopApp",
+      "url": "http://tasklens.site/",
+      "features": [
+        "Works offline, with the AI running on your computer.",
+        "Shows where each detail came from, and lets you check it before saving.",
+        "Puts tasks and events on a calendar."
+      ],
+      "builtWith": [
+        "Tauri",
         "React",
-        "React Native",
-        "FastAPI",
-        "Neo4j"
+        "Rust"
       ],
-      "pictures": [
-        {
-          "src": "/images/2026/projecttrack.webp",
-          "width": 1600,
-          "height": 1000,
-          "alt": "ProjectTrack’s map of Cebu with panels for places and project status",
-          "caption": "The live version in December 2026."
-        }
+      "teamName": "DHONG"
+    },
+    {
+      "slug": "tensorloom",
+      "name": "TensorLoom",
+      "about": "Trains a small AI model on your own spreadsheet data, and shows it learning as it happens.",
+      "repo": "cedrickcuencaalegsao/tesnsor-loom",
+      "url": "https://tensorloom.site/",
+      "features": [
+        "Draws the network live while it trains.",
+        "Saves the finished model to a file.",
+        "Lets you test the model on new data."
       ],
-      "url": "https://projecttrack.pages.dev/"
+      "builtWith": [
+        "Tauri",
+        "React",
+        "Rust"
+      ],
+      "teamName": "Tensor Loom"
+    }
+  ],
+  "judging": [
+    {
+      "title": "Projects",
+      "parts": [
+        [
+          "Documentation: complete, ready for contributors, with a good demo",
+          30
+        ],
+        [
+          "The build: completeness, fit, design, security, code quality, tooling and testing",
+          60
+        ],
+        [
+          "Being online, and able to grow",
+          10
+        ]
+      ],
+      "note": "Best use of AI and most funny or best Easter egg were ranked separately."
     }
   ],
   "supporters": [

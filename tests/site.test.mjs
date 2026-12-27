@@ -111,9 +111,9 @@ test("2026 has a record of its own: gatherings in order, who hosted them, and pr
     assert.ok(html.includes(`<h3>${title}</h3>`), title);
   }
   assert.match(html, /Hosted by AWS User Group Central Visayas and CeGNULUG\./);
-  assert.equal(html.match(/<li id="[^"]+"><h3>/g)?.length, 5);
-  // Results wait for the organizers.
-  assert.doesNotMatch(html, /The winners/);
+  assert.equal(html.match(/<li id="[^"]+"><h3>/g)?.length, 22);
+  // The organizers' list of winners, best overall first.
+  assert.match(html, /<h2>The winners<\/h2>.*Agentica.*Best overall project.*Bantay Baha.*Best use of AI.*Pinky.*Most funny or best Easter egg.*Also built that month/s);
 });
 
 test("every picture exists, has a size and says what it shows", async () => {
@@ -155,7 +155,7 @@ test("every project has a page with its details and people", async () => {
     }
     count += pages.size;
   }
-  assert.equal(count, 73);
+  assert.equal(count, 90);
   const html = (await (await request("/2025/totoo-ba-ito")).text()).replaceAll("<!-- -->", "");
   for (const each of ["official FDA Datasets", "Flutter mobile developer", "https://github.com/Cezzyy", "https://totoo-ba.pages.dev/", "youtube-nocookie.com/embed/CbO9pHo4uVQ", "October 22, 2025", "Best overall project, 2025"])
     assert.ok(html.includes(each), each);
@@ -351,7 +351,7 @@ test("sitemap lists canonical public pages and robots permits crawling", async (
   assert.match(xml, /<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">/);
   const listed = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
   assert.deepEqual(listed.slice(0, 7), ["/", "/2026", "/2025", "/2024", "/2023", "/2021", "/2020"].map((path) => canonicalOrigin + path));
-  assert.equal(new Set(listed).size, 7 + 73);
+  assert.equal(new Set(listed).size, 7 + 90);
   assert.ok(listed.includes(`${canonicalOrigin}/2025/totoo-ba-ito`));
   assert.doesNotMatch(xml, /\/api\/|calendar\.ics|lastmod/);
   const robots = await request("/robots.txt");
