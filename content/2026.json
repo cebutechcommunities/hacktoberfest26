@@ -124,6 +124,7 @@
   "projects": [
     {
       "slug": "agentica",
+      "demo": { "src": "/videos/2026/agentica.mp4", "poster": "/videos/2026/agentica.webp", "width": 1280, "height": 720 },
       "name": "Agentica",
       "about": "An infinite canvas for working with coding agents, with every change reviewed before it lands.",
       "repo": "Neil-urk12/agentica",
@@ -157,6 +158,7 @@
     },
     {
       "slug": "bantay-baha",
+      "demo": { "src": "/videos/2026/bantay-baha.mp4", "poster": "/videos/2026/bantay-baha.webp", "width": 1280, "height": 720 },
       "name": "Bantay Baha",
       "about": "A flood early warning for barangays beside a creek, with a 3D simulator to try it in.",
       "award": "Best use of AI",
@@ -178,6 +180,7 @@
     },
     {
       "slug": "pinky",
+      "demo": { "src": "/videos/2026/pinky.mp4", "poster": "/videos/2026/pinky.webp", "width": 1280, "height": 720 },
       "name": "Pinky",
       "about": "A dating app for LGBTQ+ people that helps start a respectful conversation.",
       "award": "Most funny or best Easter egg",
@@ -197,6 +200,7 @@
     },
     {
       "slug": "shiftpane",
+      "demo": { "src": "/videos/2026/shiftpane.mp4", "poster": "/videos/2026/shiftpane.webp", "width": 1280, "height": 720 },
       "name": "ShiftPane",
       "about": "Turns your phone or tablet into a second monitor, with live widgets beside it.",
       "award": "Second place overall, third place for best use of AI",
@@ -217,6 +221,7 @@
     },
     {
       "slug": "projecttrack",
+      "demo": { "src": "/videos/2026/projecttrack.mp4", "poster": "/videos/2026/projecttrack.webp", "width": 1280, "height": 720 },
       "name": "ProjectTrack",
       "about": "Puts scattered public records of DPWH projects across Cebu on one map that people can check.",
       "repo": "kaids77/ProjectTRACK",
@@ -259,6 +264,7 @@
     },
     {
       "slug": "asa-cebu",
+      "demo": { "src": "/videos/2026/asa-cebu.mp4", "poster": "/videos/2026/asa-cebu.webp", "width": 854, "height": 480 },
       "name": "ASA Cebu",
       "about": "Finds your way inside a mall, starting with a sample map of SM Seaside City Cebu.",
       "award": "Second place for most funny or best Easter egg",
@@ -275,6 +281,7 @@
     },
     {
       "slug": "ghostbuster",
+      "demo": { "src": "/videos/2026/ghostbuster.mp4", "poster": "/videos/2026/ghostbuster.webp", "width": 576, "height": 1024 },
       "name": "GhostBuster",
       "about": "Fakes a phone call so you can slip out of an awkward moment. Speaks English, Tagalog and Cebuano.",
       "repo": "JeriStack/GhostBuster",
@@ -310,6 +317,7 @@
     },
     {
       "slug": "ayasib",
+      "demo": { "src": "/videos/2026/ayasib.mp4", "poster": "/videos/2026/ayasib.webp", "width": 1280, "height": 720 },
       "name": "AyaSib",
       "about": "Answers questions about Cebu City government services in Bisaya, with the official source.",
       "repo": "methuselahnoreen/AyaSib",
@@ -356,6 +364,7 @@
     },
     {
       "slug": "bankada",
+      "demo": { "src": "/videos/2026/bankada.mp4", "poster": "/videos/2026/bankada.webp", "width": 1280, "height": 668 },
       "name": "Bankada",
       "about": "Helps a group of up to ten people save toward one goal together.",
       "url": "https://bankada.netlify.app/",
@@ -368,6 +377,7 @@
     },
     {
       "slug": "fpms",
+      "demo": { "src": "/videos/2026/fpms.mp4", "poster": "/videos/2026/fpms.webp", "width": 1280, "height": 720 },
       "name": "FPMS",
       "about": "Gathers the public posts of Facebook pages you follow into one feed.",
       "repo": "Felaeia/FMPS",
@@ -384,6 +394,7 @@
     },
     {
       "slug": "greenhouse-iot",
+      "demo": { "src": "/videos/2026/greenhouse-iot.mp4", "poster": "/videos/2026/greenhouse-iot.webp", "width": 1280, "height": 720 },
       "name": "Greenhouse IoT",
       "about": "Waters a greenhouse on its own, and lets growers watch it from an app.",
       "repo": "invalid-code/dbtc-hacktoberfest-2026-g2",
@@ -402,6 +413,7 @@
     },
     {
       "slug": "hackaton",
+      "demo": { "src": "/videos/2026/hackaton.mp4", "poster": "/videos/2026/hackaton.webp", "width": 1280, "height": 720 },
       "name": "Hackaton",
       "about": "Estimates the flood risk of a place from its elevation, the weather and the water nearby.",
       "repo": "leilabangoy22/Hackaton",
@@ -412,6 +424,7 @@
     },
     {
       "slug": "heat-risk-map",
+      "demo": { "src": "/videos/2026/heat-risk-map.mp4", "poster": "/videos/2026/heat-risk-map.webp", "width": 1280, "height": 720 },
       "name": "Heat Risk Map",
       "about": "Shows how hot it will feel in towns across Central Visayas, up to 48 hours ahead.",
       "repo": "Knett1729/heat-risk-map",
@@ -445,6 +458,7 @@
     },
     {
       "slug": "mediaponics",
+      "demo": { "src": "/videos/2026/mediaponics.mp4", "poster": "/videos/2026/mediaponics.webp", "width": 608, "height": 1080 },
       "name": "Mediaponics",
       "about": "One search for images, GIFs, music and sound effects to use in your videos.",
       "repo": "JamesInopia/mediaponics",
@@ -461,6 +475,7 @@
     },
     {
       "slug": "padung-go",
+      "demo": { "src": "/videos/2026/padung-go.mp4", "poster": "/videos/2026/padung-go.webp", "width": 854, "height": 480 },
       "name": "Padung-Go",
       "about": "A guide to getting around Cebu by public transport, with routes and fares.",
       "url": "https://padung-go.app/",
@@ -489,6 +504,7 @@
     },
     {
       "slug": "rapkrazy",
+      "demo": { "src": "/videos/2026/rapkrazy.mp4", "poster": "/videos/2026/rapkrazy.webp", "width": 1280, "height": 720 },
       "name": "Rapkrazy",
       "about": "A rap game: write lyrics over a beat, and a robot raps them back.",
       "repo": "AngeloManlangit/rapkrazy",
@@ -506,6 +522,7 @@
     },
     {
       "slug": "startlete",
+      "demo": { "src": "/videos/2026/startlete.mp4", "poster": "/videos/2026/startlete.webp", "width": 1280, "height": 720 },
       "name": "Startlete",
       "about": "Helps Filipino athletes get discovered and funded. The athletes and donations in it are samples.",
       "repo": "Metach1/hacktoberfest-2026",
@@ -523,6 +540,7 @@
     },
     {
       "slug": "tambayayong",
+      "demo": { "src": "/videos/2026/tambayayong.mp4", "poster": "/videos/2026/tambayayong.webp", "width": 1280, "height": 720 },
       "name": "Tambayayong",
       "about": "Turns meeting notes in English, Bisaya, Tagalog or a mix into a clear to-do list.",
       "repo": "Miguma/SWUdevs",
@@ -540,6 +558,7 @@
     },
     {
       "slug": "tasklens",
+      "demo": { "src": "/videos/2026/tasklens.mp4", "poster": "/videos/2026/tasklens.webp", "width": 1280, "height": 720 },
       "name": "TaskLens",
       "about": "Turns screenshots, voice notes and text into tasks and reminders, on your own computer.",
       "repo": "clarkkkkkkk/tasklens-desktopApp",
@@ -558,6 +577,7 @@
     },
     {
       "slug": "tensorloom",
+      "demo": { "src": "/videos/2026/tensorloom.mp4", "poster": "/videos/2026/tensorloom.webp", "width": 1280, "height": 720 },
       "name": "TensorLoom",
       "about": "Trains a small AI model on your own spreadsheet data, and shows it learning as it happens.",
       "repo": "cedrickcuencaalegsao/tesnsor-loom",

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
+import { access, readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
 const expectedProgram = [
@@ -124,6 +124,20 @@ test("every picture exists, has a size and says what it shows", async () => {
       await access(new URL(`../public${src}`, import.meta.url));
       assert.ok(width > 0 && height > 0 && alt, src);
     }
+  }
+});
+
+test("every demo of our own is on its project's page and small enough for the host", async () => {
+  const { projects } = JSON.parse(await readFile(new URL("../content/2026.json", import.meta.url), "utf8"));
+  const withDemo = projects.filter(({ demo }) => demo);
+  assert.equal(withDemo.length, 20);
+  const list = await (await request("/2026")).text();
+  for (const { slug, demo } of withDemo) {
+    assert.ok(demo.width > 0 && demo.height > 0, slug);
+    await access(new URL(`../public${demo.poster}`, import.meta.url));
+    assert.ok((await stat(new URL(`../public${demo.src}`, import.meta.url))).size < 25 * 1024 * 1024, slug);
+    assert.ok((await (await request(`/2026/${slug}`)).text()).includes(`src="${demo.src}"`), slug);
+    assert.ok(list.includes(`href="/2026/${slug}#demo"`), slug);
   }
 });
 
