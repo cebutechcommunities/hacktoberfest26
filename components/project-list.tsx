@@ -1,10 +1,11 @@
 import { photoName, projectPath, type Project } from "@/lib/editions";
 
 function TeamAndDemo({ project }: { project: Project }) {
-  if (!project.team && !project.video) return null;
+  const makers = project.team ? project.team.map(({ name }) => name).join(", ") : project.teamName && `team ${project.teamName}`;
+  if (!makers && !project.video) return null;
   return (
     <p className="team">
-      {project.team && `By ${project.team.map(({ name }) => name).join(", ")}. `}
+      {makers && `By ${makers}${/[.?!]$/.test(makers) ? "" : "."} `}
       {project.video && (
         <a href={project.video} aria-label={`Watch the demo of ${project.name}`}>
           Watch the demo
