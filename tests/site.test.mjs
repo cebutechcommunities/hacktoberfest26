@@ -341,9 +341,9 @@ test("search and social metadata describe the purpose and canonical aliases", as
       const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
       const description = metaValue(html, "description");
       if (path === "/2026") {
-        assert.equal(title, "How 2026 went | Hacktoberfest Cebu");
+        assert.equal(title, "Hacktoberfest Cebu 2026: winners, projects and events");
       } else if (path === "/2025") {
-        assert.equal(title, "How 2025 went | Hacktoberfest Cebu");
+        assert.equal(title, "Hacktoberfest Cebu 2025: winners, projects and events");
         assert.match(description, /Hacktoberfest Cebu 2025: its 5 gatherings, 26 open-source projects/);
       } else {
         assert.equal(title, "Hacktoberfest Cebu: the month Cebu builds its own tech");
@@ -365,6 +365,22 @@ test("search and social metadata describe the purpose and canonical aliases", as
   }
 });
 
+test("every project page tells search engines what it is, who made it and where its demo is", async () => {
+  const html = await (await request("/2026/agentica")).text();
+  assert.match(html, /<title>Agentica \| Hacktoberfest Cebu 2026<\/title>/);
+  assert.match(metaValue(html, "description"), /Best overall project, Hacktoberfest Cebu 2026\.$/);
+  assert.equal(new URL(metaValue(html, "og:image")).pathname, "/videos/2026/agentica.webp");
+  const graph = (path, page) => JSON.parse(page.match(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)?.[1] ?? assert.fail(path))["@graph"];
+  const video = graph("agentica", html).find((node) => node["@type"] === "VideoObject");
+  assert.equal(video.contentUrl, `${canonicalOrigin}/videos/2026/agentica.mp4`);
+  assert.ok(!Number.isNaN(Date.parse(video.uploadDate)));
+  for (const year of [2026, ...Object.keys(pastYears)]) {
+    const nodes = graph(year, await (await request(`/${year}`)).text());
+    assert.equal(nodes.find((node) => node["@type"] === "ItemList").numberOfItems, year === 2026 ? 22 : pastYears[year], String(year));
+    for (const event of nodes.filter((node) => node["@type"] === "Event")) assert.ok(event.startDate.startsWith(`${year}-`) && event.name && event.organizer, event.name);
+  }
+});
+
 test("sitemap lists canonical public pages and robots permits crawling", async () => {
   const sitemap = await request("/sitemap.xml");
   assert.equal(sitemap.status, 200);
@@ -373,7 +389,7 @@ test("sitemap lists canonical public pages and robots permits crawling", async (
   assert.match(xml, /<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">/);
   const listed = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
   assert.deepEqual(listed.slice(0, 7), ["/", "/2026", "/2025", "/2024", "/2023", "/2021", "/2020"].map((path) => canonicalOrigin + path));
-  assert.equal(new Set(listed).size, 7 + 90);
+  assert.equal(new Set(listed).size, 7 + 90 + 1);
   assert.ok(listed.includes(`${canonicalOrigin}/2025/totoo-ba-ito`));
   assert.doesNotMatch(xml, /\/api\/|calendar\.ics|lastmod/);
   const robots = await request("/robots.txt");

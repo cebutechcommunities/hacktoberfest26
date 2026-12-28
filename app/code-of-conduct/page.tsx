@@ -1,10 +1,13 @@
 import { Header, Footer, facebook } from "@/components/site-chrome";
-import { siteOrigin } from "@/lib/seo";
+import { siteOrigin, socialMetadata } from "@/lib/seo";
+
+const description = "How we treat each other at Hacktoberfest Cebu, and what to do when something goes wrong.";
 
 export const metadata = {
   title: "Code of conduct",
-  description: "How we treat each other at Hacktoberfest Cebu, and what to do when something goes wrong.",
+  description,
   alternates: { canonical: `${siteOrigin}/code-of-conduct` },
+  ...socialMetadata("Code of conduct | Hacktoberfest Cebu", description, "/code-of-conduct"),
 };
 
 // Carried over from the original site, shortened, with the same commitments.

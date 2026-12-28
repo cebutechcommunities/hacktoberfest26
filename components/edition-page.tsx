@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
 import { Header, Footer } from "@/components/site-chrome";
 import { PhotoProjects, ProjectList } from "@/components/project-list";
+import { StructuredData } from "@/components/structured-data";
 import { SupporterCredits } from "@/components/supporter-credits";
 import { YearCells } from "@/components/weave";
 import { editionOf, type Contribution, type Gathering } from "@/lib/editions";
-import { siteOrigin, socialMetadata } from "@/lib/seo";
+import { editionStructuredData, siteOrigin, socialMetadata } from "@/lib/seo";
 
 export function editionMetadata(year: number): Metadata {
   const { projects, gatherings } = editionOf(year);
-  const title = gatherings ? `How ${year} went` : `The ${year} projects`;
+  const won = projects.some(({ award }) => award);
+  const title = `Hacktoberfest Cebu ${year}: ${won ? "winners, projects" : "projects"}${gatherings ? " and events" : " and their code"}`;
   const description = gatherings
-    ? `Hacktoberfest Cebu ${year}: its ${gatherings.length === 1 ? "gathering" : `${gatherings.length} gatherings`}, ${projects.length} open-source projects, ${projects.some(({ award }) => award) ? "winners, organizers and sponsors" : "and who organized it"}.`
+    ? `Hacktoberfest Cebu ${year}: its ${gatherings.length === 1 ? "gathering" : `${gatherings.length} gatherings`}, ${projects.length} open-source projects, ${won ? "winners, photos, organizers and sponsors" : "and who organized it"}.`
     : `The ${projects.length} open-source projects of Hacktoberfest Cebu ${year}, with links to their code.`;
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: `${siteOrigin}/${year}` },
-    ...socialMetadata(`${title} | Hacktoberfest Cebu`, description, `/${year}`),
+    ...socialMetadata(title, description, `/${year}`),
   };
 }
 
@@ -109,6 +111,7 @@ export function EditionPage({ year }: { year: number }) {
   const rest = all.filter((project) => !project.award && !project.openToContributors);
   return (
     <>
+      <StructuredData data={editionStructuredData(year)} />
       <a className="skip-link" href="#main">
         Skip to content
       </a>

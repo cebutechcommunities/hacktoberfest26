@@ -13,7 +13,7 @@ Each year of Hacktoberfest Cebu is one file here. To change something on the sit
 | What a project is about, in the team's own words | `story` of the project, one entry per paragraph |
 | A team's names, roles and GitHub names | `team` and `teamName` of the project |
 | A project's demo video on YouTube, or its team photo | `video` and `photo` of the project |
-| A project's demo video as a file | `demo` of the project: an MP4 of less than 25 MB and a still from it, both in `public/videos` in the folder of that year. Watch it to the end first, and blur any email, phone number or password |
+| A project's demo video as a file | `demo` of the project: an MP4 of less than 25 MB and a still from it, both in `public/videos` in the folder of that year, and in `published` when it went on the site. Watch it to the end first, and blur any email, phone number or password |
 | Screenshots and graphics of a project | `pictures` of the project. Say in `alt` what the picture shows, and in `caption` where it comes from |
 | What a project does, in short points | `features` of the project |
 | A few lines that show a project in use | `example` of the project |
