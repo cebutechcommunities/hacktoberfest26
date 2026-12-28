@@ -14,7 +14,11 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: homeDescription,
     icons: {
-      icon: "/favicon.png",
+      icon: [
+        { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+        { url: "/images/brand/icon.png", type: "image/png", sizes: "192x192" },
+      ],
+      apple: "/apple-touch-icon.png",
     },
     metadataBase: new URL(origin),
     ...socialMetadata(homeTitle, homeDescription, "/"),
