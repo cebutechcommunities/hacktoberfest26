@@ -45,7 +45,7 @@ function Timeline({ gatherings }: { gatherings: Gathering[] }) {
               ))}
             </p>
             {event.photos && (
-              <div className="photos">
+              <div className={event.photos[0].width < 800 ? "photos small" : "photos"}>
                 {event.photos.map(({ src, width, height, alt }) => (
                   // eslint-disable-next-line @next/next/no-img-element -- a local file, already sized
                   <img key={src} src={src} width={width} height={height} loading="lazy" alt={alt} />
