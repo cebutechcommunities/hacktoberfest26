@@ -182,7 +182,21 @@
       "link": {
         "label": "Facebook event",
         "url": "https://www.facebook.com/events/2377331016417323"
-      }
+      },
+      "moreLinks": [
+        {
+          "label": "More photos",
+          "url": "https://www.facebook.com/cebutechcommunities/posts/pfbid0zULFt9EwTnxCWKER42cVhZmiGaidc4M2iFDGsf8XDEwCYj68bo4Mfy8Vg9KeyYePl"
+        }
+      ],
+      "photos": [
+        {
+          "src": "/images/2026/awarding-everyone.webp",
+          "width": 567,
+          "height": 284,
+          "alt": "Everyone at the awarding on the stairs of lyf Cebu, smiling and making hand signs"
+        }
+      ]
     }
   ],
   "projects": [

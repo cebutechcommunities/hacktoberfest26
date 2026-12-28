@@ -496,6 +496,9 @@ section > h2 + p {
 .timeline .photos.small:has(> :nth-child(4):last-child) {
   grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
 }
+.timeline .photos.small img:only-child {
+  max-width: min(100%, 567px);
+}
 /* With four large photos, the first one gets a row to itself. */
 .timeline .photos:not(.small) img:first-child:nth-last-child(4) {
   grid-column: 1 / -1;
