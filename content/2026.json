@@ -31,7 +31,39 @@
       "link": {
         "label": "Facebook event",
         "url": "https://www.facebook.com/events/1123083846891808/"
-      }
+      },
+      "moreLinks": [
+        {
+          "label": "More photos",
+          "url": "https://www.facebook.com/cebutechcommunities/posts/pfbid024Hhepx67GXN4TC7K5nJjhb8zVka6iiJ4UAaDpT6wAV77uJfHZ22up241TtrABQFnl"
+        }
+      ],
+      "photos": [
+        {
+          "src": "/images/2026/opening-everyone.webp",
+          "width": 567,
+          "height": 284,
+          "alt": "Everyone at the opening on the stairs of lyf Cebu, waving and making hand signs"
+        },
+        {
+          "src": "/images/2026/opening-five.webp",
+          "width": 567,
+          "height": 284,
+          "alt": "Five people in front of the screen, one holding a microphone"
+        },
+        {
+          "src": "/images/2026/opening-table.webp",
+          "width": 567,
+          "height": 284,
+          "alt": "Six people smile across a table"
+        },
+        {
+          "src": "/images/2026/opening-talk.webp",
+          "width": 567,
+          "height": 284,
+          "alt": "A speaker with a microphone in front of tall windows"
+        }
+      ]
     },
     {
       "date": "2026-10-10",
@@ -60,22 +92,34 @@
       },
       "photos": [
         {
+          "src": "/images/2026/meetup-everyone.webp",
+          "width": 567,
+          "height": 284,
+          "alt": "Everyone at the meetup posing together in front of the screen"
+        },
+        {
+          "src": "/images/2026/meetup-room.webp",
+          "width": 567,
+          "height": 284,
+          "alt": "A full room of people working at their laptops"
+        },
+        {
           "src": "/images/2026/meetup-hans.webp",
-          "width": 417,
-          "height": 219,
+          "width": 401,
+          "height": 201,
           "alt": "Hans Al Koch points at his slides on a screen"
         },
         {
           "src": "/images/2026/meetup-help.webp",
-          "width": 417,
-          "height": 219,
+          "width": 401,
+          "height": 201,
           "alt": "Hans Al Koch leans over a table to look at a laptop with three people"
-        },
+        }
+      ],
+      "moreLinks": [
         {
-          "src": "/images/2026/meetup-table.webp",
-          "width": 417,
-          "height": 219,
-          "alt": "People at a long table smile while listening"
+          "label": "More photos",
+          "url": "https://www.facebook.com/cebutechcommunities/posts/pfbid0WsCkaq58dxiPheBQG4zjK8Mok5MWzD9ABD7Xxd9Yoy1ZS6JBVn48FkRtD6kBWNdzl"
         }
       ]
     },
@@ -83,7 +127,7 @@
       "date": "2026-10-18",
       "title": "Meetup: Deployment Day",
       "step": "Put it online",
-      "about": "Workshops on getting a project off your laptop and onto the web, with one last checkpoint for teams.",
+      "about": "Workshops on getting a project off your laptop and onto the web, and on tools such as Kiro, MCP and ACP, with one last checkpoint for teams.",
       "place": "FROM HERE, Crossroads Mall",
       "summary": "Workshops on deploying open-source projects and open-source / open-weight AI models to cloud platforms. Last checkpoint session for participants.",
       "time": null,
@@ -97,7 +141,27 @@
       "link": {
         "label": "Luma page",
         "url": "https://luma.com/6dt4sxr7"
-      }
+      },
+      "moreLinks": [
+        {
+          "label": "More photos",
+          "url": "https://www.facebook.com/cebutechcommunities/posts/pfbid033S1YBWnVRqEmuD1mnx3obwc8zvWXXi6SiWUHtFzEMwMXdx3axQrR4dFFTLpLqhChl"
+        }
+      ],
+      "photos": [
+        {
+          "src": "/images/2026/deployment-everyone.webp",
+          "width": 567,
+          "height": 284,
+          "alt": "Everyone at Deployment Day posing together in front of the screen"
+        },
+        {
+          "src": "/images/2026/deployment-laptop.webp",
+          "width": 567,
+          "height": 284,
+          "alt": "Three people laugh together at a laptop"
+        }
+      ]
     },
     {
       "date": "2026-10-25",
