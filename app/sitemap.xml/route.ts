@@ -7,6 +7,7 @@ export function GET() {
     "/",
     ...years.filter((year) => isOver(year)).map((year) => `/${year}`),
     ...years.flatMap((year) => editionOf(year).projects.map((project) => projectPath(year, project))),
+    "/code-of-conduct",
   ];
   return new Response(
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((path) => `  <url><loc>${siteOrigin}${path}</loc></url>`).join("\n")}\n</urlset>\n`,

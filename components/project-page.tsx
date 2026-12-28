@@ -1,25 +1,39 @@
 import type { Metadata } from "next";
 import { Header, Footer } from "@/components/site-chrome";
+import { StructuredData } from "@/components/structured-data";
 import { editionOf, photoName, projectPath, yearPath, type Picture, type Project } from "@/lib/editions";
-import { siteOrigin, socialMetadata } from "@/lib/seo";
+import { projectStructuredData, siteOrigin, socialMetadata } from "@/lib/seo";
 
 type Props = { year: number; project: Project };
 
 const photoAlt = (project: Project) => `The ${project.name} team with organizers at the awarding`;
 
+/** The best picture for a link shared in a chat or a post. Portrait ones get cut, so they are left out. */
+function sharePicture(project: Project): Picture | undefined {
+  const { name, photo, demo, pictures = [] } = project;
+  if (photo) return { src: photo, width: 1200, height: 512, alt: photoAlt(project) };
+  if (demo && demo.width > demo.height) return { src: demo.poster, width: demo.width, height: demo.height, alt: `A moment from the demo of ${name}` };
+  return pictures[0];
+}
+
+/** What the project is, then where it comes from, so a search result makes sense on its own. */
+function describe({ year, project }: Props) {
+  const { about, award, team, teamName } = project;
+  const makers = teamName ? ` by team ${teamName}` : team && team.length < 4 ? ` by ${new Intl.ListFormat("en").format(team.map(({ name }) => name))}` : "";
+  const origin = award ? `${award}, Hacktoberfest Cebu ${year}.` : `Open source${makers}, from Hacktoberfest Cebu ${year}.`;
+  const whole = `${about}${/[.?!]$/.test(about) ? "" : "."} ${origin}`;
+  return whole.length > 170 ? about : whole;
+}
+
 export function projectMetadata({ year, project }: Props): Metadata {
-  const title = `${project.name}, ${year}`;
+  const title = `${project.name} | Hacktoberfest Cebu ${year}`;
   const path = projectPath(year, project);
+  const description = describe({ year, project });
   return {
-    title,
-    description: project.about,
+    title: { absolute: title },
+    description,
     alternates: { canonical: `${siteOrigin}${path}` },
-    ...socialMetadata(
-      `${title} | Hacktoberfest Cebu`,
-      project.about,
-      path,
-      ...(project.photo ? [project.photo, photoAlt(project)] : project.pictures ? [project.pictures[0].src, project.pictures[0].alt] : []),
-    ),
+    ...socialMetadata(title, description, path, sharePicture(project)),
   };
 }
 
@@ -97,6 +111,7 @@ export function ProjectPage({ year, project }: Props) {
   const signed = year >= 2024 && Boolean(project.team || submitted);
   return (
     <>
+      <StructuredData data={projectStructuredData(year, project)} />
       <a className="skip-link" href="#main">
         Skip to content
       </a>

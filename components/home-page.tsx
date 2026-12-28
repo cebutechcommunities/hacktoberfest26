@@ -1,10 +1,11 @@
 import { Header, Footer, facebook } from "@/components/site-chrome";
 import { Month } from "@/components/month";
 import { ProjectList } from "@/components/project-list";
+import { StructuredData } from "@/components/structured-data";
 import { Weave } from "@/components/weave";
 import { gatherings } from "@/lib/content";
 import { currentYear, editionOf, isOver, photoName, projectPath, questions, yearPath, years } from "@/lib/editions";
-import { siteOrigin, homeStructuredData, serializeStructuredData } from "@/lib/seo";
+import { siteOrigin, homeStructuredData } from "@/lib/seo";
 
 export const homeMetadata = {
   alternates: { canonical: `${siteOrigin}/` },
@@ -38,10 +39,7 @@ export function HomePage() {
   });
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeStructuredData(homeStructuredData) }}
-      />
+      <StructuredData data={homeStructuredData} />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
