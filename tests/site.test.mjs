@@ -127,6 +127,14 @@ test("every picture exists, has a size and says what it shows", async () => {
   }
 });
 
+test("browsers and phones find the site's icon", async () => {
+  const html = await (await request("/")).text();
+  for (const icon of ["/favicon.ico", "/images/brand/icon.png", "/apple-touch-icon.png"]) {
+    assert.ok(html.includes(`href="${icon}"`), icon);
+    await access(new URL(`../public${icon}`, import.meta.url));
+  }
+});
+
 test("every demo of our own is on its project's page and small enough for the host", async () => {
   const { projects } = JSON.parse(await readFile(new URL("../content/2026.json", import.meta.url), "utf8"));
   const withDemo = projects.filter(({ demo }) => demo);

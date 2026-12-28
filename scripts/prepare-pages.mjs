@@ -28,7 +28,7 @@ await build({
   logLevel: "warning",
 });
 
-// Serve fonts, images, and client bundles directly without a Function invocation.
+// Serve fonts, images, videos, and client bundles directly without a Function invocation.
 await writeFile(
   resolve(output, "_routes.json"),
   JSON.stringify(
@@ -39,7 +39,9 @@ await writeFile(
         "/_next/static/*",
         "/fonts/*",
         "/images/*",
-        "/favicon.png",
+        "/videos/*",
+        "/favicon.ico",
+        "/apple-touch-icon.png",
         "/og.png",
         "/vinext-client-entry-manifest.json",
       ],
